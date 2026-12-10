@@ -1,0 +1,42 @@
+# Yuzu AI, plain PHP edition (Apache 2.2/2.4 and LiteSpeed).
+# Sends every /yuzu/... address to index.php and keeps settings, data and code private.
+# If this file causes "500 Internal Server Error", your host does not allow one of the
+# lines below: delete the "Options" line first. Yuzu still works without this file, at
+# addresses like /yuzu/index.php/chat (the installer detects that and shows the right code).
+
+DirectoryIndex index.php
+
+# No folder listings
+<IfModule mod_autoindex.c>
+  Options -Indexes
+</IfModule>
+
+# Never serve settings, data, code internals or docs, even without mod_rewrite
+<FilesMatch "^(config.*\.php|.*\.(sqlite|sqlite-journal|sqlite-wal|sqlite-shm|db|log|md|json|lock|txt|dist|example|sql|bak|ini)|\..*)$">
+  <IfModule mod_authz_core.c>
+    Require all denied
+  </IfModule>
+  <IfModule !mod_authz_core.c>
+    Order allow,deny
+    Deny from all
+  </IfModule>
+</FilesMatch>
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # Private folders: the core, the application code and the data folder
+  RewriteRule ^(core|app|data)(/|$) - [F,L]
+
+  # Real entry points stay as they are
+  RewriteRule ^(index|install|cron)\.php$ - [L]
+
+  # Everything else is a Yuzu route
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteRule ^ index.php [L,QSA]
+</IfModule>
+
+<IfModule mod_headers.c>
+  Header set X-Content-Type-Options "nosniff"
+  Header set X-Robots-Tag "noindex, nofollow"
+</IfModule>

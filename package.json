@@ -1,0 +1,13 @@
+{
+  "name": "yuzu-ai-monorepo",
+  "private": true,
+  "description": "Yuzu AI assistant: npm workspaces for the Node.js core and the Cloudflare template (dev tooling only)",
+  "license": "MIT",
+  "workspaces": [
+    "packages/node-core",
+    "templates/*"
+  ],
+  "engines": {
+    "node": ">=22.13"
+  }
+}

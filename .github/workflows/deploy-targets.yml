@@ -1,0 +1,162 @@
+name: Deploy targets
+
+# spec/v0.3.md 18.3 (package N8). The Docker image and the Cloudflare Worker template are built and
+# smoke-tested here; nothing is pushed or published, and no registry or Cloudflare login is used.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  worker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+
+      - name: Install (lockfile, no install scripts)
+        run: npm ci --ignore-scripts
+
+      - name: Build the Worker (wrangler deploy --dry-run, nothing is uploaded)
+        working-directory: templates/cloudflare
+        # In the monorepo node_modules is at the root, so the assets folder is given explicitly
+        run: npx --yes wrangler@4 deploy --dry-run --outdir dist --assets ../../packages/node-core/resources
+
+      - name: Bundle stays under 1 MB gzipped (spec 16.6)
+        working-directory: templates/cloudflare
+        run: |
+          ls -l dist
+          total=0
+          for f in dist/*.js dist/*.mjs; do
+            [ -f "$f" ] || continue
+            size=$(gzip -9 -c "$f" | wc -c)
+            echo "$f: $size bytes gzipped"
+            total=$((total + size))
+          done
+          echo "total: $total"
+          [ "$total" -gt 0 ] && [ "$total" -lt 1048576 ]
+
+      - name: Start the Worker conformance host (workerd via Miniflare, local D1)
+        run: |
+          node packages/node-core/test/conformance-worker-host.js --port 8797 > "$RUNNER_TEMP/conformance-worker.log" 2>&1 &
+          for i in $(seq 1 60); do
+            if curl -sf -X POST -H 'X-Yuzu-Test-Instance: ci-health' -d '{}' http://127.0.0.1:8797/__yuzu_test/reset > /dev/null \
+              && curl -sf -H 'X-Yuzu-Test-Instance: ci-health' http://127.0.0.1:8797/yuzu/health; then
+              exit 0
+            fi
+            sleep 1
+          done
+          echo "The Worker conformance host did not start"; cat "$RUNNER_TEMP/conformance-worker.log"; exit 1
+
+      - name: Conformance suite against the Worker
+        env:
+          YUZU_CONFORMANCE_URL: http://127.0.0.1:8797/yuzu/
+        run: node --test "spec/conformance/*.test.mjs"
+
+      - name: Host log
+        if: failure()
+        run: cat "$RUNNER_TEMP/conformance-worker.log"
+
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: docker/setup-buildx-action@v3
+
+      - name: Build the image (no push)
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: docker/Dockerfile
+          push: false
+          load: true
+          tags: yuzu-ai:ci
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+      - name: Image runs as uid 1000, not root
+        run: |
+          user=$(docker image inspect yuzu-ai:ci --format '{{.Config.User}}')
+          echo "user: $user"
+          [ "$user" = "node" ]
+          docker run --rm --entrypoint id yuzu-ai:ci -u | grep -qx 1000
+
+      - name: Start with a named volume and a secret
+        run: |
+          echo "YUZU_SECRET=$(openssl rand -hex 32)" > "$RUNNER_TEMP/yuzu.env"
+          docker volume create yuzu-ci-data
+          docker run -d --name yuzu --env-file "$RUNNER_TEMP/yuzu.env" \
+            -e YUZU_SITE_URL=https://example.ae -e YUZU_SITE_NAME="CI Site" \
+            -v yuzu-ci-data:/data -p 8080:8080 yuzu-ai:ci
+          for i in $(seq 1 60); do curl -sf http://127.0.0.1:8080/yuzu/health && exit 0; sleep 1; done
+          docker logs yuzu; exit 1
+
+      - name: Smoke - health, setup needed, setup code, setup, no key
+        run: |
+          set -e
+          curl -sf http://127.0.0.1:8080/yuzu/health | grep -q '"ok":true'
+          curl -sf http://127.0.0.1:8080/yuzu-admin/api/session | grep -q '"setup_needed":true'
+          code=$(docker exec yuzu node packages/node-core/bin/yuzu.js setup-code | tr -d '\r\n ')
+          echo "setup code shape: $(echo "$code" | sed 's/[A-Z2-9]/X/g')"
+          echo "$code" | grep -Eq '^[A-Z2-9]{4}-[A-Z2-9]{4}-[A-Z2-9]{4}$'
+          curl -sf -c "$RUNNER_TEMP/jar" -H 'Content-Type: application/json' -H 'Origin: https://example.ae' \
+            -d "{\"code\":\"$code\",\"password\":\"ci-password-123456\"}" http://127.0.0.1:8080/yuzu-admin/api/setup | grep -q '"ok":true'
+          # No AI key and not dev mode: the visitor gets 503 unavailable
+          status=$(curl -s -o "$RUNNER_TEMP/chat.json" -w '%{http_code}' -H 'Content-Type: application/json' -H 'Origin: https://example.ae' \
+            -d '{"message":"Hello"}' http://127.0.0.1:8080/yuzu/chat)
+          echo "chat without a key: $status"; cat "$RUNNER_TEMP/chat.json"
+          [ "$status" = "503" ]
+
+      - name: Data survives a restart (volume)
+        run: |
+          set -e
+          docker restart yuzu
+          for i in $(seq 1 60); do curl -sf http://127.0.0.1:8080/yuzu/health && break; sleep 1; done
+          curl -sf -b "$RUNNER_TEMP/jar" http://127.0.0.1:8080/yuzu-admin/api/session | grep -q '"authenticated":true'
+
+      - name: Smoke - one chat with the mock provider (dev mode, no key)
+        run: |
+          set -e
+          docker run -d --name yuzu-dev \
+            -e NODE_ENV=development -e YUZU_DEV=1 -e YUZU_SECRET="$(openssl rand -hex 32)" \
+            -e YUZU_DATABASE=sqlite:/tmp/dev.sqlite -e YUZU_SITE_URL=https://example.ae \
+            -p 8081:8080 yuzu-ai:ci
+          for i in $(seq 1 60); do curl -sf http://127.0.0.1:8081/yuzu/health && break; sleep 1; done
+          curl -sf -H 'Content-Type: application/json' -H 'Origin: https://example.ae' \
+            -d '{"message":"Hello"}' http://127.0.0.1:8081/yuzu/chat | tee "$RUNNER_TEMP/mock.json"
+          grep -q '"ok":true' "$RUNNER_TEMP/mock.json"
+
+      - name: Read-only root filesystem works (as in docker-compose.yml)
+        run: |
+          set -e
+          docker run -d --name yuzu-ro --read-only --tmpfs /tmp -v yuzu-ci-ro:/data \
+            -e YUZU_SECRET="$(openssl rand -hex 32)" -p 8082:8080 yuzu-ai:ci
+          for i in $(seq 1 60); do curl -sf http://127.0.0.1:8082/yuzu/health && exit 0; sleep 1; done
+          docker logs yuzu-ro; exit 1
+
+      - name: Container logs
+        if: failure()
+        run: |
+          docker logs yuzu || true
+          docker logs yuzu-dev || true
+          docker logs yuzu-ro || true
+
+      - name: Save the image
+        if: success()
+        run: docker save yuzu-ai:ci | gzip > "$RUNNER_TEMP/yuzu-ai-ci.tar.gz"
+
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: yuzu-ai-docker-image
+          path: ${{ runner.temp }}/yuzu-ai-ci.tar.gz
+          retention-days: 7

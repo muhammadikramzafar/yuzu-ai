@@ -1,0 +1,588 @@
+{
+    "$comment": "Crawl\\Extractor cases (spec/v0.3.md 21.3): each file in spec/fixtures/extract/ read as bytes, generated from the PHP core by tools/fixtures/extract.php. Do not edit by hand.",
+    "cases": [
+        {
+            "file": "wordpress-article.html",
+            "url": "https://acme.ae/blog/choosing-a-villa/",
+            "expected": {
+                "title": "Choosing a villa in Dubai Hills",
+                "description": "A buyer's guide to villas in Dubai Hills Estate.",
+                "lang": "en",
+                "canonical": null,
+                "noindex": false,
+                "nofollow": false,
+                "chunks": [
+                    {
+                        "heading": "",
+                        "text": "Dubai Hills Estate is a green community between Downtown and Dubai Marina. Families like it for its parks, schools and the large central park."
+                    },
+                    {
+                        "heading": "Sizes and prices",
+                        "text": "Three bedroom villas start around AED 4.5 million; five bedroom homes on the golf course cost more.\nService charges are moderate compared with other master communities."
+                    },
+                    {
+                        "heading": "Our advice",
+                        "text": "Visit at different times of day, and ask about the handover date of off-plan phases."
+                    }
+                ],
+                "links": [
+                    "https://acme.ae/",
+                    "https://acme.ae/villas/",
+                    "https://acme.ae/contact/",
+                    "https://acme.ae/handover/",
+                    "https://acme.ae/category/guides/",
+                    "https://acme.ae/blog/jvc/"
+                ]
+            }
+        },
+        {
+            "file": "woo-product.html",
+            "url": "https://acme.ae/product/arabica-1kg/",
+            "expected": {
+                "title": "Arabica Coffee Beans 1kg",
+                "description": null,
+                "lang": "en",
+                "canonical": null,
+                "noindex": false,
+                "nofollow": false,
+                "chunks": [
+                    {
+                        "heading": "Arabica Coffee Beans 1kg",
+                        "text": "AED 89.50\nMedium roast with notes of chocolate and citrus."
+                    },
+                    {
+                        "heading": "Description",
+                        "text": "Grown at 2,000 metres and washed for a clean cup. Grind fresh for espresso or filter."
+                    },
+                    {
+                        "heading": "Details",
+                        "text": "Name: Arabica Coffee Beans 1kg – Café blend; Type: Product; Price: 89.50 AED, 1,200 AED; Availability: In Stock; Brand: Acme Café; SKU: ACB-1000; Description: Single origin beans from Yirgacheffe, roasted in Dubai. قهوة عربية مختصة & fresh."
+                    },
+                    {
+                        "heading": "Details",
+                        "text": "Type: Aggregate Offer; Price: 45 AED to 89.50 AED"
+                    }
+                ],
+                "links": [
+                    "https://acme.ae/",
+                    "https://acme.ae/shop/"
+                ]
+            }
+        },
+        {
+            "file": "listing-en.html",
+            "url": "https://acme.ae/listing/villa-4br-ranches/",
+            "expected": {
+                "title": "4 Bedroom Villa for Sale in Arabian Ranches",
+                "description": null,
+                "lang": "en",
+                "canonical": "https://acme.ae/listing/villa-4br-ranches/",
+                "noindex": false,
+                "nofollow": false,
+                "chunks": [
+                    {
+                        "heading": "4 Bedroom Villa for Sale in Arabian Ranches",
+                        "text": "Single-row villa backing onto the park, with a private pool and a landscaped garden."
+                    },
+                    {
+                        "heading": "Key facts",
+                        "text": "Price\nAED 5,250,000\nBedrooms\n4\nBuilt-up area\n4,100 sq ft"
+                    },
+                    {
+                        "heading": "Location",
+                        "text": "Saheel 2, Arabian Ranches, ten minutes from Dubai Hills Mall.\nالعربية"
+                    },
+                    {
+                        "heading": "Details",
+                        "text": "Name: 4 Bedroom Villa, Arabian Ranches; Type: Real Estate Listing; Price: 5,250,000 AED"
+                    },
+                    {
+                        "heading": "Details",
+                        "text": "Type: Single Family Residence; Bedrooms: 4; Bathrooms: 5; Size: 4,100 sq ft; Address: Saheel 2, Arabian Ranches, Dubai, AE"
+                    },
+                    {
+                        "heading": "Details",
+                        "text": "Name: Acme Homes; Type: Real Estate Agent; Address: Marina Plaza, Dubai; Telephone: +971 4 123 4567; Opening hours: Monday, Friday 09:00-18:00; Saturday 10:00"
+                    }
+                ],
+                "links": [
+                    "https://acme.ae/",
+                    "https://acme.ae/buy/",
+                    "https://acme.ae/ar/listing/villa-4br-ranches/"
+                ]
+            }
+        },
+        {
+            "file": "listing-ar.html",
+            "url": "https://acme.ae/ar/listing/villa-4br-ranches/",
+            "expected": {
+                "title": "فيلا ٤ غرف للبيع في المرابع العربية",
+                "description": "فيلا مستقلة بمسبح خاص وحديقة.",
+                "lang": "ar",
+                "canonical": null,
+                "noindex": false,
+                "nofollow": false,
+                "chunks": [
+                    {
+                        "heading": "فيلا ٤ غرف للبيع في المرابع العربية",
+                        "text": "فيلا مستقلة تطل على الحديقة، مع مسبح خاص وحديقة منسقة. هل تريد زيارة؟ اتصل بنا اليوم."
+                    },
+                    {
+                        "heading": "تفاصيل العقار",
+                        "text": "- السعر: ٥٬٢٥٠٬٠٠٠ درهم\n- المساحة: ٣٨٠ متر مربع\nEnglish"
+                    },
+                    {
+                        "heading": "Details",
+                        "text": "Name: فيلا ٤ غرف نوم، المرابع العربية; Type: Residence; Bedrooms: ٤; Size: 380 sq m; Address: سهيل ٢, المرابع العربية, الإمارات"
+                    }
+                ],
+                "links": [
+                    "https://acme.ae/ar/",
+                    "https://acme.ae/listing/villa-4br-ranches/"
+                ]
+            }
+        },
+        {
+            "file": "links.html",
+            "url": "https://acme.ae/en/page.html?x=1",
+            "expected": {
+                "title": "Links test",
+                "description": null,
+                "lang": null,
+                "canonical": null,
+                "noindex": false,
+                "nofollow": false,
+                "chunks": [
+                    {
+                        "heading": "",
+                        "text": "A page with every kind of link, long enough to be indexed as a chunk of text.\nrelative parent with fragment root protocol relative query only fragment only absolute mail phone js data nofollow sponsored ugc duplicate spaced space no href empty"
+                    }
+                ],
+                "links": [
+                    "https://acme.ae/en/guides/villas/",
+                    "https://acme.ae/en/about/",
+                    "https://acme.ae/contact/",
+                    "https://cdn.acme.ae/brochure",
+                    "https://acme.ae/en/guides/?page=2",
+                    "https://acme.ae/en/guides/",
+                    "https://Other.example/x",
+                    "https://acme.ae/spaced/",
+                    "https://acme.ae/en/guides/my page.html"
+                ]
+            }
+        },
+        {
+            "file": "robots-noindex.html",
+            "url": "https://acme.ae/private/",
+            "expected": {
+                "title": "Private page",
+                "description": null,
+                "lang": null,
+                "canonical": null,
+                "noindex": true,
+                "nofollow": true,
+                "chunks": [
+                    {
+                        "heading": "",
+                        "text": "This page asks search engines and Yuzu not to index or follow it.\nNext"
+                    }
+                ],
+                "links": [
+                    "https://acme.ae/next/"
+                ]
+            }
+        },
+        {
+            "file": "robots-yuzubot.html",
+            "url": "https://acme.ae/yuzu-only/",
+            "expected": {
+                "title": "Only for Yuzu",
+                "description": null,
+                "lang": null,
+                "canonical": null,
+                "noindex": true,
+                "nofollow": false,
+                "chunks": [
+                    {
+                        "heading": "",
+                        "text": "Google is told noindex in its own tag; Yuzu in the yuzubot tag."
+                    }
+                ],
+                "links": []
+            }
+        },
+        {
+            "file": "canonical.html",
+            "url": "https://acme.ae/villas/page/2/",
+            "expected": {
+                "title": "Villas | Page 2",
+                "description": "OG description used as the fallback.",
+                "lang": null,
+                "canonical": "https://acme.ae/villas/?utm_source=x",
+                "noindex": false,
+                "nofollow": false,
+                "chunks": [
+                    {
+                        "heading": "",
+                        "text": "Second page of the villa list, pointing at the first as canonical."
+                    }
+                ],
+                "links": []
+            }
+        },
+        {
+            "file": "title-emdash.html",
+            "url": "https://acme.ae/downtown/",
+            "expected": {
+                "title": "Downtown apartments",
+                "description": null,
+                "lang": null,
+                "canonical": null,
+                "noindex": false,
+                "nofollow": false,
+                "chunks": [
+                    {
+                        "heading": "",
+                        "text": "Apartments near the Burj Khalifa and Dubai Mall."
+                    }
+                ],
+                "links": []
+            }
+        },
+        {
+            "file": "title-dot.html",
+            "url": "https://acme.ae/off-plan/",
+            "expected": {
+                "title": "Off-plan",
+                "description": null,
+                "lang": null,
+                "canonical": null,
+                "noindex": false,
+                "nofollow": false,
+                "chunks": [
+                    {
+                        "heading": "Ignored H1",
+                        "text": "Off-plan projects with payment plans over five years."
+                    }
+                ],
+                "links": []
+            }
+        },
+        {
+            "file": "title-fallback.html",
+            "url": "https://acme.ae/fallback/",
+            "expected": {
+                "title": "Heading used as title",
+                "description": null,
+                "lang": null,
+                "canonical": null,
+                "noindex": false,
+                "nofollow": false,
+                "chunks": [
+                    {
+                        "heading": "Heading used as title",
+                        "text": "When the title and og:title are empty, the first h1 is used."
+                    }
+                ],
+                "links": []
+            }
+        },
+        {
+            "file": "long.html",
+            "url": "https://acme.ae/guide/",
+            "expected": {
+                "title": "Area guide",
+                "description": null,
+                "lang": "en",
+                "canonical": null,
+                "noindex": false,
+                "nofollow": false,
+                "chunks": [
+                    {
+                        "heading": "Dubai Hills",
+                        "text": "Dubai Hills villas have large gardens and quiet streets near good schools. Dubai Hills villas have large gardens and quiet streets near good schools. Dubai Hills villas have large gardens and quiet streets near good schools. Dubai Hills villas have large gardens and quiet streets near good schools. Dubai Hills villas have large gardens and quiet streets near good schools. Dubai Hills villas have large gardens and quiet streets near good schools. Dubai Hills villas have large gardens and quiet streets near good schools. Dubai Hills villas have large gardens and quiet streets near good schools. Dubai Hills villas have large gardens and quiet streets near good schools. Dubai Hills villas have large gardens and quiet streets near good schools. Dubai Hills villas have large gardens and quiet streets near good schools. Dubai Hills villas have large gardens and quiet streets near good schools!"
+                    },
+                    {
+                        "heading": "Dubai Hills",
+                        "text": "Dubai Hills villas have large gardens and quiet streets near good schools? Dubai Hills villas have large gardens and quiet streets near good schools. Dubai Hills villas have large gardens and quiet streets near good schools. Dubai Hills villas have large gardens and quiet streets near good schools.\nShort."
+                    },
+                    {
+                        "heading": "أسئلة",
+                        "text": "هل الفلل في دبي هيلز مناسبة للعائلات؟ نعم، فهي قريبة من المدارس والحدائق والمتاجر الكبيرة، وتوفر مساحات خضراء واسعة للأطفال وممرات للمشي وركوب الدراجات طوال العام؟ هل الفلل في دبي هيلز مناسبة للعائلات؟ نعم، فهي قريبة من المدارس والحدائق والمتاجر الكبيرة، وتوفر مساحات خضراء واسعة للأطفال وممرات للمشي وركوب الدراجات طوال العام؟ هل الفلل في دبي هيلز مناسبة للعائلات؟ نعم، فهي قريبة من المدارس والحدائق والمتاجر الكبيرة، وتوفر مساحات خضراء واسعة للأطفال وممرات للمشي وركوب الدراجات طوال العام؟ هل الفلل في دبي هيلز مناسبة للعائلات؟ نعم، فهي قريبة من المدارس والحدائق والمتاجر الكبيرة، وتوفر مساحات خضراء واسعة للأطفال وممرات للمشي وركوب الدراجات طوال العام؟ هل الفلل في دبي هيلز مناسبة للعائلات؟ نعم، فهي قريبة من المدارس والحدائق والمتاجر الكبيرة، وتوفر مساحات خضراء واسعة للأطفال وممرات للمشي وركوب الدراجات طوال العام؟"
+                    },
+                    {
+                        "heading": "東京",
+                        "text": "東京の物件は駅に近いです。東京の物件は駅に近いです。東京の物件は駅に近いです。東京の物件は駅に近いです。東京の物件は駅に近いです。東京の物件は駅に近いです。東京の物件は駅に近いです。東京の物件は駅に近いです。東京の物件は駅に近いです。東京の物件は駅に近いです。東京の物件は駅に近いです。東京の物件は駅に近いです。東京の物件は駅に近いです。東京の物件は駅に近いです。東京の物件は駅に近いです。東京の物件は駅に近いです。東京の物件は駅に近いです。東京の物件は駅に近いです。東京の物件は駅に近いです。東京の物件は駅に近いです。東京の物件は駅に近いです。東京の物件は駅に近いです。東京の物件は駅に近いです。東京の物件は駅に近いです。東京の物件は駅に近いです。東京の物件は駅に近いです。東京の物件は駅に近いです。東京の物件は駅に近いです。東京の物件は駅に近いです。東京の物件は駅に近いです。東京の物件は駅に近いです。東京の物件は駅に近いです。東京の物件は駅に近いです。東京の物件は駅に近いです。東京の物件は駅に近いです。東京の物件は駅に近いです。東京の物件は駅に近いです。東京の物件は駅に近いです。東京の物件は駅に近いです。東京の物件は駅に近いです。東京の物件は駅に近いです。東京の物件は駅に近いです。東京の物件は駅に近いです。東京の物件は駅に近いです。東京の物件は駅に近いです。東京の物件は駅に近いです。東京の物件は駅に近いです。東京の物件は駅に近いです。東京の物件は駅に近いです。東京の物件は駅に近いです。東京の物件は駅に近いです。東京の物件は駅に近いです。東京の物件は駅に近いです。東京の物件は駅に近いです。東京の物件は駅に近いです。東京の物件は駅に近いです。東京の物件は駅に近いです。東京の物件は駅に近いです。東京の物件は駅に近いです。東京の物件は駅に近いです。東京の物件は駅に近いです。東京の物件は駅に近いです。東京の物件は駅に近いです。東京の物件は駅に近いです。東京の物件は駅に近いです。東京の物件は駅に近いです。東京の物件は駅に近いです。東京の物件は駅に近いです。東京の物件は駅に近いです。東京の"
+                    },
+                    {
+                        "heading": "東京",
+                        "text": "物件は駅に近いです。\nWordwithoutanyspacesatallthatgoesonandonandon Wordwithoutanyspacesatallthatgoesonandonandon Wordwithoutanyspacesatallthatgoesonandonandon Wordwithoutanyspacesatallthatgoesonandonandon Wordwithoutanyspacesatallthatgoesonandonandon Wordwithoutanyspacesatallthatgoesonandonandon Wordwithoutanyspacesatallthatgoesonandonandon Wordwithoutanyspacesatallthatgoesonandonandon Wordwithoutanyspacesatallthatgoesonandonandon Wordwithoutanyspacesatallthatgoesonandonandon Wordwithoutanyspacesatallthatgoesonandonandon Wordwithoutanyspacesatallthatgoesonandonandon Wordwithoutanyspacesatallthatgoesonandonandon Wordwithoutanyspacesatallthatgoesonandonandon Wordwithoutanyspacesatallthatgoesonandonandon Wordwithoutanyspacesatallthatgoesonandonandon Wordwithoutanyspacesatallthatgoesonandonandon Wordwithoutanyspacesatallthatgoesonandonandon Wordwithoutanyspacesatallthatgoesonandonandon\nWordwithoutanyspacesatallthatgoesonandonandon Wordwithoutanyspacesatallthatgoesonandonandon Wordwithoutanyspacesatallthatgoesonandonandon"
+                    }
+                ],
+                "links": []
+            }
+        },
+        {
+            "file": "lists-tables.html",
+            "url": "https://acme.ae/services/",
+            "expected": {
+                "title": "",
+                "description": null,
+                "lang": null,
+                "canonical": null,
+                "noindex": false,
+                "nofollow": false,
+                "chunks": [
+                    {
+                        "heading": "Services",
+                        "text": "- Property sales\n- Holiday rentals\n- Short stays\n- Monthly stays\n- Property management\nInspections\nSnagging reports\n- First step\n- Second step with a link"
+                    },
+                    {
+                        "heading": "Fees",
+                        "text": "Unclosed paragraph one\nUnclosed paragraph two with bold text\nFee table\nService | Fee\nSales | 2%\nRentals | 5% of annual rent\nRERA\nReal Estate Regulatory Agency\nDLD\nDubai Land Department\nQuoted advice from an agent.\nLine 1 Line 2"
+                    }
+                ],
+                "links": [
+                    "https://acme.ae/x"
+                ]
+            }
+        },
+        {
+            "file": "entities.html",
+            "url": "https://acme.ae/fr/menu/",
+            "expected": {
+                "title": "Café & Crème",
+                "description": "Prix: 10 € <TTC> \"frais\" — ©",
+                "lang": "fr",
+                "canonical": null,
+                "noindex": false,
+                "nofollow": false,
+                "chunks": [
+                    {
+                        "heading": "Entrées & plats",
+                        "text": "Crêpes à 8€, café à 3 € — menu « midi » … été ABC.\nCopyright © 2026 · Tous droits réservés ™ ½ ° × ÷ ± ² αβγ ← → ♥\nA B C D E\nInline span next and a comment text after break."
+                    }
+                ],
+                "links": []
+            }
+        },
+        {
+            "file": "jsonld-broken.html",
+            "url": "https://acme.ae/restaurant/",
+            "expected": {
+                "title": "Restaurant",
+                "description": null,
+                "lang": null,
+                "canonical": null,
+                "noindex": false,
+                "nofollow": false,
+                "chunks": [
+                    {
+                        "heading": "",
+                        "text": "Traditional Emirati food in Dubai Festival City."
+                    },
+                    {
+                        "heading": "Details",
+                        "text": "Name: Al Fanar Restaurant; Type: Restaurant; Address: Festival City, Dubai; Telephone: +971 4 000 1111; Opening hours: Mo-Th 12:00-23:00, Fr-Su 12:00-24:00; Description: Emirati dishes in a heritage setting."
+                    }
+                ],
+                "links": []
+            }
+        },
+        {
+            "file": "empty.html",
+            "url": "https://acme.ae/empty/",
+            "expected": {
+                "title": "",
+                "description": null,
+                "lang": null,
+                "canonical": null,
+                "noindex": false,
+                "nofollow": false,
+                "chunks": [],
+                "links": []
+            }
+        },
+        {
+            "file": "main-root.html",
+            "url": "https://acme.ae/main/",
+            "expected": {
+                "title": "Hero heading",
+                "description": null,
+                "lang": null,
+                "canonical": null,
+                "noindex": false,
+                "nofollow": false,
+                "chunks": [
+                    {
+                        "heading": "Inside main",
+                        "text": "Only this text is read, because the page has a main element."
+                    }
+                ],
+                "links": []
+            }
+        },
+        {
+            "file": "article-root.html",
+            "url": "https://acme.ae/article/",
+            "expected": {
+                "title": "",
+                "description": null,
+                "lang": null,
+                "canonical": null,
+                "noindex": false,
+                "nofollow": false,
+                "chunks": [
+                    {
+                        "heading": "Long article",
+                        "text": "This is the longest article on the page, so it becomes the content root of the extractor."
+                    }
+                ],
+                "links": []
+            }
+        },
+        {
+            "file": "div-root.html",
+            "url": "https://acme.ae/div/",
+            "expected": {
+                "title": "",
+                "description": null,
+                "lang": null,
+                "canonical": null,
+                "noindex": false,
+                "nofollow": false,
+                "chunks": [
+                    {
+                        "heading": "Plain divs",
+                        "text": "No main, no article: the body is read."
+                    },
+                    {
+                        "heading": "Villa card",
+                        "text": "Card text inside a link.\nSpan one,span two"
+                    },
+                    {
+                        "heading": "Section",
+                        "text": "Section text continues."
+                    }
+                ],
+                "links": [
+                    "https://acme.ae/villa/"
+                ]
+            }
+        },
+        {
+            "file": "headings-only.html",
+            "url": "https://acme.ae/headings/",
+            "expected": {
+                "title": "0",
+                "description": null,
+                "lang": null,
+                "canonical": null,
+                "noindex": false,
+                "nofollow": false,
+                "chunks": [
+                    {
+                        "heading": "",
+                        "text": "Only\nHeadings\nHere"
+                    }
+                ],
+                "links": []
+            }
+        },
+        {
+            "file": "tiny-chunks.html",
+            "url": "https://acme.ae/tiny/",
+            "expected": {
+                "title": "",
+                "description": null,
+                "lang": null,
+                "canonical": null,
+                "noindex": false,
+                "nofollow": false,
+                "chunks": [
+                    {
+                        "heading": "Proper section",
+                        "text": "This section has enough text to pass the tiny filter."
+                    }
+                ],
+                "links": []
+            }
+        },
+        {
+            "file": "cp1252.html",
+            "url": "https://acme.ae/cp1252/",
+            "expected": {
+                "title": "Café",
+                "description": null,
+                "lang": null,
+                "canonical": null,
+                "noindex": false,
+                "nofollow": false,
+                "chunks": [
+                    {
+                        "heading": "",
+                        "text": "Prês: 5€, “quoted” naïve …"
+                    }
+                ],
+                "links": []
+            }
+        },
+        {
+            "file": "latin1-undeclared.html",
+            "url": "https://acme.ae/latin1/",
+            "expected": {
+                "title": "Fiancée",
+                "description": null,
+                "lang": null,
+                "canonical": null,
+                "noindex": false,
+                "nofollow": false,
+                "chunks": [
+                    {
+                        "heading": "",
+                        "text": "Façade, déjà vu, £5 and ½."
+                    }
+                ],
+                "links": []
+            }
+        },
+        {
+            "file": "iso-8859-1.html",
+            "url": "https://acme.ae/iso/",
+            "expected": {
+                "title": "Grüße",
+                "description": null,
+                "lang": null,
+                "canonical": null,
+                "noindex": false,
+                "nofollow": false,
+                "chunks": [
+                    {
+                        "heading": "",
+                        "text": "Straße µ © €"
+                    }
+                ],
+                "links": []
+            }
+        },
+        {
+            "file": "bom.html",
+            "url": "https://acme.ae/bom/",
+            "expected": {
+                "title": "BOM page",
+                "description": null,
+                "lang": null,
+                "canonical": null,
+                "noindex": false,
+                "nofollow": false,
+                "chunks": [
+                    {
+                        "heading": "",
+                        "text": "Starts with a byte order mark: é."
+                    }
+                ],
+                "links": []
+            }
+        }
+    ]
+}

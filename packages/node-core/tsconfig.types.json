@@ -1,0 +1,15 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "noEmit": false,
+    "declaration": true,
+    "emitDeclarationOnly": true,
+    "declarationMap": false,
+    "outDir": "./types",
+    "rootDir": "./src",
+    "newLine": "lf",
+    "removeComments": false,
+    "stripInternal": true
+  },
+  "include": ["src/**/*.js"]
+}

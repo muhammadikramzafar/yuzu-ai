@@ -1,0 +1,78 @@
+# Yuzu AI with Docker Compose (spec/v0.3.md 17.2). See docs/install/docker.md.
+#
+# Before the first start, in this folder:
+#   openssl rand -hex 32 > yuzu_secret.txt
+#   sudo chown 1000:1000 yuzu_secret.txt && chmod 400 yuzu_secret.txt   # readable by the container user
+#   (keep a copy of this file somewhere safe: the stored keys and the admin password depend on it)
+# Then:
+#   docker compose up -d --build
+#   docker compose exec yuzu node packages/node-core/bin/yuzu.js setup-code
+
+services:
+  yuzu:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    image: yuzu-ai:local
+    restart: unless-stopped
+    init: true
+    # Bound to 127.0.0.1 on purpose: only a reverse proxy on this host (Caddy, nginx) can reach Yuzu.
+    # YUZU_TRUST_PROXY=1 below makes Yuzu believe the X-Forwarded-For header from whoever connects.
+    # If the port were open to the internet, any visitor could send a made-up address and dodge the
+    # rate limits. Publishing "8080:8080" is only safe without YUZU_TRUST_PROXY (or with
+    # YUZU_IP_HEADER set to a header your proxy always overwrites).
+    ports:
+      - "127.0.0.1:8080:8080"
+    environment:
+      YUZU_SITE_URL: https://your-site.example
+      YUZU_SITE_NAME: Your business
+      YUZU_TRUST_PROXY: "1"
+      YUZU_SECRET_FILE: /run/secrets/yuzu_secret
+      # AI keys: save them in the admin panel, or set them here, e.g.
+      # YUZU_GROQ_KEY: gsk_...
+      # Email for lead and budget notices (SMTP):
+      # YUZU_SMTP_URL: smtps://user:pass@smtp.example:465
+      # YUZU_MAIL_FROM: yuzu@your-site.example
+      # MySQL / MariaDB or Postgres instead of SQLite on the volume (see the db service below):
+      # YUZU_DATABASE: mysql://yuzu:change-me@db:3306/yuzu
+      # YUZU_DATABASE: postgres://yuzu:change-me@db:5432/yuzu
+    secrets:
+      - yuzu_secret
+    volumes:
+      - yuzu-data:/data
+    read_only: true
+    tmpfs:
+      - /tmp
+    # The health check is built into the image (GET /yuzu/health).
+    # depends_on: [db]
+
+  # Optional database server. Uncomment, and set YUZU_DATABASE above.
+  # db:
+  #   image: mariadb:11
+  #   restart: unless-stopped
+  #   environment:
+  #     MARIADB_DATABASE: yuzu
+  #     MARIADB_USER: yuzu
+  #     MARIADB_PASSWORD: change-me
+  #     MARIADB_RANDOM_ROOT_PASSWORD: "1"
+  #   volumes:
+  #     - db-data:/var/lib/mysql
+  #
+  # Postgres instead:
+  # db:
+  #   image: postgres:17-alpine
+  #   restart: unless-stopped
+  #   environment:
+  #     POSTGRES_DB: yuzu
+  #     POSTGRES_USER: yuzu
+  #     POSTGRES_PASSWORD: change-me
+  #   volumes:
+  #     - db-data:/var/lib/postgresql/data
+
+secrets:
+  yuzu_secret:
+    file: ./yuzu_secret.txt
+
+volumes:
+  yuzu-data: {}
+  # db-data: {}

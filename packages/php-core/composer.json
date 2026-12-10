@@ -1,0 +1,28 @@
+{
+  "name": "yuzu-ai/core",
+  "description": "Yuzu AI core engine: free-first AI providers with fallback, chat API, storage and limits. Framework-free PHP.",
+  "type": "library",
+  "license": "MIT",
+  "keywords": ["ai", "chatbot", "assistant", "arabic", "rag", "groq", "openrouter", "cloudflare"],
+  "homepage": "https://github.com/muhammadikramzafar/yuzu-ai",
+  "authors": [{ "name": "Muhammad Ikram Zafar", "homepage": "https://muhammadikram.dev" }],
+  "require": {
+    "php": ">=8.1",
+    "ext-curl": "*",
+    "ext-json": "*",
+    "ext-mbstring": "*",
+    "ext-openssl": "*",
+    "ext-pdo": "*"
+  },
+  "suggest": {
+    "ext-pdo_sqlite": "Default storage (a single file, no database server needed)",
+    "ext-pdo_mysql": "Store data in MySQL/MariaDB instead of SQLite",
+    "ext-intl": "Better Arabic and Unicode text normalisation"
+  },
+  "autoload": {
+    "psr-4": { "Yuzu\\": "src/" }
+  },
+  "scripts": {
+    "test": "php tests/run.php"
+  }
+}

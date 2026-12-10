@@ -1,0 +1,2768 @@
+{
+    "$comment": "Knowledge\\Tokens, Synonyms and Index::search() cases (spec/v0.3.md 9.3, 21.2), generated from the PHP core by tools/fixtures/search.php. Do not edit by hand. Search: limit 8, perDocument 2; compare (url, heading) order exactly and each score within 0.0001.",
+    "normalise_arabic": [
+        {
+            "input": "أحمد",
+            "normalised": "احمد"
+        },
+        {
+            "input": "إمارات",
+            "normalised": "امارات"
+        },
+        {
+            "input": "آمنة",
+            "normalised": "امنه"
+        },
+        {
+            "input": "ٱلله",
+            "normalised": "الله"
+        },
+        {
+            "input": "مدينة",
+            "normalised": "مدينه"
+        },
+        {
+            "input": "مستشفى",
+            "normalised": "مستشفي"
+        },
+        {
+            "input": "مؤسسة",
+            "normalised": "موسسه"
+        },
+        {
+            "input": "رئيس",
+            "normalised": "رييس"
+        },
+        {
+            "input": "شـــقة",
+            "normalised": "شقه"
+        },
+        {
+            "input": "فِيلَّا",
+            "normalised": "فيلا"
+        },
+        {
+            "input": "٢٠٢٦",
+            "normalised": "2026"
+        },
+        {
+            "input": "۲۰۲۶",
+            "normalised": "2026"
+        },
+        {
+            "input": "Villa فيلا 3",
+            "normalised": "Villa فيلا 3"
+        },
+        {
+            "input": "سُؤَالٌ",
+            "normalised": "سوال"
+        },
+        {
+            "input": "هـٰذا",
+            "normalised": "هذا"
+        },
+        {
+            "input": "ABC ١٢٣ def",
+            "normalised": "ABC 123 def"
+        },
+        {
+            "input": "",
+            "normalised": ""
+        }
+    ],
+    "terms": [
+        {
+            "text": "villas properties boxes glasses bus analysis",
+            "terms": [
+                [
+                    "villa",
+                    1
+                ],
+                [
+                    "property",
+                    1
+                ],
+                [
+                    "box",
+                    1
+                ],
+                [
+                    "glass",
+                    1
+                ],
+                [
+                    "bus",
+                    1
+                ],
+                [
+                    "analysis",
+                    1
+                ]
+            ]
+        },
+        {
+            "text": "booking listed agreed seeing feed",
+            "terms": [
+                [
+                    "book",
+                    1
+                ],
+                [
+                    "list",
+                    1
+                ],
+                [
+                    "agreed",
+                    1
+                ],
+                [
+                    "see",
+                    1
+                ],
+                [
+                    "feed",
+                    1
+                ]
+            ]
+        },
+        {
+            "text": "the villa is in the marina and it has a pool",
+            "terms": [
+                [
+                    "villa",
+                    1
+                ],
+                [
+                    "marina",
+                    1
+                ],
+                [
+                    "pool",
+                    1
+                ]
+            ]
+        },
+        {
+            "text": "2026 2026 1",
+            "terms": [
+                [
+                    "2026",
+                    2
+                ]
+            ]
+        },
+        {
+            "text": "والفلل بالشقة للبيع فللها مشاريعنا السيارات مهندسون",
+            "terms": [
+                [
+                    "فلل",
+                    2
+                ],
+                [
+                    "شق",
+                    1
+                ],
+                [
+                    "بيع",
+                    1
+                ],
+                [
+                    "مشاريع",
+                    1
+                ],
+                [
+                    "سيار",
+                    1
+                ],
+                [
+                    "مهندس",
+                    1
+                ]
+            ]
+        },
+        {
+            "text": "ذهبت إلى السوق في دبي",
+            "terms": [
+                [
+                    "ذهبت",
+                    1
+                ],
+                [
+                    "سوق",
+                    1
+                ],
+                [
+                    "دب",
+                    1
+                ]
+            ]
+        },
+        {
+            "text": "a b c 1 x",
+            "terms": []
+        },
+        {
+            "text": "abbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc بببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببب ببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببب",
+            "terms": [
+                [
+                    "abbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+                    1
+                ],
+                [
+                    "بببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببب",
+                    1
+                ]
+            ]
+        },
+        {
+            "text": "I love 😀 emoji 👍🏽 dubai",
+            "terms": [
+                [
+                    "love",
+                    1
+                ],
+                [
+                    "emoji",
+                    1
+                ],
+                [
+                    "dubai",
+                    1
+                ]
+            ]
+        },
+        {
+            "text": "東京 タワー 𠀀𠀁 北京",
+            "terms": [
+                [
+                    "東京",
+                    1
+                ],
+                [
+                    "タワー",
+                    1
+                ],
+                [
+                    "𠀀𠀁",
+                    1
+                ],
+                [
+                    "北京",
+                    1
+                ]
+            ]
+        },
+        {
+            "text": "café café CAFÉ",
+            "terms": [
+                [
+                    "cafe",
+                    1
+                ],
+                [
+                    "café",
+                    2
+                ]
+            ]
+        },
+        {
+            "text": "İstanbul ISTANBUL istanbul",
+            "terms": [
+                [
+                    "stanbul",
+                    1
+                ],
+                [
+                    "istanbul",
+                    2
+                ]
+            ]
+        },
+        {
+            "text": "ΑΘΗΝΑ Αθήνα",
+            "terms": [
+                [
+                    "αθηνα",
+                    1
+                ],
+                [
+                    "αθήνα",
+                    1
+                ]
+            ]
+        },
+        {
+            "text": "visit https://example.ae/villas?x=1 or mail sales@example.ae",
+            "terms": [
+                [
+                    "visit",
+                    1
+                ],
+                [
+                    "http",
+                    1
+                ],
+                [
+                    "example",
+                    2
+                ],
+                [
+                    "ae",
+                    2
+                ],
+                [
+                    "villa",
+                    1
+                ],
+                [
+                    "mail",
+                    1
+                ],
+                [
+                    "sale",
+                    1
+                ]
+            ]
+        },
+        {
+            "text": "Price: AED 1,250,000 (3BR) — 2,400 sq.ft!",
+            "terms": [
+                [
+                    "price",
+                    1
+                ],
+                [
+                    "aed",
+                    1
+                ],
+                [
+                    "250",
+                    1
+                ],
+                [
+                    "000",
+                    1
+                ],
+                [
+                    "3br",
+                    1
+                ],
+                [
+                    "400",
+                    1
+                ],
+                [
+                    "sq",
+                    1
+                ],
+                [
+                    "ft",
+                    1
+                ]
+            ]
+        },
+        {
+            "text": "وكالة عقارية في دبي مارينا",
+            "terms": [
+                [
+                    "كال",
+                    1
+                ],
+                [
+                    "عقار",
+                    1
+                ],
+                [
+                    "دب",
+                    1
+                ],
+                [
+                    "ماري",
+                    1
+                ]
+            ]
+        },
+        {
+            "text": "الشقة الشقه الشقق شقق",
+            "terms": [
+                [
+                    "شق",
+                    2
+                ],
+                [
+                    "شقق",
+                    2
+                ]
+            ]
+        },
+        {
+            "text": "أسعار اسعار إيجار",
+            "terms": [
+                [
+                    "اسعار",
+                    2
+                ],
+                [
+                    "ايجار",
+                    1
+                ]
+            ]
+        },
+        {
+            "text": "فيلا فيلّا الفلل فلل فلة",
+            "terms": [
+                [
+                    "فيلا",
+                    2
+                ],
+                [
+                    "فلل",
+                    2
+                ],
+                [
+                    "فل",
+                    1
+                ]
+            ]
+        },
+        {
+            "text": "ready-to-move off_plan 24/7 e-mail",
+            "terms": [
+                [
+                    "ready",
+                    1
+                ],
+                [
+                    "move",
+                    1
+                ],
+                [
+                    "off",
+                    1
+                ],
+                [
+                    "plan",
+                    1
+                ],
+                [
+                    "24",
+                    1
+                ],
+                [
+                    "mail",
+                    1
+                ]
+            ]
+        },
+        {
+            "text": "tab\tnew\nline",
+            "terms": [
+                [
+                    "tab",
+                    1
+                ],
+                [
+                    "new",
+                    1
+                ],
+                [
+                    "line",
+                    1
+                ]
+            ]
+        },
+        {
+            "text": "",
+            "terms": []
+        },
+        {
+            "text": "running runs ran cities city flies glasses passes buses",
+            "terms": [
+                [
+                    "runn",
+                    1
+                ],
+                [
+                    "run",
+                    1
+                ],
+                [
+                    "ran",
+                    1
+                ],
+                [
+                    "city",
+                    2
+                ],
+                [
+                    "fly",
+                    1
+                ],
+                [
+                    "glass",
+                    1
+                ],
+                [
+                    "pass",
+                    1
+                ],
+                [
+                    "buse",
+                    1
+                ]
+            ]
+        },
+        {
+            "text": "ROI rera DLD jvc JVC",
+            "terms": [
+                [
+                    "roi",
+                    1
+                ],
+                [
+                    "rera",
+                    1
+                ],
+                [
+                    "dld",
+                    1
+                ],
+                [
+                    "jvc",
+                    2
+                ]
+            ]
+        },
+        {
+            "text": "مرحبا شكرا ممكن اريد",
+            "terms": []
+        }
+    ],
+    "stem": [
+        {
+            "word": "villas",
+            "stem": "villa"
+        },
+        {
+            "word": "properties",
+            "stem": "property"
+        },
+        {
+            "word": "boxes",
+            "stem": "box"
+        },
+        {
+            "word": "glasses",
+            "stem": "glass"
+        },
+        {
+            "word": "churches",
+            "stem": "church"
+        },
+        {
+            "word": "wishes",
+            "stem": "wish"
+        },
+        {
+            "word": "bus",
+            "stem": "bus"
+        },
+        {
+            "word": "analysis",
+            "stem": "analysis"
+        },
+        {
+            "word": "booking",
+            "stem": "book"
+        },
+        {
+            "word": "listed",
+            "stem": "list"
+        },
+        {
+            "word": "agreed",
+            "stem": "agreed"
+        },
+        {
+            "word": "cities",
+            "stem": "city"
+        },
+        {
+            "word": "flies",
+            "stem": "fly"
+        },
+        {
+            "word": "ties",
+            "stem": "tie"
+        },
+        {
+            "word": "pass",
+            "stem": "pass"
+        },
+        {
+            "word": "news",
+            "stem": "new"
+        },
+        {
+            "word": "running",
+            "stem": "runn"
+        },
+        {
+            "word": "sing",
+            "stem": "sing"
+        },
+        {
+            "word": "used",
+            "stem": "used"
+        },
+        {
+            "word": "feed",
+            "stem": "feed"
+        },
+        {
+            "word": "والفلل",
+            "stem": "فلل"
+        },
+        {
+            "word": "بالشقة",
+            "stem": "شقة"
+        },
+        {
+            "word": "للبيع",
+            "stem": "بيع"
+        },
+        {
+            "word": "فللها",
+            "stem": "فلل"
+        },
+        {
+            "word": "مشاريعنا",
+            "stem": "مشاريع"
+        },
+        {
+            "word": "السيارات",
+            "stem": "سيار"
+        },
+        {
+            "word": "مهندسون",
+            "stem": "مهندس"
+        },
+        {
+            "word": "وطن",
+            "stem": "وطن"
+        },
+        {
+            "word": "ولد",
+            "stem": "ولد"
+        },
+        {
+            "word": "كتابهم",
+            "stem": "كتاب"
+        },
+        {
+            "word": "abc123",
+            "stem": "abc123"
+        },
+        {
+            "word": "2026",
+            "stem": "2026"
+        },
+        {
+            "word": "فلل",
+            "stem": "فلل"
+        },
+        {
+            "word": "استوديو",
+            "stem": "استوديو"
+        },
+        {
+            "word": "Villas",
+            "stem": "Villas"
+        }
+    ],
+    "synonyms_expand": [
+        {
+            "pack": "real_estate",
+            "query": "jvc villas",
+            "groups": [
+                [
+                    [
+                        "jvc"
+                    ],
+                    [
+                        "jumeirah",
+                        "village",
+                        "circle"
+                    ],
+                    [
+                        "قر",
+                        "جميرا",
+                        "داير"
+                    ]
+                ],
+                [
+                    [
+                        "villa"
+                    ],
+                    [
+                        "فيلا"
+                    ],
+                    [
+                        "فل"
+                    ],
+                    [
+                        "فلل"
+                    ]
+                ]
+            ]
+        },
+        {
+            "pack": "real_estate",
+            "query": "jumeirah village circle",
+            "groups": [
+                [
+                    [
+                        "jvc"
+                    ],
+                    [
+                        "jumeirah",
+                        "village",
+                        "circle"
+                    ],
+                    [
+                        "قر",
+                        "جميرا",
+                        "داير"
+                    ]
+                ]
+            ]
+        },
+        {
+            "pack": "real_estate",
+            "query": "dubai marina apartments",
+            "groups": [
+                [
+                    [
+                        "marina"
+                    ],
+                    [
+                        "dubai",
+                        "marina"
+                    ],
+                    [
+                        "دب",
+                        "ماري"
+                    ],
+                    [
+                        "مرس",
+                        "دب"
+                    ]
+                ],
+                [
+                    [
+                        "apartment"
+                    ],
+                    [
+                        "flat"
+                    ],
+                    [
+                        "شق"
+                    ],
+                    [
+                        "شقق"
+                    ]
+                ]
+            ]
+        },
+        {
+            "pack": "real_estate",
+            "query": "villas in dubai marina for sale",
+            "groups": [
+                [
+                    [
+                        "villa"
+                    ],
+                    [
+                        "فيلا"
+                    ],
+                    [
+                        "فل"
+                    ],
+                    [
+                        "فلل"
+                    ]
+                ],
+                [
+                    [
+                        "marina"
+                    ],
+                    [
+                        "dubai",
+                        "marina"
+                    ],
+                    [
+                        "دب",
+                        "ماري"
+                    ],
+                    [
+                        "مرس",
+                        "دب"
+                    ]
+                ],
+                [
+                    [
+                        "buy"
+                    ],
+                    [
+                        "purchase"
+                    ],
+                    [
+                        "sale"
+                    ],
+                    [
+                        "شراء"
+                    ],
+                    [
+                        "بيع"
+                    ]
+                ]
+            ]
+        },
+        {
+            "pack": "real_estate",
+            "query": "شقة في دبي مارينا",
+            "groups": [
+                [
+                    [
+                        "apartment"
+                    ],
+                    [
+                        "flat"
+                    ],
+                    [
+                        "شق"
+                    ],
+                    [
+                        "شقق"
+                    ]
+                ],
+                [
+                    [
+                        "marina"
+                    ],
+                    [
+                        "dubai",
+                        "marina"
+                    ],
+                    [
+                        "دب",
+                        "ماري"
+                    ],
+                    [
+                        "مرس",
+                        "دب"
+                    ]
+                ]
+            ]
+        },
+        {
+            "pack": "real_estate",
+            "query": "payment plan installments",
+            "groups": [
+                [
+                    [
+                        "payment",
+                        "plan"
+                    ],
+                    [
+                        "instalment"
+                    ],
+                    [
+                        "installment"
+                    ],
+                    [
+                        "خط",
+                        "دفع"
+                    ],
+                    [
+                        "اقساط"
+                    ]
+                ],
+                [
+                    [
+                        "payment",
+                        "plan"
+                    ],
+                    [
+                        "instalment"
+                    ],
+                    [
+                        "installment"
+                    ],
+                    [
+                        "خط",
+                        "دفع"
+                    ],
+                    [
+                        "اقساط"
+                    ]
+                ]
+            ]
+        },
+        {
+            "pack": "ecommerce",
+            "query": "الدفع عند الاستلام",
+            "groups": [
+                [
+                    [
+                        "cash",
+                        "delivery"
+                    ],
+                    [
+                        "cod"
+                    ],
+                    [
+                        "pay",
+                        "delivery"
+                    ],
+                    [
+                        "دفع",
+                        "استلام"
+                    ],
+                    [
+                        "كاش",
+                        "استلام"
+                    ]
+                ]
+            ]
+        },
+        {
+            "pack": "ecommerce",
+            "query": "cash on delivery cod",
+            "groups": [
+                [
+                    [
+                        "cash",
+                        "delivery"
+                    ],
+                    [
+                        "cod"
+                    ],
+                    [
+                        "pay",
+                        "delivery"
+                    ],
+                    [
+                        "دفع",
+                        "استلام"
+                    ],
+                    [
+                        "كاش",
+                        "استلام"
+                    ]
+                ],
+                [
+                    [
+                        "cash",
+                        "delivery"
+                    ],
+                    [
+                        "cod"
+                    ],
+                    [
+                        "pay",
+                        "delivery"
+                    ],
+                    [
+                        "دفع",
+                        "استلام"
+                    ],
+                    [
+                        "كاش",
+                        "استلام"
+                    ]
+                ]
+            ]
+        },
+        {
+            "pack": "ecommerce",
+            "query": "track my order status",
+            "groups": [
+                [
+                    [
+                        "track"
+                    ],
+                    [
+                        "track",
+                        "order"
+                    ],
+                    [
+                        "order",
+                        "status"
+                    ],
+                    [
+                        "تتبع"
+                    ],
+                    [
+                        "تتبع",
+                        "طلب"
+                    ],
+                    [
+                        "حال",
+                        "طلب"
+                    ]
+                ],
+                [
+                    [
+                        "status"
+                    ]
+                ]
+            ]
+        },
+        {
+            "pack": "ecommerce",
+            "query": "same day delivery dubai",
+            "groups": [
+                [
+                    [
+                        "same",
+                        "day"
+                    ],
+                    [
+                        "express"
+                    ],
+                    [
+                        "next",
+                        "day"
+                    ],
+                    [
+                        "نفس",
+                        "يوم"
+                    ],
+                    [
+                        "توصيل",
+                        "سريع"
+                    ]
+                ],
+                [
+                    [
+                        "delivery"
+                    ],
+                    [
+                        "shipp"
+                    ],
+                    [
+                        "deliver"
+                    ],
+                    [
+                        "ship"
+                    ],
+                    [
+                        "توصيل"
+                    ],
+                    [
+                        "شحن"
+                    ]
+                ],
+                [
+                    [
+                        "dubai"
+                    ],
+                    [
+                        "دب"
+                    ]
+                ]
+            ]
+        },
+        {
+            "pack": "real_estate",
+            "query": "helicopter tours",
+            "groups": [
+                [
+                    [
+                        "helicopter"
+                    ]
+                ],
+                [
+                    [
+                        "tour"
+                    ]
+                ]
+            ]
+        },
+        {
+            "pack": null,
+            "query": "jvc villas",
+            "groups": [
+                [
+                    [
+                        "jvc"
+                    ]
+                ],
+                [
+                    [
+                        "villa"
+                    ]
+                ]
+            ]
+        }
+    ],
+    "search": [
+        {
+            "name": "english",
+            "synonyms": "real_estate",
+            "documents": [
+                {
+                    "url": "https://palm.ae/dubai-hills",
+                    "title": "Dubai Hills villas",
+                    "lang": "en",
+                    "chunks": [
+                        {
+                            "heading": "Villas for sale",
+                            "text": "Four and five bedroom villas in Dubai Hills Estate, ready to move in, from AED 6.2 million."
+                        },
+                        {
+                            "heading": "Payment plan",
+                            "text": "20% down payment and 80% on handover. Mortgage advice is available."
+                        },
+                        {
+                            "heading": "Community",
+                            "text": "Parks, schools and a golf course are a short walk from every villa."
+                        }
+                    ]
+                },
+                {
+                    "url": "https://palm.ae/jvc",
+                    "title": "JVC apartments",
+                    "lang": "en",
+                    "chunks": [
+                        {
+                            "heading": "Studios",
+                            "text": "Studio and one bedroom apartments in Jumeirah Village Circle with a pool and gym."
+                        },
+                        {
+                            "heading": "Rental yield",
+                            "text": "Investors see a rental yield of seven percent in JVC."
+                        }
+                    ]
+                },
+                {
+                    "url": "https://palm.ae/marina",
+                    "title": "Dubai Marina flats",
+                    "lang": "en",
+                    "chunks": [
+                        {
+                            "heading": "Sea views",
+                            "text": "Two bedroom flats with sea views in Dubai Marina, close to the tram."
+                        },
+                        {
+                            "heading": "",
+                            "text": "Rent a furnished apartment by the month or by the year."
+                        }
+                    ]
+                },
+                {
+                    "url": "https://palm.ae/contact",
+                    "title": "Contact us",
+                    "lang": "en",
+                    "chunks": [
+                        {
+                            "heading": "Office",
+                            "text": "Our office is in Business Bay. Open Monday to Saturday, 9am to 6pm."
+                        }
+                    ]
+                },
+                {
+                    "url": "https://palm.ae/golden-visa",
+                    "title": "Golden visa",
+                    "lang": "en",
+                    "chunks": [
+                        {
+                            "heading": "Who qualifies",
+                            "text": "Buy property worth two million dirhams or more and apply for a golden visa."
+                        },
+                        {
+                            "heading": "Documents",
+                            "text": "Title deed, passport copy and a recent photo."
+                        }
+                    ]
+                },
+                {
+                    "url": "https://palm.ae/palm",
+                    "title": "Palm Jumeirah",
+                    "lang": "en",
+                    "chunks": [
+                        {
+                            "heading": "Signature villas",
+                            "text": "Beachfront villas on the Palm with private pools."
+                        },
+                        {
+                            "heading": "Signature villas",
+                            "text": "Beachfront villas on the Palm with private pools."
+                        }
+                    ]
+                },
+                {
+                    "url": "https://palm.ae/blog/handover",
+                    "title": "What happens at handover",
+                    "lang": "en",
+                    "chunks": [
+                        {
+                            "heading": "Snagging",
+                            "text": "Check every room before handover and list defects for the developer."
+                        }
+                    ]
+                },
+                {
+                    "url": "https://palm.ae/off-plan",
+                    "title": "Off-plan projects",
+                    "lang": "en",
+                    "chunks": [
+                        {
+                            "heading": "Launches",
+                            "text": "New off plan launches in Dubai South and Dubailand with installments over five years."
+                        }
+                    ]
+                }
+            ],
+            "cases": [
+                {
+                    "query": "villas in Dubai Hills",
+                    "expected": [
+                        {
+                            "url": "https://palm.ae/dubai-hills",
+                            "heading": "Villas for sale",
+                            "score": 1.0
+                        },
+                        {
+                            "url": "https://palm.ae/dubai-hills",
+                            "heading": "Community",
+                            "score": 0.8727
+                        },
+                        {
+                            "url": "https://palm.ae/palm",
+                            "heading": "Signature villas",
+                            "score": 0.4202
+                        },
+                        {
+                            "url": "https://palm.ae/palm",
+                            "heading": "Signature villas",
+                            "score": 0.4202
+                        },
+                        {
+                            "url": "https://palm.ae/marina",
+                            "heading": "Sea views",
+                            "score": 0.0518
+                        },
+                        {
+                            "url": "https://palm.ae/marina",
+                            "heading": "",
+                            "score": 0.0456
+                        },
+                        {
+                            "url": "https://palm.ae/off-plan",
+                            "heading": "Launches",
+                            "score": 0.0355
+                        }
+                    ]
+                },
+                {
+                    "query": "payment plan",
+                    "expected": [
+                        {
+                            "url": "https://palm.ae/dubai-hills",
+                            "heading": "Payment plan",
+                            "score": 1.0
+                        },
+                        {
+                            "url": "https://palm.ae/off-plan",
+                            "heading": "Launches",
+                            "score": 0.8432
+                        }
+                    ]
+                },
+                {
+                    "query": "jvc studio",
+                    "expected": [
+                        {
+                            "url": "https://palm.ae/jvc",
+                            "heading": "Studios",
+                            "score": 1.0
+                        },
+                        {
+                            "url": "https://palm.ae/jvc",
+                            "heading": "Rental yield",
+                            "score": 0.4324
+                        },
+                        {
+                            "url": "https://palm.ae/palm",
+                            "heading": "Signature villas",
+                            "score": 0.0528
+                        },
+                        {
+                            "url": "https://palm.ae/palm",
+                            "heading": "Signature villas",
+                            "score": 0.0528
+                        }
+                    ]
+                },
+                {
+                    "query": "jumeirah village circle apartments",
+                    "expected": [
+                        {
+                            "url": "https://palm.ae/jvc",
+                            "heading": "Studios",
+                            "score": 1.0
+                        },
+                        {
+                            "url": "https://palm.ae/jvc",
+                            "heading": "Rental yield",
+                            "score": 0.8504
+                        },
+                        {
+                            "url": "https://palm.ae/marina",
+                            "heading": "Sea views",
+                            "score": 0.4378
+                        },
+                        {
+                            "url": "https://palm.ae/marina",
+                            "heading": "",
+                            "score": 0.4274
+                        },
+                        {
+                            "url": "https://palm.ae/palm",
+                            "heading": "Signature villas",
+                            "score": 0.0604
+                        },
+                        {
+                            "url": "https://palm.ae/palm",
+                            "heading": "Signature villas",
+                            "score": 0.0604
+                        }
+                    ]
+                },
+                {
+                    "query": "apartment with sea view in the marina",
+                    "expected": [
+                        {
+                            "url": "https://palm.ae/marina",
+                            "heading": "Sea views",
+                            "score": 1.0
+                        },
+                        {
+                            "url": "https://palm.ae/marina",
+                            "heading": "",
+                            "score": 0.4795
+                        },
+                        {
+                            "url": "https://palm.ae/jvc",
+                            "heading": "Studios",
+                            "score": 0.2257
+                        },
+                        {
+                            "url": "https://palm.ae/jvc",
+                            "heading": "Rental yield",
+                            "score": 0.213
+                        },
+                        {
+                            "url": "https://palm.ae/dubai-hills",
+                            "heading": "Villas for sale",
+                            "score": 0.0266
+                        },
+                        {
+                            "url": "https://palm.ae/dubai-hills",
+                            "heading": "Community",
+                            "score": 0.0211
+                        },
+                        {
+                            "url": "https://palm.ae/off-plan",
+                            "heading": "Launches",
+                            "score": 0.0191
+                        }
+                    ]
+                },
+                {
+                    "query": "golden visa documents",
+                    "expected": [
+                        {
+                            "url": "https://palm.ae/golden-visa",
+                            "heading": "Documents",
+                            "score": 1.0
+                        },
+                        {
+                            "url": "https://palm.ae/golden-visa",
+                            "heading": "Who qualifies",
+                            "score": 0.576
+                        }
+                    ]
+                },
+                {
+                    "query": "beachfront villas palm",
+                    "expected": [
+                        {
+                            "url": "https://palm.ae/palm",
+                            "heading": "Signature villas",
+                            "score": 1.0
+                        },
+                        {
+                            "url": "https://palm.ae/palm",
+                            "heading": "Signature villas",
+                            "score": 1.0
+                        },
+                        {
+                            "url": "https://palm.ae/dubai-hills",
+                            "heading": "Villas for sale",
+                            "score": 0.2903
+                        },
+                        {
+                            "url": "https://palm.ae/dubai-hills",
+                            "heading": "Community",
+                            "score": 0.2867
+                        },
+                        {
+                            "url": "https://palm.ae/jvc",
+                            "heading": "Studios",
+                            "score": 0.056
+                        }
+                    ]
+                },
+                {
+                    "query": "helicopter",
+                    "expected": []
+                },
+                {
+                    "query": "the and of is",
+                    "expected": []
+                },
+                {
+                    "query": "office opening hours",
+                    "expected": [
+                        {
+                            "url": "https://palm.ae/contact",
+                            "heading": "Office",
+                            "score": 0.7667
+                        }
+                    ]
+                },
+                {
+                    "query": "rental yield JVC",
+                    "expected": [
+                        {
+                            "url": "https://palm.ae/jvc",
+                            "heading": "Rental yield",
+                            "score": 1.0
+                        },
+                        {
+                            "url": "https://palm.ae/jvc",
+                            "heading": "Studios",
+                            "score": 0.5506
+                        },
+                        {
+                            "url": "https://palm.ae/palm",
+                            "heading": "Signature villas",
+                            "score": 0.0538
+                        },
+                        {
+                            "url": "https://palm.ae/palm",
+                            "heading": "Signature villas",
+                            "score": 0.0538
+                        }
+                    ]
+                },
+                {
+                    "query": "mortgage",
+                    "expected": [
+                        {
+                            "url": "https://palm.ae/dubai-hills",
+                            "heading": "Payment plan",
+                            "score": 1.0
+                        }
+                    ]
+                },
+                {
+                    "query": "handover snagging defects",
+                    "expected": [
+                        {
+                            "url": "https://palm.ae/blog/handover",
+                            "heading": "Snagging",
+                            "score": 1.0
+                        },
+                        {
+                            "url": "https://palm.ae/dubai-hills",
+                            "heading": "Payment plan",
+                            "score": 0.3044
+                        }
+                    ]
+                },
+                {
+                    "query": "off-plan installments",
+                    "expected": [
+                        {
+                            "url": "https://palm.ae/off-plan",
+                            "heading": "Launches",
+                            "score": 1.0
+                        },
+                        {
+                            "url": "https://palm.ae/dubai-hills",
+                            "heading": "Payment plan",
+                            "score": 0.6098
+                        }
+                    ]
+                },
+                {
+                    "query": "dubai",
+                    "expected": [
+                        {
+                            "url": "https://palm.ae/marina",
+                            "heading": "Sea views",
+                            "score": 1.0
+                        },
+                        {
+                            "url": "https://palm.ae/dubai-hills",
+                            "heading": "Villas for sale",
+                            "score": 0.9868
+                        },
+                        {
+                            "url": "https://palm.ae/marina",
+                            "heading": "",
+                            "score": 0.9644
+                        },
+                        {
+                            "url": "https://palm.ae/dubai-hills",
+                            "heading": "Community",
+                            "score": 0.9275
+                        },
+                        {
+                            "url": "https://palm.ae/off-plan",
+                            "heading": "Launches",
+                            "score": 0.9059
+                        }
+                    ]
+                },
+                {
+                    "query": "villa pool",
+                    "expected": [
+                        {
+                            "url": "https://palm.ae/palm",
+                            "heading": "Signature villas",
+                            "score": 1.0
+                        },
+                        {
+                            "url": "https://palm.ae/palm",
+                            "heading": "Signature villas",
+                            "score": 1.0
+                        },
+                        {
+                            "url": "https://palm.ae/dubai-hills",
+                            "heading": "Villas for sale",
+                            "score": 0.4923
+                        },
+                        {
+                            "url": "https://palm.ae/jvc",
+                            "heading": "Studios",
+                            "score": 0.4899
+                        },
+                        {
+                            "url": "https://palm.ae/dubai-hills",
+                            "heading": "Community",
+                            "score": 0.4833
+                        }
+                    ]
+                },
+                {
+                    "query": "furnished flat",
+                    "expected": [
+                        {
+                            "url": "https://palm.ae/marina",
+                            "heading": "",
+                            "score": 1.0
+                        },
+                        {
+                            "url": "https://palm.ae/marina",
+                            "heading": "Sea views",
+                            "score": 0.4989
+                        },
+                        {
+                            "url": "https://palm.ae/jvc",
+                            "heading": "Studios",
+                            "score": 0.4768
+                        },
+                        {
+                            "url": "https://palm.ae/jvc",
+                            "heading": "Rental yield",
+                            "score": 0.445
+                        }
+                    ]
+                },
+                {
+                    "query": "two bedroom",
+                    "expected": [
+                        {
+                            "url": "https://palm.ae/marina",
+                            "heading": "Sea views",
+                            "score": 1.0
+                        },
+                        {
+                            "url": "https://palm.ae/golden-visa",
+                            "heading": "Who qualifies",
+                            "score": 0.5271
+                        },
+                        {
+                            "url": "https://palm.ae/jvc",
+                            "heading": "Studios",
+                            "score": 0.4939
+                        },
+                        {
+                            "url": "https://palm.ae/dubai-hills",
+                            "heading": "Villas for sale",
+                            "score": 0.4762
+                        }
+                    ]
+                },
+                {
+                    "query": "business bay office",
+                    "expected": [
+                        {
+                            "url": "https://palm.ae/contact",
+                            "heading": "Office",
+                            "score": 1.0
+                        }
+                    ]
+                },
+                {
+                    "query": "buy property",
+                    "expected": [
+                        {
+                            "url": "https://palm.ae/golden-visa",
+                            "heading": "Who qualifies",
+                            "score": 1.0
+                        },
+                        {
+                            "url": "https://palm.ae/dubai-hills",
+                            "heading": "Villas for sale",
+                            "score": 0.4816
+                        }
+                    ]
+                },
+                {
+                    "query": "schools near villas",
+                    "expected": [
+                        {
+                            "url": "https://palm.ae/dubai-hills",
+                            "heading": "Community",
+                            "score": 0.7667
+                        },
+                        {
+                            "url": "https://palm.ae/palm",
+                            "heading": "Signature villas",
+                            "score": 0.3549
+                        },
+                        {
+                            "url": "https://palm.ae/palm",
+                            "heading": "Signature villas",
+                            "score": 0.3549
+                        },
+                        {
+                            "url": "https://palm.ae/dubai-hills",
+                            "heading": "Villas for sale",
+                            "score": 0.3537
+                        }
+                    ]
+                },
+                {
+                    "query": "dubai south",
+                    "expected": [
+                        {
+                            "url": "https://palm.ae/off-plan",
+                            "heading": "Launches",
+                            "score": 1.0
+                        },
+                        {
+                            "url": "https://palm.ae/marina",
+                            "heading": "Sea views",
+                            "score": 0.1165
+                        },
+                        {
+                            "url": "https://palm.ae/dubai-hills",
+                            "heading": "Villas for sale",
+                            "score": 0.1113
+                        },
+                        {
+                            "url": "https://palm.ae/marina",
+                            "heading": "",
+                            "score": 0.1027
+                        },
+                        {
+                            "url": "https://palm.ae/dubai-hills",
+                            "heading": "Community",
+                            "score": 0.0883
+                        }
+                    ]
+                },
+                {
+                    "query": "title deed passport",
+                    "expected": [
+                        {
+                            "url": "https://palm.ae/golden-visa",
+                            "heading": "Documents",
+                            "score": 1.0
+                        }
+                    ]
+                },
+                {
+                    "query": "gym pool studio",
+                    "expected": [
+                        {
+                            "url": "https://palm.ae/jvc",
+                            "heading": "Studios",
+                            "score": 1.0
+                        },
+                        {
+                            "url": "https://palm.ae/palm",
+                            "heading": "Signature villas",
+                            "score": 0.3036
+                        },
+                        {
+                            "url": "https://palm.ae/palm",
+                            "heading": "Signature villas",
+                            "score": 0.3036
+                        }
+                    ]
+                },
+                {
+                    "query": "villas",
+                    "expected": [
+                        {
+                            "url": "https://palm.ae/palm",
+                            "heading": "Signature villas",
+                            "score": 1.0
+                        },
+                        {
+                            "url": "https://palm.ae/palm",
+                            "heading": "Signature villas",
+                            "score": 1.0
+                        },
+                        {
+                            "url": "https://palm.ae/dubai-hills",
+                            "heading": "Villas for sale",
+                            "score": 0.997
+                        },
+                        {
+                            "url": "https://palm.ae/dubai-hills",
+                            "heading": "Community",
+                            "score": 0.9783
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "arabic",
+            "synonyms": "real_estate",
+            "documents": [
+                {
+                    "url": "https://palm.ae/ar/marina",
+                    "title": "شقق دبي مارينا",
+                    "lang": "ar",
+                    "chunks": [
+                        {
+                            "heading": "شقق للبيع",
+                            "text": "شقق بإطلالة على البحر في دبي مارينا، غرفة وغرفتان، تبدأ من مليون ونصف درهم."
+                        },
+                        {
+                            "heading": "الإيجار",
+                            "text": "إيجار شهري أو سنوي للشقق المفروشة."
+                        }
+                    ]
+                },
+                {
+                    "url": "https://palm.ae/ar/villas",
+                    "title": "الفلل في دبي هيلز",
+                    "lang": "ar",
+                    "chunks": [
+                        {
+                            "heading": "فلل للبيع",
+                            "text": "فيلّا من أربع غرف نوم مع حديقة خاصة في دبي هيلز استيت."
+                        },
+                        {
+                            "heading": "خطة الدفع",
+                            "text": "دفعة أولى عشرون بالمئة والباقي عند التسليم."
+                        }
+                    ]
+                },
+                {
+                    "url": "https://palm.ae/ar/palm",
+                    "title": "نخلة جميرا",
+                    "lang": "ar",
+                    "chunks": [
+                        {
+                            "heading": "فيلا على الشاطئ",
+                            "text": "فيلا فاخرة على الشاطئ مع مسبح خاص."
+                        }
+                    ]
+                },
+                {
+                    "url": "https://palm.ae/ar/contact",
+                    "title": "اتصل بنا",
+                    "lang": "ar",
+                    "chunks": [
+                        {
+                            "heading": "المكتب",
+                            "text": "مكتبنا في الخليج التجاري، مفتوح من الإثنين إلى السبت."
+                        }
+                    ]
+                },
+                {
+                    "url": "https://palm.ae/ar/visa",
+                    "title": "الإقامة الذهبية",
+                    "lang": "ar",
+                    "chunks": [
+                        {
+                            "heading": "الشروط",
+                            "text": "شراء عقار بقيمة مليوني درهم أو أكثر يؤهلك للإقامة الذهبية."
+                        }
+                    ]
+                },
+                {
+                    "url": "https://palm.ae/ar/jvc",
+                    "title": "قرية جميرا الدائرية",
+                    "lang": "ar",
+                    "chunks": [
+                        {
+                            "heading": "استوديو",
+                            "text": "شقق استوديو بأسعار مناسبة للمستثمرين في قرية جميرا الدائرية."
+                        },
+                        {
+                            "heading": "العائد",
+                            "text": "العائد على الاستثمار سبعة بالمئة سنوياً."
+                        }
+                    ]
+                }
+            ],
+            "cases": [
+                {
+                    "query": "هل عندكم شقة في دبي مارينا؟",
+                    "expected": [
+                        {
+                            "url": "https://palm.ae/ar/marina",
+                            "heading": "شقق للبيع",
+                            "score": 1.0
+                        },
+                        {
+                            "url": "https://palm.ae/ar/marina",
+                            "heading": "الإيجار",
+                            "score": 0.9794
+                        },
+                        {
+                            "url": "https://palm.ae/ar/jvc",
+                            "heading": "استوديو",
+                            "score": 0.423
+                        },
+                        {
+                            "url": "https://palm.ae/ar/villas",
+                            "heading": "فلل للبيع",
+                            "score": 0.0734
+                        },
+                        {
+                            "url": "https://palm.ae/ar/villas",
+                            "heading": "خطة الدفع",
+                            "score": 0.0576
+                        }
+                    ]
+                },
+                {
+                    "query": "فيلا",
+                    "expected": [
+                        {
+                            "url": "https://palm.ae/ar/palm",
+                            "heading": "فيلا على الشاطئ",
+                            "score": 1.0
+                        },
+                        {
+                            "url": "https://palm.ae/ar/villas",
+                            "heading": "فلل للبيع",
+                            "score": 0.9649
+                        },
+                        {
+                            "url": "https://palm.ae/ar/villas",
+                            "heading": "خطة الدفع",
+                            "score": 0.9077
+                        }
+                    ]
+                },
+                {
+                    "query": "فيلّا",
+                    "expected": [
+                        {
+                            "url": "https://palm.ae/ar/palm",
+                            "heading": "فيلا على الشاطئ",
+                            "score": 1.0
+                        },
+                        {
+                            "url": "https://palm.ae/ar/villas",
+                            "heading": "فلل للبيع",
+                            "score": 0.9649
+                        },
+                        {
+                            "url": "https://palm.ae/ar/villas",
+                            "heading": "خطة الدفع",
+                            "score": 0.9077
+                        }
+                    ]
+                },
+                {
+                    "query": "الفلل",
+                    "expected": [
+                        {
+                            "url": "https://palm.ae/ar/palm",
+                            "heading": "فيلا على الشاطئ",
+                            "score": 1.0
+                        },
+                        {
+                            "url": "https://palm.ae/ar/villas",
+                            "heading": "فلل للبيع",
+                            "score": 0.9649
+                        },
+                        {
+                            "url": "https://palm.ae/ar/villas",
+                            "heading": "خطة الدفع",
+                            "score": 0.9077
+                        }
+                    ]
+                },
+                {
+                    "query": "فلل في دبي هيلز",
+                    "expected": [
+                        {
+                            "url": "https://palm.ae/ar/villas",
+                            "heading": "فلل للبيع",
+                            "score": 1.0
+                        },
+                        {
+                            "url": "https://palm.ae/ar/villas",
+                            "heading": "خطة الدفع",
+                            "score": 0.8711
+                        },
+                        {
+                            "url": "https://palm.ae/ar/palm",
+                            "heading": "فيلا على الشاطئ",
+                            "score": 0.4459
+                        },
+                        {
+                            "url": "https://palm.ae/ar/marina",
+                            "heading": "شقق للبيع",
+                            "score": 0.0466
+                        },
+                        {
+                            "url": "https://palm.ae/ar/marina",
+                            "heading": "الإيجار",
+                            "score": 0.0413
+                        }
+                    ]
+                },
+                {
+                    "query": "خطة الدفع",
+                    "expected": [
+                        {
+                            "url": "https://palm.ae/ar/villas",
+                            "heading": "خطة الدفع",
+                            "score": 1.0
+                        }
+                    ]
+                },
+                {
+                    "query": "الإقامة الذهبية",
+                    "expected": [
+                        {
+                            "url": "https://palm.ae/ar/visa",
+                            "heading": "الشروط",
+                            "score": 1.0
+                        }
+                    ]
+                },
+                {
+                    "query": "مكتب الخليج التجاري",
+                    "expected": [
+                        {
+                            "url": "https://palm.ae/ar/contact",
+                            "heading": "المكتب",
+                            "score": 1.0
+                        }
+                    ]
+                },
+                {
+                    "query": "استوديو في قرية جميرا الدائرية",
+                    "expected": [
+                        {
+                            "url": "https://palm.ae/ar/jvc",
+                            "heading": "استوديو",
+                            "score": 1.0
+                        },
+                        {
+                            "url": "https://palm.ae/ar/jvc",
+                            "heading": "العائد",
+                            "score": 0.5118
+                        },
+                        {
+                            "url": "https://palm.ae/ar/palm",
+                            "heading": "فيلا على الشاطئ",
+                            "score": 0.0444
+                        }
+                    ]
+                },
+                {
+                    "query": "jvc",
+                    "expected": [
+                        {
+                            "url": "https://palm.ae/ar/jvc",
+                            "heading": "استوديو",
+                            "score": 1.0
+                        },
+                        {
+                            "url": "https://palm.ae/ar/jvc",
+                            "heading": "العائد",
+                            "score": 0.942
+                        },
+                        {
+                            "url": "https://palm.ae/ar/palm",
+                            "heading": "فيلا على الشاطئ",
+                            "score": 0.0665
+                        }
+                    ]
+                },
+                {
+                    "query": "العائد على الاستثمار",
+                    "expected": [
+                        {
+                            "url": "https://palm.ae/ar/jvc",
+                            "heading": "العائد",
+                            "score": 1.0
+                        }
+                    ]
+                },
+                {
+                    "query": "إيجار شقة مفروشة",
+                    "expected": [
+                        {
+                            "url": "https://palm.ae/ar/marina",
+                            "heading": "الإيجار",
+                            "score": 1.0
+                        },
+                        {
+                            "url": "https://palm.ae/ar/marina",
+                            "heading": "شقق للبيع",
+                            "score": 0.3047
+                        },
+                        {
+                            "url": "https://palm.ae/ar/jvc",
+                            "heading": "استوديو",
+                            "score": 0.2815
+                        }
+                    ]
+                },
+                {
+                    "query": "مسبح خاص",
+                    "expected": [
+                        {
+                            "url": "https://palm.ae/ar/palm",
+                            "heading": "فيلا على الشاطئ",
+                            "score": 1.0
+                        },
+                        {
+                            "url": "https://palm.ae/ar/villas",
+                            "heading": "فلل للبيع",
+                            "score": 0.4557
+                        }
+                    ]
+                },
+                {
+                    "query": "في من على",
+                    "expected": []
+                },
+                {
+                    "query": "طائرة",
+                    "expected": []
+                },
+                {
+                    "query": "شقق للبيع",
+                    "expected": [
+                        {
+                            "url": "https://palm.ae/ar/marina",
+                            "heading": "شقق للبيع",
+                            "score": 1.0
+                        },
+                        {
+                            "url": "https://palm.ae/ar/visa",
+                            "heading": "الشروط",
+                            "score": 0.5556
+                        },
+                        {
+                            "url": "https://palm.ae/ar/marina",
+                            "heading": "الإيجار",
+                            "score": 0.5203
+                        },
+                        {
+                            "url": "https://palm.ae/ar/villas",
+                            "heading": "فلل للبيع",
+                            "score": 0.4903
+                        },
+                        {
+                            "url": "https://palm.ae/ar/jvc",
+                            "heading": "استوديو",
+                            "score": 0.4637
+                        }
+                    ]
+                },
+                {
+                    "query": "أسعار الشقق",
+                    "expected": [
+                        {
+                            "url": "https://palm.ae/ar/marina",
+                            "heading": "الإيجار",
+                            "score": 0.65
+                        },
+                        {
+                            "url": "https://palm.ae/ar/marina",
+                            "heading": "شقق للبيع",
+                            "score": 0.6467
+                        },
+                        {
+                            "url": "https://palm.ae/ar/jvc",
+                            "heading": "استوديو",
+                            "score": 0.5504
+                        }
+                    ]
+                },
+                {
+                    "query": "الشاطئ",
+                    "expected": [
+                        {
+                            "url": "https://palm.ae/ar/palm",
+                            "heading": "فيلا على الشاطئ",
+                            "score": 1.0
+                        }
+                    ]
+                },
+                {
+                    "query": "حديقة خاصة",
+                    "expected": [
+                        {
+                            "url": "https://palm.ae/ar/villas",
+                            "heading": "فلل للبيع",
+                            "score": 1.0
+                        },
+                        {
+                            "url": "https://palm.ae/ar/palm",
+                            "heading": "فيلا على الشاطئ",
+                            "score": 0.5018
+                        }
+                    ]
+                },
+                {
+                    "query": "التسليم",
+                    "expected": [
+                        {
+                            "url": "https://palm.ae/ar/villas",
+                            "heading": "خطة الدفع",
+                            "score": 1.0
+                        }
+                    ]
+                },
+                {
+                    "query": "دبي",
+                    "expected": [
+                        {
+                            "url": "https://palm.ae/ar/villas",
+                            "heading": "فلل للبيع",
+                            "score": 1.0
+                        },
+                        {
+                            "url": "https://palm.ae/ar/marina",
+                            "heading": "شقق للبيع",
+                            "score": 0.9866
+                        },
+                        {
+                            "url": "https://palm.ae/ar/marina",
+                            "heading": "الإيجار",
+                            "score": 0.9539
+                        },
+                        {
+                            "url": "https://palm.ae/ar/villas",
+                            "heading": "خطة الدفع",
+                            "score": 0.9353
+                        }
+                    ]
+                },
+                {
+                    "query": "مليون درهم",
+                    "expected": [
+                        {
+                            "url": "https://palm.ae/ar/marina",
+                            "heading": "شقق للبيع",
+                            "score": 1.0
+                        },
+                        {
+                            "url": "https://palm.ae/ar/visa",
+                            "heading": "الشروط",
+                            "score": 0.4946
+                        }
+                    ]
+                },
+                {
+                    "query": "نخلة جميرا",
+                    "expected": [
+                        {
+                            "url": "https://palm.ae/ar/palm",
+                            "heading": "فيلا على الشاطئ",
+                            "score": 1.0
+                        },
+                        {
+                            "url": "https://palm.ae/ar/jvc",
+                            "heading": "استوديو",
+                            "score": 0.1325
+                        },
+                        {
+                            "url": "https://palm.ae/ar/jvc",
+                            "heading": "العائد",
+                            "score": 0.1069
+                        }
+                    ]
+                },
+                {
+                    "query": "the palm",
+                    "expected": [
+                        {
+                            "url": "https://palm.ae/ar/palm",
+                            "heading": "فيلا على الشاطئ",
+                            "score": 1.0
+                        },
+                        {
+                            "url": "https://palm.ae/ar/jvc",
+                            "heading": "استوديو",
+                            "score": 0.1325
+                        },
+                        {
+                            "url": "https://palm.ae/ar/jvc",
+                            "heading": "العائد",
+                            "score": 0.1069
+                        }
+                    ]
+                },
+                {
+                    "query": "غرف نوم",
+                    "expected": [
+                        {
+                            "url": "https://palm.ae/ar/villas",
+                            "heading": "فلل للبيع",
+                            "score": 1.0
+                        },
+                        {
+                            "url": "https://palm.ae/ar/marina",
+                            "heading": "شقق للبيع",
+                            "score": 0.1188
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "mixed",
+            "synonyms": "ecommerce",
+            "documents": [
+                {
+                    "url": "https://shop.ae/delivery",
+                    "title": "Delivery",
+                    "lang": "en",
+                    "chunks": [
+                        {
+                            "heading": "Same day",
+                            "text": "Same day delivery in Dubai for orders placed before 2pm."
+                        },
+                        {
+                            "heading": "Cash on delivery",
+                            "text": "Pay cash on delivery anywhere in the UAE."
+                        }
+                    ]
+                },
+                {
+                    "url": "https://shop.ae/ar/delivery",
+                    "title": "التوصيل",
+                    "lang": "ar",
+                    "chunks": [
+                        {
+                            "heading": "الدفع عند الاستلام",
+                            "text": "الدفع عند الاستلام متاح في جميع الإمارات."
+                        },
+                        {
+                            "heading": "توصيل سريع",
+                            "text": "توصيل في نفس اليوم داخل دبي."
+                        }
+                    ]
+                },
+                {
+                    "url": "https://shop.ae/returns",
+                    "title": "Returns and refunds",
+                    "lang": "en",
+                    "chunks": [
+                        {
+                            "heading": "Returns",
+                            "text": "Return any item within 14 days for a full refund."
+                        },
+                        {
+                            "heading": "Exchange",
+                            "text": "Exchange sizes for free in store."
+                        }
+                    ]
+                },
+                {
+                    "url": "https://shop.ae/track",
+                    "title": "Track your order",
+                    "lang": "",
+                    "chunks": [
+                        {
+                            "heading": "",
+                            "text": "Enter your order number to see the order status. تتبع الطلب برقم الطلب."
+                        }
+                    ]
+                },
+                {
+                    "url": "https://shop.ae/tabby",
+                    "title": "Tabby and Tamara",
+                    "lang": "en",
+                    "chunks": [
+                        {
+                            "heading": "Pay later",
+                            "text": "Split your payment into four installments with Tabby or Tamara."
+                        }
+                    ]
+                },
+                {
+                    "url": "https://shop.ae/warranty",
+                    "title": "Warranty",
+                    "lang": "en",
+                    "chunks": [
+                        {
+                            "heading": "Two years",
+                            "text": "Every device has a two year warranty. Damaged items are replaced."
+                        }
+                    ]
+                }
+            ],
+            "cases": [
+                {
+                    "query": "cash on delivery",
+                    "expected": [
+                        {
+                            "url": "https://shop.ae/ar/delivery",
+                            "heading": "الدفع عند الاستلام",
+                            "score": 1.0
+                        },
+                        {
+                            "url": "https://shop.ae/delivery",
+                            "heading": "Cash on delivery",
+                            "score": 0.9739
+                        },
+                        {
+                            "url": "https://shop.ae/delivery",
+                            "heading": "Same day",
+                            "score": 0.1003
+                        },
+                        {
+                            "url": "https://shop.ae/tabby",
+                            "heading": "Pay later",
+                            "score": 0.0745
+                        }
+                    ]
+                },
+                {
+                    "query": "cod",
+                    "expected": [
+                        {
+                            "url": "https://shop.ae/ar/delivery",
+                            "heading": "الدفع عند الاستلام",
+                            "score": 1.0
+                        },
+                        {
+                            "url": "https://shop.ae/delivery",
+                            "heading": "Cash on delivery",
+                            "score": 0.9739
+                        },
+                        {
+                            "url": "https://shop.ae/delivery",
+                            "heading": "Same day",
+                            "score": 0.1003
+                        },
+                        {
+                            "url": "https://shop.ae/tabby",
+                            "heading": "Pay later",
+                            "score": 0.0745
+                        }
+                    ]
+                },
+                {
+                    "query": "الدفع عند الاستلام",
+                    "expected": [
+                        {
+                            "url": "https://shop.ae/ar/delivery",
+                            "heading": "الدفع عند الاستلام",
+                            "score": 1.0
+                        },
+                        {
+                            "url": "https://shop.ae/delivery",
+                            "heading": "Cash on delivery",
+                            "score": 0.9739
+                        },
+                        {
+                            "url": "https://shop.ae/delivery",
+                            "heading": "Same day",
+                            "score": 0.1003
+                        },
+                        {
+                            "url": "https://shop.ae/tabby",
+                            "heading": "Pay later",
+                            "score": 0.0745
+                        }
+                    ]
+                },
+                {
+                    "query": "same day delivery",
+                    "expected": [
+                        {
+                            "url": "https://shop.ae/ar/delivery",
+                            "heading": "توصيل سريع",
+                            "score": 1.0
+                        },
+                        {
+                            "url": "https://shop.ae/delivery",
+                            "heading": "Same day",
+                            "score": 0.982
+                        },
+                        {
+                            "url": "https://shop.ae/ar/delivery",
+                            "heading": "الدفع عند الاستلام",
+                            "score": 0.4859
+                        },
+                        {
+                            "url": "https://shop.ae/delivery",
+                            "heading": "Cash on delivery",
+                            "score": 0.4535
+                        },
+                        {
+                            "url": "https://shop.ae/returns",
+                            "heading": "Returns",
+                            "score": 0.0622
+                        }
+                    ]
+                },
+                {
+                    "query": "express shipping dubai",
+                    "expected": [
+                        {
+                            "url": "https://shop.ae/ar/delivery",
+                            "heading": "توصيل سريع",
+                            "score": 1.0
+                        },
+                        {
+                            "url": "https://shop.ae/delivery",
+                            "heading": "Same day",
+                            "score": 0.9776
+                        },
+                        {
+                            "url": "https://shop.ae/ar/delivery",
+                            "heading": "الدفع عند الاستلام",
+                            "score": 0.3371
+                        },
+                        {
+                            "url": "https://shop.ae/delivery",
+                            "heading": "Cash on delivery",
+                            "score": 0.3123
+                        },
+                        {
+                            "url": "https://shop.ae/returns",
+                            "heading": "Returns",
+                            "score": 0.0475
+                        }
+                    ]
+                },
+                {
+                    "query": "refund",
+                    "expected": [
+                        {
+                            "url": "https://shop.ae/returns",
+                            "heading": "Returns",
+                            "score": 1.0
+                        },
+                        {
+                            "url": "https://shop.ae/returns",
+                            "heading": "Exchange",
+                            "score": 0.9162
+                        }
+                    ]
+                },
+                {
+                    "query": "return policy",
+                    "expected": [
+                        {
+                            "url": "https://shop.ae/returns",
+                            "heading": "Returns",
+                            "score": 0.65
+                        },
+                        {
+                            "url": "https://shop.ae/returns",
+                            "heading": "Exchange",
+                            "score": 0.5662
+                        }
+                    ]
+                },
+                {
+                    "query": "track order",
+                    "expected": [
+                        {
+                            "url": "https://shop.ae/track",
+                            "heading": "",
+                            "score": 1.0
+                        },
+                        {
+                            "url": "https://shop.ae/delivery",
+                            "heading": "Same day",
+                            "score": 0.0943
+                        }
+                    ]
+                },
+                {
+                    "query": "order status",
+                    "expected": [
+                        {
+                            "url": "https://shop.ae/track",
+                            "heading": "",
+                            "score": 1.0
+                        },
+                        {
+                            "url": "https://shop.ae/delivery",
+                            "heading": "Same day",
+                            "score": 0.0943
+                        }
+                    ]
+                },
+                {
+                    "query": "تتبع الطلب",
+                    "expected": [
+                        {
+                            "url": "https://shop.ae/track",
+                            "heading": "",
+                            "score": 1.0
+                        },
+                        {
+                            "url": "https://shop.ae/delivery",
+                            "heading": "Same day",
+                            "score": 0.0943
+                        }
+                    ]
+                },
+                {
+                    "query": "pay later",
+                    "expected": [
+                        {
+                            "url": "https://shop.ae/tabby",
+                            "heading": "Pay later",
+                            "score": 1.0
+                        },
+                        {
+                            "url": "https://shop.ae/delivery",
+                            "heading": "Cash on delivery",
+                            "score": 0.1384
+                        }
+                    ]
+                },
+                {
+                    "query": "bnpl",
+                    "expected": [
+                        {
+                            "url": "https://shop.ae/tabby",
+                            "heading": "Pay later",
+                            "score": 1.0
+                        },
+                        {
+                            "url": "https://shop.ae/delivery",
+                            "heading": "Cash on delivery",
+                            "score": 0.1384
+                        }
+                    ]
+                },
+                {
+                    "query": "تقسيط",
+                    "expected": [
+                        {
+                            "url": "https://shop.ae/tabby",
+                            "heading": "Pay later",
+                            "score": 1.0
+                        },
+                        {
+                            "url": "https://shop.ae/delivery",
+                            "heading": "Cash on delivery",
+                            "score": 0.1384
+                        }
+                    ]
+                },
+                {
+                    "query": "warranty",
+                    "expected": [
+                        {
+                            "url": "https://shop.ae/warranty",
+                            "heading": "Two years",
+                            "score": 1.0
+                        }
+                    ]
+                },
+                {
+                    "query": "broken item",
+                    "expected": [
+                        {
+                            "url": "https://shop.ae/warranty",
+                            "heading": "Two years",
+                            "score": 1.0
+                        },
+                        {
+                            "url": "https://shop.ae/returns",
+                            "heading": "Returns",
+                            "score": 0.482
+                        }
+                    ]
+                },
+                {
+                    "query": "exchange size",
+                    "expected": [
+                        {
+                            "url": "https://shop.ae/returns",
+                            "heading": "Exchange",
+                            "score": 1.0
+                        }
+                    ]
+                },
+                {
+                    "query": "tabby",
+                    "expected": [
+                        {
+                            "url": "https://shop.ae/tabby",
+                            "heading": "Pay later",
+                            "score": 1.0
+                        }
+                    ]
+                },
+                {
+                    "query": "delivery",
+                    "expected": [
+                        {
+                            "url": "https://shop.ae/delivery",
+                            "heading": "Cash on delivery",
+                            "score": 1.0
+                        },
+                        {
+                            "url": "https://shop.ae/ar/delivery",
+                            "heading": "توصيل سريع",
+                            "score": 1.0
+                        },
+                        {
+                            "url": "https://shop.ae/delivery",
+                            "heading": "Same day",
+                            "score": 0.9427
+                        },
+                        {
+                            "url": "https://shop.ae/ar/delivery",
+                            "heading": "الدفع عند الاستلام",
+                            "score": 0.897
+                        }
+                    ]
+                },
+                {
+                    "query": "توصيل",
+                    "expected": [
+                        {
+                            "url": "https://shop.ae/delivery",
+                            "heading": "Cash on delivery",
+                            "score": 1.0
+                        },
+                        {
+                            "url": "https://shop.ae/ar/delivery",
+                            "heading": "توصيل سريع",
+                            "score": 1.0
+                        },
+                        {
+                            "url": "https://shop.ae/delivery",
+                            "heading": "Same day",
+                            "score": 0.9427
+                        },
+                        {
+                            "url": "https://shop.ae/ar/delivery",
+                            "heading": "الدفع عند الاستلام",
+                            "score": 0.897
+                        }
+                    ]
+                },
+                {
+                    "query": "dubai",
+                    "expected": [
+                        {
+                            "url": "https://shop.ae/ar/delivery",
+                            "heading": "توصيل سريع",
+                            "score": 1.0
+                        },
+                        {
+                            "url": "https://shop.ae/delivery",
+                            "heading": "Same day",
+                            "score": 0.9635
+                        }
+                    ]
+                },
+                {
+                    "query": "free",
+                    "expected": [
+                        {
+                            "url": "https://shop.ae/returns",
+                            "heading": "Exchange",
+                            "score": 1.0
+                        }
+                    ]
+                },
+                {
+                    "query": "order",
+                    "expected": [
+                        {
+                            "url": "https://shop.ae/track",
+                            "heading": "",
+                            "score": 1.0
+                        },
+                        {
+                            "url": "https://shop.ae/delivery",
+                            "heading": "Same day",
+                            "score": 0.8607
+                        }
+                    ]
+                },
+                {
+                    "query": "nothing matches here",
+                    "expected": []
+                },
+                {
+                    "query": "what is the",
+                    "expected": []
+                },
+                {
+                    "query": "installments tamara",
+                    "expected": [
+                        {
+                            "url": "https://shop.ae/tabby",
+                            "heading": "Pay later",
+                            "score": 1.0
+                        },
+                        {
+                            "url": "https://shop.ae/delivery",
+                            "heading": "Cash on delivery",
+                            "score": 0.0769
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

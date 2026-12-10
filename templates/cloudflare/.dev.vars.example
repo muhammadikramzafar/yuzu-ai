@@ -1,0 +1,8 @@
+# Copy to .dev.vars for `wrangler dev`; the Deploy to Cloudflare button asks for these values.
+# YUZU_SECRET: 64 hex characters. Create one with: npx yuzu secret   (or: openssl rand -hex 32)
+# Keep a copy somewhere safe: the stored AI keys and the admin password depend on it.
+YUZU_SECRET=
+# Optional: an AI key (keys can also be saved in the admin panel)
+# YUZU_GROQ_KEY=
+# Optional: sender address for lead and budget emails (needs the MAIL binding in wrangler.toml)
+# YUZU_MAIL_FROM=

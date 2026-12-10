@@ -1,0 +1,29 @@
+Yuzu AI for WordPress
+Copyright (C) 2026 Muhammad Ikram Zafar
+
+This WordPress plugin (the files in this folder outside core/) is free software:
+you can redistribute it and/or modify it under the terms of the GNU General Public
+License as published by the Free Software Foundation, either version 2 of the
+License, or (at your option) any later version.
+
+This plugin is distributed in the hope that it will be useful, but WITHOUT ANY
+WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+PARTICULAR PURPOSE. See the GNU General Public License for more details.
+
+The full text of the GNU General Public License, version 2:
+https://www.gnu.org/licenses/gpl-2.0.html
+
+Bundled components
+------------------
+
+core/        The Yuzu AI PHP core (namespace Yuzu\), Copyright (c) Muhammad Ikram Zafar,
+             under the MIT License. Its notice is kept in core/LICENSE. The MIT License is
+             compatible with the GNU General Public License, so the plugin and the core
+             can be distributed together under the GPL, version 2 or later.
+
+core/resources/admin/fonts/
+             Archivo, Space Grotesk and JetBrains Mono, under the SIL Open Font License 1.1
+             (see core/resources/admin/fonts/OFL.txt).
+
+The widget and admin scripts (core/resources/widget/yuzu.js and
+core/resources/admin/admin.js) are shipped unminified, as written.

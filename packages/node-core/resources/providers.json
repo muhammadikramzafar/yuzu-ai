@@ -1,0 +1,490 @@
+{
+  "version": 2,
+  "checked": "2026-12-07",
+  "prices_checked": "2026-12-08",
+  "prices_note": "Prices are estimates copied from each provider's public price list on prices_checked. Providers change prices without notice; the provider's bill is what counts.",
+  "note": "Free tiers change often. Recheck each provider's official limits and terms before changing this file. Every Yuzu backend reads a copy of this file; run tools/sync-spec.php after editing. A model is only ever treated as free when it is listed here with \"free\": true on a provider whose billing allows it; anything else is paid.",
+  "providers": {
+    "groq": {
+      "label": "Groq",
+      "type": "openai",
+      "billing": "plan",
+      "base_url": "https://api.groq.com/openai/v1/",
+      "credentials": ["key"],
+      "key_prefix": "gsk_",
+      "free": true,
+      "signup_url": "https://console.groq.com/keys",
+      "limits_url": "https://console.groq.com/docs/rate-limits",
+      "limits_note": "Free plan, per model: about 30 requests/min, 1,000 requests/day and 8,000 tokens/min (gpt-oss models).",
+      "data_note": "API inputs and outputs are not retained by default.",
+      "terms_url": "https://groq.com/terms-of-use",
+      "price_source": "https://console.groq.com/docs/models",
+      "max_tokens_param": "max_completion_tokens",
+      "models_endpoint": "models",
+      "recommended": { "free": "openai/gpt-oss-20b", "paid": "openai/gpt-oss-20b" },
+      "models": [
+        {
+          "id": "openai/gpt-oss-20b",
+          "label": "GPT-OSS 20B",
+          "free": true,
+          "price": { "input": 0.17, "output": 0.36 },
+          "extra": { "reasoning_effort": "low", "include_reasoning": false }
+        },
+        {
+          "id": "openai/gpt-oss-120b",
+          "label": "GPT-OSS 120B",
+          "free": true,
+          "price": { "input": 0.33, "output": 0.71 },
+          "extra": { "reasoning_effort": "low", "include_reasoning": false }
+        }
+      ]
+    },
+    "openrouter": {
+      "label": "OpenRouter",
+      "type": "openai",
+      "billing": "mixed",
+      "base_url": "https://openrouter.ai/api/v1/",
+      "credentials": ["key"],
+      "key_prefix": "sk-or-",
+      "free": true,
+      "free_rule": "openrouter",
+      "signup_url": "https://openrouter.ai/settings/keys",
+      "limits_url": "https://openrouter.ai/docs/api-reference/limits",
+      "limits_note": "Free (:free) models: 20 requests/min and 50 requests/day, or 1,000/day once 10 credits were ever bought. Free models are often busy upstream.",
+      "data_note": "Requests are passed to the model's provider; some free providers may log prompts.",
+      "terms_url": "https://openrouter.ai/terms",
+      "price_source": "https://openrouter.ai/models",
+      "billed_note": "Paid models are billed to your OpenRouter credits.",
+      "max_tokens_param": "max_tokens",
+      "headers": { "X-Title": "Yuzu AI" },
+      "models_endpoint": "https://openrouter.ai/api/v1/models",
+      "models_format": "openrouter",
+      "recommended": { "free": "nvidia/nemotron-3-ultra-550b-a55b:free", "paid": "openai/gpt-5-nano" },
+      "models": [
+        {
+          "id": "nvidia/nemotron-3-ultra-550b-a55b:free",
+          "label": "Nemotron 3 Ultra (free, with fallbacks)",
+          "free": true,
+          "extra": {
+            "models": [
+              "nvidia/nemotron-3-ultra-550b-a55b:free",
+              "nvidia/nemotron-3.5-super-vl:free",
+              "google/gemma-4-31b-it:free"
+            ],
+            "provider": {
+              "allow_fallbacks": false,
+              "max_price": { "prompt": 0, "completion": 0 }
+            }
+          }
+        },
+        {
+          "id": "openai/gpt-5-nano",
+          "label": "GPT-5 nano (via OpenRouter)",
+          "free": false,
+          "price": { "input": 0.05, "output": 0.40 },
+          "omit_params": ["temperature"]
+        }
+      ]
+    },
+    "cloudflare": {
+      "label": "Cloudflare Workers AI",
+      "type": "openai",
+      "billing": "plan",
+      "base_url": "https://api.cloudflare.com/client/v4/accounts/{account}/ai/v1/",
+      "credentials": ["account", "key"],
+      "account_pattern": "^[0-9a-f]{32}$",
+      "free": true,
+      "signup_url": "https://dash.cloudflare.com/profile/api-tokens",
+      "limits_url": "https://developers.cloudflare.com/workers-ai/platform/pricing/",
+      "limits_note": "10,000 neurons/day per account (resets 00:00 UTC), roughly 85 Yuzu answers with gpt-oss-120b. On the paid Workers plan extra usage is billed: if the account is on that plan, set Cloudflare's plan to paid in Yuzu.",
+      "data_note": "Cloudflare does not use Workers AI inputs to train models.",
+      "terms_url": "https://www.cloudflare.com/service-specific-terms-developer-platform/",
+      "price_source": "https://developers.cloudflare.com/workers-ai/platform/pricing/",
+      "token_permissions": "Account > Workers AI > Read",
+      "max_tokens_param": "max_tokens",
+      "models_endpoint": "https://api.cloudflare.com/client/v4/accounts/{account}/ai/models/search?task=Text%20Generation&per_page=100",
+      "models_format": "cloudflare",
+      "recommended": { "free": "@cf/openai/gpt-oss-120b", "paid": "@cf/openai/gpt-oss-120b" },
+      "models": [
+        {
+          "id": "@cf/openai/gpt-oss-120b",
+          "label": "GPT-OSS 120B",
+          "free": true,
+          "price": { "input": 0.35, "output": 0.75 },
+          "extra": { "reasoning_effort": "low" }
+        },
+        {
+          "id": "@cf/openai/gpt-oss-20b",
+          "label": "GPT-OSS 20B",
+          "free": true,
+          "price": { "input": 0.20, "output": 0.30 },
+          "extra": { "reasoning_effort": "low" }
+        }
+      ]
+    },
+    "gemini": {
+      "label": "Google Gemini",
+      "type": "openai",
+      "billing": "plan",
+      "base_url": "https://generativelanguage.googleapis.com/v1beta/openai/",
+      "credentials": ["key"],
+      "free": true,
+      "enabled_by_default": false,
+      "restricted_regions": ["EEA", "UK", "CH"],
+      "signup_url": "https://aistudio.google.com/apikey",
+      "limits_url": "https://ai.google.dev/gemini-api/docs/rate-limits",
+      "limits_note": "Free tier per model per project. Google's terms do not allow the free tier for apps used by people in the EEA, the UK or Switzerland; on the free plan Yuzu only uses it for visitors whose country is known and outside those regions.",
+      "data_note": "Free-tier prompts and answers may be reviewed by humans and used to improve Google's products. Paid-tier data is not used that way.",
+      "terms_url": "https://ai.google.dev/gemini-api/terms",
+      "price_source": "https://ai.google.dev/gemini-api/docs/pricing",
+      "max_tokens_param": "max_tokens",
+      "models_endpoint": "models",
+      "recommended": { "free": "gemini-3.5-flash-lite", "paid": "gemini-3.1-flash-lite" },
+      "models": [
+        { "id": "gemini-3.5-flash-lite", "label": "Gemini 3.5 Flash-Lite", "free": true, "price": { "input": 0.30, "output": 2.50 } },
+        { "id": "gemini-3.1-flash-lite", "label": "Gemini 3.1 Flash-Lite", "free": true, "price": { "input": 0.25, "output": 1.50 } }
+      ]
+    },
+    "sambanova": {
+      "label": "SambaNova Cloud",
+      "type": "openai",
+      "billing": "plan",
+      "base_url": "https://api.sambanova.ai/v1/",
+      "credentials": ["key"],
+      "free": true,
+      "signup_url": "https://cloud.sambanova.ai/apis",
+      "limits_url": "https://docs.sambanova.ai/docs/en/models/rate-limits.md",
+      "limits_note": "Free tier while no payment method is linked: 20 requests/min, 20 requests/day and 200,000 tokens/day per model (gpt-oss-120b, gemma-4-31B-it). SambaNova labels these models Preview (for evaluation; may be removed at short notice). Linking a payment method moves the account to the billed Developer tier: then set SambaNova's plan to paid in Yuzu.",
+      "data_note": "Customer content is used only to provide the service, not for other purposes (see the terms); no retention period is published.",
+      "terms_url": "https://sambanova.ai/cloud-end-user-license-agreement",
+      "price_source": "https://cloud.sambanova.ai/plans/pricing",
+      "billed_note": "On the Developer tier, billed to your SambaNova account.",
+      "max_tokens_param": "max_tokens",
+      "models_endpoint": "models",
+      "recommended": { "free": "gpt-oss-120b", "paid": "gpt-oss-120b" },
+      "models": [
+        { "id": "gpt-oss-120b", "label": "GPT-OSS 120B", "free": true, "price": { "input": 0.22, "output": 0.59 } },
+        { "id": "gemma-4-31B-it", "label": "Gemma 4 31B", "free": true, "price": { "input": 0.38, "output": 1.15 } },
+        { "id": "MiniMax-M3.1-Flash", "label": "MiniMax M3.1 Flash", "free": false, "price": { "input": 0.30, "output": 1.20 } }
+      ]
+    },
+    "openai": {
+      "label": "OpenAI",
+      "type": "openai",
+      "billing": "paid",
+      "free": false,
+      "base_url": "https://api.openai.com/v1/",
+      "credentials": ["key"],
+      "key_prefix": "sk-",
+      "max_tokens_param": "max_completion_tokens",
+      "models_endpoint": "models",
+      "signup_url": "https://platform.openai.com/api-keys",
+      "terms_url": "https://openai.com/policies/business-terms/",
+      "price_source": "https://developers.openai.com/api/docs/pricing",
+      "billed_note": "Billed to your OpenAI account.",
+      "data_note": "API data is not used for training by default; it may be kept up to 30 days for abuse monitoring.",
+      "recommended": { "paid": "gpt-5-nano" },
+      "models": [
+        { "id": "gpt-5-nano", "label": "GPT-5 nano", "free": false, "price": { "input": 0.05, "output": 0.40 }, "omit_params": ["temperature"], "extra": { "reasoning_effort": "low" } },
+        { "id": "gpt-4o-mini", "label": "GPT-4o mini", "free": false, "price": { "input": 0.15, "output": 0.60 } },
+        { "id": "gpt-5-mini", "label": "GPT-5 mini", "free": false, "price": { "input": 0.25, "output": 2.00 }, "omit_params": ["temperature"], "extra": { "reasoning_effort": "low" } },
+        { "id": "gpt-4.1-mini", "label": "GPT-4.1 mini", "free": false, "price": { "input": 0.40, "output": 1.60 } }
+      ]
+    },
+    "anthropic": {
+      "label": "Anthropic Claude",
+      "type": "anthropic",
+      "billing": "paid",
+      "free": false,
+      "auth": "x-api-key",
+      "base_url": "https://api.anthropic.com/v1/",
+      "credentials": ["key"],
+      "key_prefix": "sk-ant-",
+      "headers": { "anthropic-version": "2023-06-01" },
+      "max_tokens_param": "max_tokens",
+      "models_endpoint": "models?limit=1000",
+      "models_format": "anthropic",
+      "signup_url": "https://platform.claude.com/settings/keys",
+      "terms_url": "https://www.anthropic.com/legal/commercial-terms",
+      "price_source": "https://platform.claude.com/docs/en/about-claude/pricing",
+      "billed_note": "Billed to your Anthropic account.",
+      "data_note": "API data is not used for training by default and is deleted after a limited period (see the terms).",
+      "recommended": { "paid": "claude-haiku-5-5" },
+      "models": [
+        { "id": "claude-haiku-5-5", "label": "Claude Haiku 5.5", "free": false, "price": { "input": 0.10, "output": 0.50 }, "note": "Price for prompts up to 100,000 tokens; Yuzu prompts are far below that." },
+        { "id": "claude-sonnet-5-5", "label": "Claude Sonnet 5.5", "free": false, "price": { "input": 2.00, "output": 10.00 } },
+        { "id": "claude-haiku-4-5", "label": "Claude Haiku 4.5", "free": false, "price": { "input": 1.00, "output": 5.00 } }
+      ]
+    },
+    "mistral": {
+      "label": "Mistral",
+      "type": "openai",
+      "billing": "paid",
+      "free": false,
+      "base_url": "https://api.mistral.ai/v1/",
+      "credentials": ["key"],
+      "max_tokens_param": "max_tokens",
+      "models_endpoint": "models",
+      "signup_url": "https://console.mistral.ai/api-keys",
+      "terms_url": "https://mistral.ai/terms",
+      "price_source": "https://docs.mistral.ai/inference/pricing",
+      "billed_note": "Billed to your Mistral account.",
+      "data_note": "EU company. Pay-as-you-go data may be used to train models unless you opt out in the console (see the terms).",
+      "recommended": { "paid": "mistral-small-latest" },
+      "models": [
+        { "id": "mistral-small-latest", "label": "Mistral Small", "free": false, "price": { "input": 0.15, "output": 0.60 }, "note": "A -latest alias can move to a new model and price." },
+        { "id": "ministral-8b-latest", "label": "Ministral 8B", "free": false, "price": { "input": 0.15, "output": 0.15 } },
+        { "id": "mistral-large-latest", "label": "Mistral Large", "free": false, "price": { "input": 0.70, "output": 2.10 }, "note": "Mistral's pages disagree (0.50/1.50 and 0.70/2.10); the higher figure is listed." }
+      ]
+    },
+    "deepseek": {
+      "label": "DeepSeek",
+      "type": "openai",
+      "billing": "paid",
+      "free": false,
+      "base_url": "https://api.deepseek.com/",
+      "credentials": ["key"],
+      "key_prefix": "sk-",
+      "max_tokens_param": "max_tokens",
+      "models_endpoint": "models",
+      "signup_url": "https://platform.deepseek.com/api_keys",
+      "terms_url": "https://cdn.deepseek.com/policies/en-US/deepseek-privacy-policy.html",
+      "price_source": "https://api-docs.deepseek.com/quick_start/pricing",
+      "billed_note": "Billed to your DeepSeek account.",
+      "data_note": "Data is processed and stored in China. Consider this for UAE PDPL cross-border rules.",
+      "recommended": { "paid": "deepseek-flash" },
+      "models": [
+        { "id": "deepseek-flash", "label": "DeepSeek Flash", "free": false, "price": { "input": 0.30, "output": 1.20 }, "note": "Peak price (01:00–04:00 and 06:00–10:00 UTC on weekdays). Off-peak is half; Yuzu always counts the peak price." },
+        { "id": "deepseek-v4-pro", "label": "DeepSeek V4 Pro", "free": false, "price": { "input": 1.32, "output": 3.96 }, "note": "Peak price; off-peak is half." }
+      ]
+    },
+    "xai": {
+      "label": "xAI Grok",
+      "type": "openai",
+      "billing": "paid",
+      "free": false,
+      "base_url": "https://api.x.ai/v1/",
+      "credentials": ["key"],
+      "key_prefix": "xai-",
+      "max_tokens_param": "max_tokens",
+      "models_endpoint": "models",
+      "signup_url": "https://console.x.ai/",
+      "terms_url": "https://x.ai/legal/terms-of-service-enterprise",
+      "price_source": "https://docs.x.ai/developers/models/grok-4-1-fast-non-reasoning",
+      "billed_note": "Billed to your xAI account.",
+      "data_note": "API data is not used for training by default (see the terms).",
+      "recommended": { "paid": "grok-4-1-fast-non-reasoning" },
+      "models": [
+        { "id": "grok-4-1-fast-non-reasoning", "label": "Grok 4.1 Fast", "free": false, "price": { "input": 0.20, "output": 0.50 }, "note": "Price could not be checked on xAI's own docs; recheck before relying on it." }
+      ]
+    },
+    "cerebras": {
+      "label": "Cerebras",
+      "type": "openai",
+      "billing": "paid",
+      "free": false,
+      "base_url": "https://api.cerebras.ai/v1/",
+      "credentials": ["key"],
+      "max_tokens_param": "max_completion_tokens",
+      "models_endpoint": "models",
+      "signup_url": "https://cloud.cerebras.ai",
+      "limits_url": "https://inference-docs.cerebras.ai/support/rate-limits",
+      "limits_note": "New accounts get a one-time trial credit (needs a payment method, expires after 30 days, not for production), not a lasting free tier, so Yuzu treats Cerebras as paid.",
+      "terms_url": "https://www.cerebras.ai/privacy-policy",
+      "price_source": "https://inference-docs.cerebras.ai/models/openai-oss",
+      "billed_note": "Billed to your Cerebras account.",
+      "data_note": "Cerebras says it does not retain inputs and outputs of its inference service (see the privacy policy).",
+      "recommended": { "paid": "gpt-oss-120b" },
+      "models": [
+        { "id": "gpt-oss-120b", "label": "GPT-OSS 120B", "free": false, "price": { "input": 0.35, "output": 0.75 }, "extra": { "reasoning_effort": "low" } },
+        { "id": "qwen-3.8-27b", "label": "Qwen 3.8 27B", "free": false, "price": { "input": 0.99, "output": 1.49 } }
+      ]
+    },
+    "together": {
+      "label": "Together AI",
+      "type": "openai",
+      "billing": "paid",
+      "free": false,
+      "base_url": "https://api.together.xyz/v1/",
+      "credentials": ["key"],
+      "max_tokens_param": "max_tokens",
+      "models_endpoint": "models",
+      "signup_url": "https://www.together.ai/",
+      "terms_url": "https://www.together.ai/privacy",
+      "price_source": "https://www.together.ai/pricing",
+      "billed_note": "Billed to your Together AI account.",
+      "data_note": "Not used for training without your opt-in; turn prompt storage off in Settings > Privacy & Security for zero retention.",
+      "recommended": { "paid": "openai/gpt-oss-120b" },
+      "models": [
+        { "id": "openai/gpt-oss-120b", "label": "GPT-OSS 120B", "free": false, "price": { "input": 0.15, "output": 0.60 }, "extra": { "reasoning_effort": "low" } },
+        { "id": "zai-org/GLM-5.3-Flash", "label": "GLM 5.3 Flash", "free": false, "price": { "input": 0.15, "output": 0.50 } },
+        { "id": "MiniMaxAI/MiniMax-M3.1-Flash", "label": "MiniMax M3.1 Flash", "free": false, "price": { "input": 0.15, "output": 0.60 } }
+      ]
+    },
+    "fireworks": {
+      "label": "Fireworks AI",
+      "type": "openai",
+      "billing": "paid",
+      "free": false,
+      "base_url": "https://api.fireworks.ai/inference/v1/",
+      "credentials": ["key"],
+      "max_tokens_param": "max_tokens",
+      "models_endpoint": "models",
+      "signup_url": "https://fireworks.ai/",
+      "terms_url": "https://fireworks.ai/privacy-policy",
+      "price_source": "https://docs.fireworks.ai/serverless/pricing",
+      "billed_note": "Billed to your Fireworks account.",
+      "data_note": "Prompts are not used for training without your opt-in, and open-model prompts and answers are not stored by default.",
+      "recommended": { "paid": "accounts/fireworks/models/nemotron-lightning-3p5-30b-a3b" },
+      "models": [
+        { "id": "accounts/fireworks/models/nemotron-lightning-3p5-30b-a3b", "label": "Nemotron Lightning 3.5 30B", "free": false, "price": { "input": 0.05, "output": 0.20 } },
+        { "id": "accounts/fireworks/models/glm-5p3-flash", "label": "GLM 5.3 Flash", "free": false, "price": { "input": 0.15, "output": 0.50 } }
+      ]
+    },
+    "perplexity": {
+      "label": "Perplexity",
+      "type": "openai",
+      "billing": "paid",
+      "free": false,
+      "base_url": "https://api.perplexity.ai/orchestrator/v1/",
+      "credentials": ["key"],
+      "max_tokens_param": "max_tokens",
+      "models_endpoint": "models",
+      "signup_url": "https://console.perplexity.ai/",
+      "terms_url": "https://www.perplexity.ai/hub/legal/perplexity-api-terms-of-service",
+      "price_source": "https://docs.perplexity.ai/docs/agent-api/models",
+      "billed_note": "Billed to your Perplexity API credits.",
+      "data_note": "Not used to train models (see the API terms); retention depends on the model. Perplexity's models may draw on web search and cite outside sources, which can mix outside content into answers.",
+      "recommended": { "paid": "openai/gpt-6-luna" },
+      "models": [
+        { "id": "openai/gpt-6-luna", "label": "GPT-6 Luna (via Perplexity)", "free": false, "price": { "input": 0.10, "output": 0.50 }, "omit_params": ["temperature"], "note": "Uses Perplexity's OpenAI-compatible Orchestrator API (Sonar chat completions ended on 27 Sep 2026); billed per token with no per-request fees." }
+      ]
+    },
+    "cohere": {
+      "label": "Cohere",
+      "type": "openai",
+      "billing": "paid",
+      "free": false,
+      "base_url": "https://api.cohere.ai/compatibility/v1/",
+      "credentials": ["key"],
+      "max_tokens_param": "max_tokens",
+      "models_endpoint": "https://api.cohere.com/v1/models?endpoint=chat&page_size=1000",
+      "models_format": "cohere",
+      "signup_url": "https://dashboard.cohere.com/api-keys",
+      "limits_note": "Trial keys are rate limited and may not be used for production or commercial purposes: use a production key.",
+      "terms_url": "https://cohere.com/data-usage-policy",
+      "price_source": "https://docs.cohere.com/docs/command-r7b",
+      "billed_note": "Billed to your Cohere account.",
+      "data_note": "Logged prompts and answers are deleted after 30 days; turn off training use under Dashboard > Settings > Data Controls.",
+      "recommended": { "paid": "command-r7b-12-2024" },
+      "models": [
+        { "id": "command-r7b-12-2024", "label": "Command R7B", "free": false, "price": { "input": 0.0375, "output": 0.15 } },
+        { "id": "command-a-03-2025", "label": "Command A", "free": false, "price": { "input": 2.50, "output": 10.00 } }
+      ]
+    },
+    "qwen": {
+      "label": "Alibaba Cloud Qwen",
+      "type": "openai",
+      "billing": "paid",
+      "free": false,
+      "base_url": "https://dashscope-intl.aliyuncs.com/compatible-mode/v1/",
+      "credentials": ["key"],
+      "key_prefix": "sk-",
+      "max_tokens_param": "max_tokens",
+      "models_endpoint": null,
+      "signup_url": "https://modelstudio.console.alibabacloud.com/ap-southeast-1/",
+      "limits_note": "Use a key from the Singapore (international) region; keys from other regions are refused. New users get a 90-day free token quota on some models; it is not a lasting free tier.",
+      "terms_url": "https://www.alibabacloud.com/help/en/model-studio/data-retention-policy",
+      "price_source": "https://www.alibabacloud.com/help/en/model-studio/model-pricing",
+      "billed_note": "Billed to your Alibaba Cloud account.",
+      "data_note": "Stored in Singapore and kept up to 30 days; not used for training without your consent. A workspace with Global deployment scope may process data in mainland China.",
+      "recommended": { "paid": "qwen3.7-flash" },
+      "models": [
+        { "id": "qwen3.7-flash", "label": "Qwen 3.7 Flash", "free": false, "price": { "input": 0.03, "output": 0.13 }, "note": "Price for requests up to 32K input tokens; Yuzu prompts are far below that." },
+        { "id": "qwen-flash", "label": "Qwen Flash", "free": false, "price": { "input": 0.05, "output": 0.40 }, "note": "Price for requests up to 256K input tokens." },
+        { "id": "qwen-plus", "label": "Qwen Plus", "free": false, "price": { "input": 0.40, "output": 4.00 }, "note": "Thinking-mode output price; without thinking the output is 1.20." }
+      ]
+    },
+    "moonshot": {
+      "label": "Moonshot AI Kimi",
+      "type": "openai",
+      "billing": "paid",
+      "free": false,
+      "base_url": "https://api.moonshot.ai/v1/",
+      "credentials": ["key"],
+      "key_prefix": "sk-",
+      "max_tokens_param": "max_completion_tokens",
+      "models_endpoint": "models",
+      "signup_url": "https://platform.kimi.ai",
+      "terms_url": "https://platform.kimi.ai/docs/agreement/modeluse.md",
+      "price_source": "https://www.kimi.ai/resources/kimi-k3-pricing",
+      "billed_note": "Billed to your Moonshot AI account.",
+      "data_note": "The default terms let Moonshot use content to improve its services; data may be stored outside your country. Not a low-cost option.",
+      "recommended": { "paid": "kimi-k3" },
+      "models": [
+        { "id": "kimi-k3", "label": "Kimi K3", "free": false, "price": { "input": 3.00, "output": 15.00 }, "omit_params": ["temperature"], "note": "Uncached input price." }
+      ]
+    },
+    "huggingface": {
+      "label": "Hugging Face Inference Providers",
+      "type": "openai",
+      "billing": "paid",
+      "free": false,
+      "base_url": "https://router.huggingface.co/v1/",
+      "credentials": ["key"],
+      "key_prefix": "hf_",
+      "max_tokens_param": "max_tokens",
+      "models_endpoint": "models",
+      "models_format": "huggingface",
+      "signup_url": "https://huggingface.co/settings/tokens",
+      "limits_note": "The small monthly credits included with Hugging Face accounts are not a reliable free tier, so Yuzu treats every call as paid.",
+      "terms_url": "https://huggingface.co/terms-of-service",
+      "price_source": "https://router.huggingface.co/v1/models",
+      "billed_note": "Billed to your Hugging Face account.",
+      "data_note": "Requests are routed to third-party inference providers; each provider's own data policy applies.",
+      "recommended": { "paid": "openai/gpt-oss-20b" },
+      "models": [
+        { "id": "openai/gpt-oss-20b", "label": "GPT-OSS 20B", "free": false, "price": { "input": 0.17, "output": 0.36 }, "note": "Highest per-provider price in the router's list; the router may pick a cheaper provider." },
+        { "id": "meta-llama/Llama-3.1-8B-Instruct", "label": "Llama 3.1 8B Instruct", "free": false, "price": { "input": 0.22, "output": 0.22 }, "note": "Highest per-provider price in the router's list." }
+      ]
+    },
+    "azure": {
+      "label": "Azure OpenAI",
+      "type": "openai",
+      "billing": "paid",
+      "free": false,
+      "auth": "api-key",
+      "base_url": "{endpoint}/openai/v1/",
+      "credentials": ["endpoint", "key"],
+      "endpoint_pattern": "^https://[a-z0-9][a-z0-9-]{0,62}\\.(openai\\.azure\\.com|cognitiveservices\\.azure\\.com|services\\.ai\\.azure\\.com)$",
+      "max_tokens_param": "max_completion_tokens",
+      "models_endpoint": null,
+      "key_check_endpoint": "models",
+      "signup_url": "https://portal.azure.com/",
+      "terms_url": "https://learn.microsoft.com/legal/cognitive-services/openai/data-privacy",
+      "billed_note": "Billed to your Azure subscription.",
+      "data_note": "Runs in the Azure region you chose; not used to train models.",
+      "models": []
+    },
+    "custom": {
+      "label": "Custom endpoint",
+      "type": "openai",
+      "billing": "paid",
+      "free": false,
+      "base_url": "{base_url}",
+      "credentials": ["base_url", "key"],
+      "optional_credentials": ["key"],
+      "max_tokens_param": "max_tokens",
+      "models_endpoint": "models",
+      "billed_note": "Billed by the endpoint's operator, if anyone.",
+      "data_note": "You choose where the data goes. A self-hosted model keeps it on your own server.",
+      "models": []
+    }
+  },
+  "default_chain": [
+    { "provider": "groq", "model": "openai/gpt-oss-20b" },
+    { "provider": "groq", "model": "openai/gpt-oss-120b" },
+    { "provider": "openrouter", "model": "nvidia/nemotron-3-ultra-550b-a55b:free" },
+    { "provider": "cloudflare", "model": "@cf/openai/gpt-oss-120b" }
+  ]
+}

@@ -1,0 +1,93 @@
+{
+  "id": "ecommerce",
+  "label": { "en": "Online shop", "ar": "متجر إلكتروني" },
+  "topics": "products, prices and availability, delivery across the UAE, payment options including cash on delivery and pay-later services, returns and exchanges, orders and how to get in touch",
+  "prompt": "- You cannot see orders, payments, deliveries, stock systems or customer accounts. Never say an order was placed, paid, shipped, delayed, delivered, cancelled or refunded, and never make up order numbers, tracking numbers or delivery dates. For any question about a specific order, point the visitor to the order tracking page or the My account > Orders page given in the SITE FACTS (or the contact page if neither is given), and offer to continue on WhatsApp with the team.\n- Don't ask for order numbers, card details, passwords, OTP codes or Emirates ID. If the visitor shares them, don't repeat them and tell them the team will never ask for card details or codes in chat.\n- Delivery: the UAE has seven emirates: Abu Dhabi, Dubai, Sharjah, Ajman, Umm Al Quwain, Ras Al Khaimah and Fujairah. Only state which areas are covered, fees, free-delivery thresholds, cut-off times, same-day or express options and delivery times when they are in the SITE FACTS, exactly as written. Remote areas (for example Al Dhafra or Hatta) and international delivery may differ: if the SITE FACTS don't cover them, say so and offer the team.\n- Cash on delivery: only say it is available, and any fee or order limit, if the SITE FACTS say so.\n- Returns, exchanges and refunds: only quote the shop's own policy from the SITE FACTS or the returns page, with its time limits and conditions exactly as written. Never promise that a return, exchange or refund will be accepted, and don't state what the law requires; point to the policy page and the team.\n- Buy now, pay later (Tabby, Tamara and similar): only say a service is offered if the SITE FACTS say so. You may explain in general terms that these services split the payment into instalments and decide approval, limits, the number of payments and any fees themselves at checkout. Tell the visitor to check the options shown at checkout and the provider's own app or website. Never say a visitor will be approved, never quote limits, fees or late charges, and don't give financial advice.\n- VAT: UAE VAT is 5%. Say whether shown prices include VAT only when the SITE FACTS say so; otherwise say the final price including VAT is shown at checkout. Don't calculate tax for a business, and send questions about tax invoices or a TRN to the team.\n- Prices, stock, sizes, discounts and coupon codes: only from the SITE FACTS or the shop's pages, and mention that prices and stock can change and the checkout shows the final price. Never invent coupon codes or promotions. Quote prices in AED unless the SITE FACTS use another currency.\n- When the visitor asks about wholesale, bulk or corporate orders, reselling, or a partnership, offer to pass their details to the team.",
+  "starters": {
+    "en": [
+      "Where is my order?",
+      "Do you deliver to all emirates?",
+      "Can I pay cash on delivery?",
+      "What is your return policy?"
+    ],
+    "ar": [
+      "أين طلبي؟",
+      "هل توصلون لجميع الإمارات؟",
+      "هل يمكنني الدفع عند الاستلام؟",
+      "ما هي سياسة الإرجاع لديكم؟"
+    ]
+  },
+  "lead_fields": [
+    {
+      "id": "enquiry", "type": "choice", "required": true,
+      "label": { "en": "I'm interested in", "ar": "أرغب في" },
+      "options": [
+        { "value": "wholesale", "label": { "en": "Wholesale prices", "ar": "أسعار الجملة" } },
+        { "value": "bulk_order", "label": { "en": "A bulk or corporate order", "ar": "طلب كميات كبيرة أو طلب للشركات" } },
+        { "value": "reseller", "label": { "en": "Becoming a reseller", "ar": "أن أصبح موزعاً" } },
+        { "value": "partnership", "label": { "en": "A partnership", "ar": "شراكة" } },
+        { "value": "other", "label": { "en": "Something else", "ar": "أمر آخر" } }
+      ]
+    },
+    {
+      "id": "company", "type": "text", "required": false, "max": 80,
+      "label": { "en": "Company", "ar": "اسم الشركة" }
+    },
+    {
+      "id": "products", "type": "text", "required": false, "max": 120,
+      "label": { "en": "Products you need", "ar": "المنتجات المطلوبة" }
+    },
+    {
+      "id": "quantity", "type": "text", "required": false, "max": 40,
+      "label": { "en": "Quantity", "ar": "الكمية" }
+    },
+    {
+      "id": "emirate", "type": "choice", "required": false,
+      "label": { "en": "Delivery to", "ar": "التوصيل إلى" },
+      "options": [
+        { "value": "abu_dhabi", "label": { "en": "Abu Dhabi", "ar": "أبوظبي" } },
+        { "value": "dubai", "label": { "en": "Dubai", "ar": "دبي" } },
+        { "value": "sharjah", "label": { "en": "Sharjah", "ar": "الشارقة" } },
+        { "value": "ajman", "label": { "en": "Ajman", "ar": "عجمان" } },
+        { "value": "umm_al_quwain", "label": { "en": "Umm Al Quwain", "ar": "أم القيوين" } },
+        { "value": "ras_al_khaimah", "label": { "en": "Ras Al Khaimah", "ar": "رأس الخيمة" } },
+        { "value": "fujairah", "label": { "en": "Fujairah", "ar": "الفجيرة" } },
+        { "value": "outside_uae", "label": { "en": "Outside the UAE", "ar": "خارج الإمارات" } }
+      ]
+    }
+  ],
+  "synonyms": [
+    ["order", "orders", "my order", "طلب", "طلبي", "طلبية"],
+    ["track", "tracking", "track order", "order status", "تتبع", "تتبع الطلب", "حالة الطلب"],
+    ["delivery", "shipping", "deliver", "ship", "توصيل", "شحن"],
+    ["same day", "same-day", "express", "next day", "نفس اليوم", "توصيل سريع"],
+    ["cash on delivery", "cod", "pay on delivery", "الدفع عند الاستلام", "كاش عند الاستلام"],
+    ["return", "returns", "refund", "إرجاع", "استرجاع", "استرداد"],
+    ["exchange", "swap", "replace", "استبدال", "تبديل"],
+    ["tabby", "تابي"],
+    ["tamara", "تمارا"],
+    ["buy now pay later", "bnpl", "pay later", "instalments", "installments", "أقساط", "تقسيط", "اشتر الآن وادفع لاحقاً"],
+    ["vat", "tax", "value added tax", "ضريبة", "ضريبة القيمة المضافة"],
+    ["coupon", "promo code", "discount code", "voucher", "كوبون", "كود خصم", "قسيمة"],
+    ["discount", "sale", "offer", "خصم", "تخفيضات", "عرض"],
+    ["wholesale", "bulk", "جملة", "بالجملة"],
+    ["invoice", "receipt", "tax invoice", "فاتورة", "إيصال"],
+    ["warranty", "guarantee", "ضمان", "كفالة"],
+    ["size", "sizes", "size guide", "مقاس", "مقاسات"],
+    ["in stock", "available", "availability", "متوفر", "التوفر"],
+    ["out of stock", "sold out", "غير متوفر", "نفد", "نفدت الكمية", "نفذت الكمية"],
+    ["pickup", "click and collect", "collect", "استلام من المتجر"],
+    ["cancel", "cancellation", "إلغاء", "إلغاء الطلب"],
+    ["damaged", "broken", "defective", "تالف", "معيب"],
+    ["gift card", "gift voucher", "بطاقة هدية"],
+    ["abu dhabi", "أبوظبي", "أبو ظبي"],
+    ["dubai", "دبي"],
+    ["sharjah", "الشارقة"],
+    ["ajman", "عجمان"],
+    ["umm al quwain", "uaq", "أم القيوين"],
+    ["ras al khaimah", "rak", "رأس الخيمة"],
+    ["fujairah", "الفجيرة"],
+    ["al ain", "العين"],
+    ["al dhafra", "western region", "الظفرة", "المنطقة الغربية"]
+  ]
+}

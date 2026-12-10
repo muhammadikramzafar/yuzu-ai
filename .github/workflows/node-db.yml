@@ -1,0 +1,169 @@
+name: Node core databases
+
+# spec/v0.3.md 18.2: the Node core's unit tests against MariaDB, MySQL 8.4, Postgres 16 and the
+# better-sqlite3 driver. node:sqlite, the D1 stand-in and Miniflare's D1 already run in node.yml.
+# The cross-core tests (test/db-interop, test/schema, test/budget) also start the PHP core.
+# Each database job also runs spec/conformance/ against the Node conformance server on that database
+# (package N8).
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  mariadb:
+    runs-on: ubuntu-latest
+    services:
+      mariadb:
+        image: mariadb:10.11
+        env:
+          MARIADB_ROOT_PASSWORD: root
+          MARIADB_DATABASE: yuzu_node_test
+        ports: ['3306:3306']
+        options: --health-cmd="healthcheck.sh --connect --innodb_initialized" --health-interval=5s --health-timeout=5s --health-retries=20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: json, mbstring, openssl, pdo, pdo_sqlite, pdo_mysql
+          coverage: none
+
+      - name: Install (lockfile, no install scripts)
+        run: npm ci --ignore-scripts
+
+      - name: Unit tests on MariaDB (and PHP ⇄ Node on one database)
+        env:
+          YUZU_TEST_MYSQL: mysql://root:root@127.0.0.1:3306/yuzu_node_test
+          YUZU_TEST_PHP: php
+        run: npm test -w @yuzu-ai/core
+
+      - name: Conformance suite (Node server, instances on table prefixes t<8 hex>_)
+        env:
+          YUZU_DATABASE: mysql://root:root@127.0.0.1:3306/yuzu_node_test
+        run: |
+          node packages/node-core/test/conformance-server.js --port 8798 > "$RUNNER_TEMP/conformance-node.log" 2>&1 &
+          for i in $(seq 1 30); do curl -s -o /dev/null http://127.0.0.1:8798/__yuzu_test/outbound && break; sleep 1; done
+          YUZU_CONFORMANCE_URL=http://127.0.0.1:8798/yuzu/ node --test "spec/conformance/*.test.mjs"
+
+      - name: Conformance server log
+        if: failure()
+        run: cat "$RUNNER_TEMP/conformance-node.log"
+
+  mysql8:
+    runs-on: ubuntu-latest
+    services:
+      mysql:
+        image: mysql:8.4
+        env:
+          MYSQL_ROOT_PASSWORD: root
+          MYSQL_DATABASE: yuzu_node_test
+        ports: ['3306:3306']
+        options: --health-cmd="mysqladmin ping -h 127.0.0.1 -proot" --health-interval=5s --health-timeout=5s --health-retries=30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: json, mbstring, openssl, pdo, pdo_sqlite, pdo_mysql
+          coverage: none
+
+      - name: Install (lockfile, no install scripts)
+        run: npm ci --ignore-scripts
+
+      - name: Unit tests on MySQL 8.4 (ONLY_FULL_GROUP_BY is on by default)
+        env:
+          YUZU_TEST_MYSQL: mysql://root:root@127.0.0.1:3306/yuzu_node_test
+          YUZU_TEST_PHP: php
+        run: npm test -w @yuzu-ai/core
+
+      - name: Conformance suite (Node server, instances on table prefixes t<8 hex>_)
+        env:
+          YUZU_DATABASE: mysql://root:root@127.0.0.1:3306/yuzu_node_test
+        run: |
+          node packages/node-core/test/conformance-server.js --port 8798 > "$RUNNER_TEMP/conformance-node.log" 2>&1 &
+          for i in $(seq 1 30); do curl -s -o /dev/null http://127.0.0.1:8798/__yuzu_test/outbound && break; sleep 1; done
+          YUZU_CONFORMANCE_URL=http://127.0.0.1:8798/yuzu/ node --test "spec/conformance/*.test.mjs"
+
+      - name: Conformance server log
+        if: failure()
+        run: cat "$RUNNER_TEMP/conformance-node.log"
+
+  postgres:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: yuzu_node_test
+        ports: ['5432:5432']
+        options: --health-cmd="pg_isready -U postgres" --health-interval=5s --health-timeout=5s --health-retries=20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+
+      - name: Install (lockfile, no install scripts)
+        run: npm ci --ignore-scripts
+
+      - name: Unit tests on Postgres 16
+        env:
+          YUZU_TEST_POSTGRES: postgres://postgres:postgres@127.0.0.1:5432/yuzu_node_test
+        run: npm test -w @yuzu-ai/core
+
+      - name: Conformance suite (Node server, instances on table prefixes t<8 hex>_)
+        env:
+          YUZU_DATABASE: postgres://postgres:postgres@127.0.0.1:5432/yuzu_node_test
+        run: |
+          node packages/node-core/test/conformance-server.js --port 8798 > "$RUNNER_TEMP/conformance-node.log" 2>&1 &
+          for i in $(seq 1 30); do curl -s -o /dev/null http://127.0.0.1:8798/__yuzu_test/outbound && break; sleep 1; done
+          YUZU_CONFORMANCE_URL=http://127.0.0.1:8798/yuzu/ node --test "spec/conformance/*.test.mjs"
+
+      - name: Conformance server log
+        if: failure()
+        run: cat "$RUNNER_TEMP/conformance-node.log"
+
+  better-sqlite3:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node: ['22', '24']
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+          cache: npm
+
+      - name: Install (lockfile, no install scripts)
+        run: npm ci --ignore-scripts
+
+      - name: better-sqlite3 (optional peer, not in the lockfile; its install script builds or downloads the binding)
+        run: npm install better-sqlite3 --no-save -w @yuzu-ai/core
+
+      - name: Unit tests with the better-sqlite3 driver
+        env:
+          YUZU_TEST_SQLITE_DRIVER: better-sqlite3
+        run: npm test -w @yuzu-ai/core

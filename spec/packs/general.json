@@ -1,0 +1,9 @@
+{
+  "id": "general",
+  "label": { "en": "General", "ar": "عام" },
+  "topics": "",
+  "prompt": "",
+  "starters": { "en": [], "ar": [] },
+  "lead_fields": [],
+  "synonyms": []
+}

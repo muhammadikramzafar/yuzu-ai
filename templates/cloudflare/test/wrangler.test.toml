@@ -1,0 +1,17 @@
+# Config for `wrangler dev --local` with the conformance entry (spec/v0.3.md 18.3), from the
+# monorepo root:
+#   npx wrangler@4 dev -c templates/cloudflare/test/wrangler.test.toml --local --port 8797
+# Local D1 and workerd only: no Cloudflare account. Test only; never deploy this file.
+name = "yuzu-ai-conformance"
+main = "conformance-worker.js"
+compatibility_date = "2026-12-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "yuzu-conformance"
+database_id = "00000000-0000-0000-0000-000000000000"
+
+[assets]
+directory = "../../../packages/node-core/resources"
+binding = "ASSETS"
+run_worker_first = true

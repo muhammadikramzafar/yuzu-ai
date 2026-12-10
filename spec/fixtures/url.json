@@ -1,0 +1,1597 @@
+{
+    "$comment": "Crawl\\Url, Crawl\\Robots, Text::origin and parse_url() cases (spec/v0.3.md 21.4), generated from the PHP core by tools/fixtures/url.php. Do not edit by hand.",
+    "resolve": [
+        {
+            "base": "https://example.ae/a/b/page.html?x=1#top",
+            "href": "c",
+            "url": "https://example.ae/a/b/c"
+        },
+        {
+            "base": "https://example.ae/a/b/page.html?x=1#top",
+            "href": "./c",
+            "url": "https://example.ae/a/b/c"
+        },
+        {
+            "base": "https://example.ae/a/b/page.html?x=1#top",
+            "href": "../c",
+            "url": "https://example.ae/a/c"
+        },
+        {
+            "base": "https://example.ae/a/b/page.html?x=1#top",
+            "href": "../../../../c",
+            "url": "https://example.ae/c"
+        },
+        {
+            "base": "https://example.ae/a/b/page.html?x=1#top",
+            "href": "/c",
+            "url": "https://example.ae/c"
+        },
+        {
+            "base": "https://example.ae/a/b/page.html?x=1#top",
+            "href": "//cdn.example/x",
+            "url": "https://cdn.example/x"
+        },
+        {
+            "base": "https://example.ae/a/b/page.html?x=1#top",
+            "href": "?q=2",
+            "url": "https://example.ae/a/b/page.html?q=2"
+        },
+        {
+            "base": "https://example.ae/a/b/page.html?x=1#top",
+            "href": "#frag",
+            "url": "https://example.ae/a/b/page.html?x=1"
+        },
+        {
+            "base": "https://example.ae/a/b/page.html?x=1#top",
+            "href": "",
+            "url": null
+        },
+        {
+            "base": "https://example.ae/a/b/page.html?x=1#top",
+            "href": "   ",
+            "url": null
+        },
+        {
+            "base": "https://example.ae/a/b/page.html?x=1#top",
+            "href": "mailto:a@b.ae",
+            "url": null
+        },
+        {
+            "base": "https://example.ae/a/b/page.html?x=1#top",
+            "href": "javascript:void(0)",
+            "url": null
+        },
+        {
+            "base": "https://example.ae/a/b/page.html?x=1#top",
+            "href": "data:text/html,hi",
+            "url": null
+        },
+        {
+            "base": "https://example.ae/a/b/page.html?x=1#top",
+            "href": "tel:+971",
+            "url": null
+        },
+        {
+            "base": "https://example.ae/a/b/page.html?x=1#top",
+            "href": "HTTP://Other.AE/x",
+            "url": "HTTP://Other.AE/x"
+        },
+        {
+            "base": "https://example.ae/a/b/page.html?x=1#top",
+            "href": "https://other.ae",
+            "url": "https://other.ae"
+        },
+        {
+            "base": "https://example.ae/a/b/page.html?x=1#top",
+            "href": "ftp://example.ae/f",
+            "url": null
+        },
+        {
+            "base": "https://example.ae/a/b/page.html?x=1#top",
+            "href": "my page.html",
+            "url": "https://example.ae/a/b/my page.html"
+        },
+        {
+            "base": "https://example.ae/a/b/page.html?x=1#top",
+            "href": "li\nne\t.html",
+            "url": "https://example.ae/a/b/line.html"
+        },
+        {
+            "base": "https://example.ae/a/b/page.html?x=1#top",
+            "href": "..\\x",
+            "url": "https://example.ae/a/b/..\\x"
+        },
+        {
+            "base": "https://example.ae/a/b/page.html?x=1#top",
+            "href": "a\\b",
+            "url": "https://example.ae/a/b/a\\b"
+        },
+        {
+            "base": "https://example.ae/a/b/page.html?x=1#top",
+            "href": "c?d#e",
+            "url": "https://example.ae/a/b/c?d#e"
+        },
+        {
+            "base": "https://example.ae/a/b/page.html?x=1#top",
+            "href": "./",
+            "url": "https://example.ae/a/b/"
+        },
+        {
+            "base": "https://example.ae/a/b/page.html?x=1#top",
+            "href": "..",
+            "url": "https://example.ae/a/"
+        },
+        {
+            "base": "https://example.ae/a/b/page.html?x=1#top",
+            "href": ".",
+            "url": "https://example.ae/a/b/"
+        },
+        {
+            "base": "https://example.ae/a/b/page.html?x=1#top",
+            "href": "x/./y/../z",
+            "url": "https://example.ae/a/b/x/z"
+        },
+        {
+            "base": "https://example.ae/a/b/page.html?x=1#top",
+            "href": "фото.html",
+            "url": "https://example.ae/a/b/фото.html"
+        },
+        {
+            "base": "https://example.ae",
+            "href": "x",
+            "url": "https://example.ae/x"
+        },
+        {
+            "base": "https://example.ae:8443/a/",
+            "href": "b",
+            "url": "https://example.ae:8443/a/b"
+        },
+        {
+            "base": "https://user:pw@example.ae/a/",
+            "href": "b",
+            "url": "https://example.ae/a/b"
+        },
+        {
+            "base": "https://пример.рф/a/",
+            "href": "b",
+            "url": "https://пример.рф/a/b"
+        },
+        {
+            "base": "http://[2001:db8::1]:8080/a",
+            "href": "b",
+            "url": "http://[2001:db8::1]:8080/b"
+        },
+        {
+            "base": "not a url",
+            "href": "x",
+            "url": null
+        },
+        {
+            "base": "https://example.ae/a",
+            "href": "//",
+            "url": "https://"
+        },
+        {
+            "base": "https://example.ae/a",
+            "href": "///x",
+            "url": "https:///x"
+        },
+        {
+            "base": "https://example.ae/a",
+            "href": "https:x",
+            "url": "https:x"
+        },
+        {
+            "base": "https://example.ae/a?q",
+            "href": "#",
+            "url": "https://example.ae/a?q"
+        },
+        {
+            "base": "https://example.ae/a",
+            "href": " /spaced ",
+            "url": "https://example.ae/spaced"
+        },
+        {
+            "base": "https://example.ae/a/b",
+            "href": "%2e%2e/c",
+            "url": "https://example.ae/a/%2e%2e/c"
+        },
+        {
+            "base": "https://example.ae/a/b",
+            "href": "1:x",
+            "url": "https://example.ae/a/1:x"
+        }
+    ],
+    "normalize": [
+        {
+            "url": "HTTPS://Example.AE:443/a/./x/../b/#frag",
+            "keep_query": false,
+            "normalized": "https://example.ae/a/b/"
+        },
+        {
+            "url": "https://example.ae",
+            "keep_query": false,
+            "normalized": "https://example.ae/"
+        },
+        {
+            "url": "https://example.ae/p?utm_source=x&id=2",
+            "keep_query": false,
+            "normalized": "https://example.ae/p"
+        },
+        {
+            "url": "https://example.ae/p?utm_source=x&id=2&gclid=1&ref=t",
+            "keep_query": true,
+            "normalized": "https://example.ae/p?id=2"
+        },
+        {
+            "url": "http://example.ae:8080/my page",
+            "keep_query": false,
+            "normalized": "http://example.ae:8080/my%20page"
+        },
+        {
+            "url": "ftp://example.ae/",
+            "keep_query": false,
+            "normalized": null
+        },
+        {
+            "url": "http://example.ae:80/",
+            "keep_query": false,
+            "normalized": "http://example.ae/"
+        },
+        {
+            "url": "https://example.ae:80/",
+            "keep_query": false,
+            "normalized": "https://example.ae:80/"
+        },
+        {
+            "url": "http://example.ae:443/",
+            "keep_query": false,
+            "normalized": "http://example.ae:443/"
+        },
+        {
+            "url": "https://example.ae./x",
+            "keep_query": false,
+            "normalized": "https://example.ae/x"
+        },
+        {
+            "url": "https://user:pw@example.ae/x",
+            "keep_query": false,
+            "normalized": "https://example.ae/x"
+        },
+        {
+            "url": "https://exa_mple.ae/",
+            "keep_query": false,
+            "normalized": null
+        },
+        {
+            "url": "https://пример.рф/",
+            "keep_query": false,
+            "normalized": null
+        },
+        {
+            "url": "https://[::1]:8080/",
+            "keep_query": false,
+            "normalized": "https://[::1]:8080/"
+        },
+        {
+            "url": "https://example.ae/a/",
+            "keep_query": false,
+            "normalized": "https://example.ae/a/"
+        },
+        {
+            "url": "https://example.ae/a",
+            "keep_query": false,
+            "normalized": "https://example.ae/a"
+        },
+        {
+            "url": "https://example.ae/?",
+            "keep_query": true,
+            "normalized": "https://example.ae/"
+        },
+        {
+            "url": "https://example.ae/?&&a=1&",
+            "keep_query": true,
+            "normalized": "https://example.ae/?a=1"
+        },
+        {
+            "url": "https://example.ae/?UTM_Campaign=x&b=2",
+            "keep_query": true,
+            "normalized": "https://example.ae/?b=2"
+        },
+        {
+            "url": "https://example.ae/?%75tm_source=x&b=2",
+            "keep_query": true,
+            "normalized": "https://example.ae/?b=2"
+        },
+        {
+            "url": "https://example.ae/?fbclid&x",
+            "keep_query": true,
+            "normalized": "https://example.ae/?x"
+        },
+        {
+            "url": "https://example.ae/?a=b c",
+            "keep_query": true,
+            "normalized": "https://example.ae/?a=b%20c"
+        },
+        {
+            "url": "https://example.ae/../x",
+            "keep_query": false,
+            "normalized": "https://example.ae/x"
+        },
+        {
+            "url": "https://example.ae/a/..",
+            "keep_query": false,
+            "normalized": "https://example.ae/"
+        },
+        {
+            "url": "  https://example.ae/t  ",
+            "keep_query": false,
+            "normalized": "https://example.ae/t"
+        },
+        {
+            "url": "https://example.ae:99999/",
+            "keep_query": false,
+            "normalized": null
+        },
+        {
+            "url": "//example.ae/x",
+            "keep_query": false,
+            "normalized": null
+        },
+        {
+            "url": "example.ae/x",
+            "keep_query": false,
+            "normalized": null
+        },
+        {
+            "url": "https://EXAMPLE.ae/Path",
+            "keep_query": false,
+            "normalized": "https://example.ae/Path"
+        },
+        {
+            "url": "https://example.ae/a/b/./",
+            "keep_query": false,
+            "normalized": "https://example.ae/a/b/"
+        },
+        {
+            "url": "https://example.ae/?ref=1",
+            "keep_query": true,
+            "normalized": "https://example.ae/"
+        },
+        {
+            "url": "https://example.ae/#f",
+            "keep_query": true,
+            "normalized": "https://example.ae/"
+        }
+    ],
+    "parse_url": [
+        {
+            "url": "https://user:pw@Example.AE:8443/p/a?q=1&r[]=2#frag",
+            "parts": {
+                "scheme": "https",
+                "host": "Example.AE",
+                "port": 8443,
+                "user": "user",
+                "pass": "pw",
+                "path": "/p/a",
+                "query": "q=1&r[]=2",
+                "fragment": "frag"
+            }
+        },
+        {
+            "url": "http://example.ae",
+            "parts": {
+                "scheme": "http",
+                "host": "example.ae"
+            }
+        },
+        {
+            "url": "//example.ae/x",
+            "parts": {
+                "host": "example.ae",
+                "path": "/x"
+            }
+        },
+        {
+            "url": "example.ae:8080",
+            "parts": {
+                "host": "example.ae",
+                "port": 8080
+            }
+        },
+        {
+            "url": "example.ae:8080/x",
+            "parts": {
+                "host": "example.ae",
+                "port": 8080,
+                "path": "/x"
+            }
+        },
+        {
+            "url": "mailto:a@b.ae",
+            "parts": {
+                "scheme": "mailto",
+                "path": "a@b.ae"
+            }
+        },
+        {
+            "url": "https:example.ae",
+            "parts": {
+                "scheme": "https",
+                "path": "example.ae"
+            }
+        },
+        {
+            "url": "https:/example.ae",
+            "parts": {
+                "scheme": "https",
+                "path": "/example.ae"
+            }
+        },
+        {
+            "url": "https:///path",
+            "parts": false
+        },
+        {
+            "url": "https://",
+            "parts": false
+        },
+        {
+            "url": "http://x.com:65535",
+            "parts": {
+                "scheme": "http",
+                "host": "x.com",
+                "port": 65535
+            }
+        },
+        {
+            "url": "http://x.com:65536",
+            "parts": false
+        },
+        {
+            "url": "http://x.com:123456",
+            "parts": false
+        },
+        {
+            "url": "http://x.com:",
+            "parts": {
+                "scheme": "http",
+                "host": "x.com"
+            }
+        },
+        {
+            "url": "http://x.com:0",
+            "parts": {
+                "scheme": "http",
+                "host": "x.com",
+                "port": 0
+            }
+        },
+        {
+            "url": "http://x.com:+80",
+            "parts": {
+                "scheme": "http",
+                "host": "x.com",
+                "port": 80
+            }
+        },
+        {
+            "url": "http://x.com: 80",
+            "parts": {
+                "scheme": "http",
+                "host": "x.com",
+                "port": 80
+            }
+        },
+        {
+            "url": "http://[::1]:8080/",
+            "parts": {
+                "scheme": "http",
+                "host": "[::1]",
+                "port": 8080,
+                "path": "/"
+            }
+        },
+        {
+            "url": "http://[::1",
+            "parts": {
+                "scheme": "http",
+                "host": "[:",
+                "port": 1
+            }
+        },
+        {
+            "url": "file:///etc/passwd",
+            "parts": {
+                "scheme": "file",
+                "path": "/etc/passwd"
+            }
+        },
+        {
+            "url": "file:///c:/dir/f.txt",
+            "parts": {
+                "scheme": "file",
+                "path": "c:/dir/f.txt"
+            }
+        },
+        {
+            "url": "/relative/path?x#y",
+            "parts": {
+                "path": "/relative/path",
+                "query": "x",
+                "fragment": "y"
+            }
+        },
+        {
+            "url": "x?",
+            "parts": {
+                "path": "x",
+                "query": ""
+            }
+        },
+        {
+            "url": "x#",
+            "parts": {
+                "path": "x",
+                "fragment": ""
+            }
+        },
+        {
+            "url": "?only",
+            "parts": {
+                "query": "only"
+            }
+        },
+        {
+            "url": "#only",
+            "parts": {
+                "fragment": "only"
+            }
+        },
+        {
+            "url": "",
+            "parts": {
+                "path": ""
+            }
+        },
+        {
+            "url": ":80",
+            "parts": false
+        },
+        {
+            "url": "a:65535",
+            "parts": {
+                "host": "a",
+                "port": 65535
+            }
+        },
+        {
+            "url": "a:1234567",
+            "parts": {
+                "scheme": "a",
+                "path": "1234567"
+            }
+        },
+        {
+            "url": "http://a@b@c.ae/",
+            "parts": {
+                "scheme": "http",
+                "host": "c.ae",
+                "user": "a@b",
+                "path": "/"
+            }
+        },
+        {
+            "url": "http://u:p:q@h/",
+            "parts": {
+                "scheme": "http",
+                "host": "h",
+                "user": "u",
+                "pass": "p:q",
+                "path": "/"
+            }
+        },
+        {
+            "url": "http://ex\tample.ae/\u0001x",
+            "parts": {
+                "scheme": "http",
+                "host": "ex_ample.ae",
+                "path": "/_x"
+            }
+        },
+        {
+            "url": "http://host/パス?ク=1#フ",
+            "parts": {
+                "scheme": "http",
+                "host": "host",
+                "path": "/パス",
+                "query": "ク=1",
+                "fragment": "フ"
+            }
+        },
+        {
+            "url": "http://éxample.ae/",
+            "parts": {
+                "scheme": "http",
+                "host": "éxample.ae",
+                "path": "/"
+            }
+        },
+        {
+            "url": "http://x.ae:1é/",
+            "parts": {
+                "scheme": "http",
+                "host": "x.ae",
+                "port": 1,
+                "path": "/"
+            }
+        },
+        {
+            "url": "http://x.ae:é/",
+            "parts": false
+        },
+        {
+            "url": "http://x.ae/a:b",
+            "parts": {
+                "scheme": "http",
+                "host": "x.ae",
+                "path": "/a:b"
+            }
+        },
+        {
+            "url": "javascript:alert(1)",
+            "parts": {
+                "scheme": "javascript",
+                "path": "alert(1)"
+            }
+        },
+        {
+            "url": "http:/\\x.ae",
+            "parts": {
+                "scheme": "http",
+                "path": "/\\x.ae"
+            }
+        },
+        {
+            "url": "http://x.ae?a",
+            "parts": {
+                "scheme": "http",
+                "host": "x.ae",
+                "query": "a"
+            }
+        },
+        {
+            "url": "http://x.ae#f",
+            "parts": {
+                "scheme": "http",
+                "host": "x.ae",
+                "fragment": "f"
+            }
+        },
+        {
+            "url": "1http://x",
+            "parts": {
+                "scheme": "1http",
+                "host": "x"
+            }
+        },
+        {
+            "url": "h_t://x",
+            "parts": {
+                "path": "h_t://x"
+            }
+        }
+    ],
+    "host": [
+        {
+            "url": "https://user:pw@Example.AE:8443/p/a?q=1&r[]=2#frag",
+            "host": "example.ae"
+        },
+        {
+            "url": "http://example.ae",
+            "host": "example.ae"
+        },
+        {
+            "url": "//example.ae/x",
+            "host": "example.ae"
+        },
+        {
+            "url": "example.ae:8080",
+            "host": "example.ae"
+        },
+        {
+            "url": "example.ae:8080/x",
+            "host": "example.ae"
+        },
+        {
+            "url": "mailto:a@b.ae",
+            "host": ""
+        },
+        {
+            "url": "https:example.ae",
+            "host": ""
+        },
+        {
+            "url": "https:/example.ae",
+            "host": ""
+        },
+        {
+            "url": "https:///path",
+            "host": ""
+        },
+        {
+            "url": "https://",
+            "host": ""
+        },
+        {
+            "url": "http://x.com:65535",
+            "host": "x.com"
+        },
+        {
+            "url": "http://x.com:65536",
+            "host": ""
+        },
+        {
+            "url": "http://x.com:123456",
+            "host": ""
+        },
+        {
+            "url": "http://x.com:",
+            "host": "x.com"
+        },
+        {
+            "url": "http://x.com:0",
+            "host": "x.com"
+        },
+        {
+            "url": "http://x.com:+80",
+            "host": "x.com"
+        },
+        {
+            "url": "http://x.com: 80",
+            "host": "x.com"
+        },
+        {
+            "url": "http://[::1]:8080/",
+            "host": "[::1]"
+        },
+        {
+            "url": "http://[::1",
+            "host": "[:"
+        },
+        {
+            "url": "file:///etc/passwd",
+            "host": ""
+        },
+        {
+            "url": "file:///c:/dir/f.txt",
+            "host": ""
+        },
+        {
+            "url": "/relative/path?x#y",
+            "host": ""
+        },
+        {
+            "url": "x?",
+            "host": ""
+        },
+        {
+            "url": "x#",
+            "host": ""
+        },
+        {
+            "url": "?only",
+            "host": ""
+        },
+        {
+            "url": "#only",
+            "host": ""
+        },
+        {
+            "url": "",
+            "host": ""
+        },
+        {
+            "url": ":80",
+            "host": ""
+        },
+        {
+            "url": "a:65535",
+            "host": "a"
+        },
+        {
+            "url": "a:1234567",
+            "host": ""
+        },
+        {
+            "url": "http://a@b@c.ae/",
+            "host": "c.ae"
+        },
+        {
+            "url": "http://u:p:q@h/",
+            "host": "h"
+        },
+        {
+            "url": "http://ex\tample.ae/\u0001x",
+            "host": "ex_ample.ae"
+        },
+        {
+            "url": "http://host/パス?ク=1#フ",
+            "host": "host"
+        },
+        {
+            "url": "http://éxample.ae/",
+            "host": "éxample.ae"
+        },
+        {
+            "url": "http://x.ae:1é/",
+            "host": "x.ae"
+        },
+        {
+            "url": "http://x.ae:é/",
+            "host": ""
+        },
+        {
+            "url": "http://x.ae/a:b",
+            "host": "x.ae"
+        },
+        {
+            "url": "javascript:alert(1)",
+            "host": ""
+        },
+        {
+            "url": "http:/\\x.ae",
+            "host": ""
+        },
+        {
+            "url": "http://x.ae?a",
+            "host": "x.ae"
+        },
+        {
+            "url": "http://x.ae#f",
+            "host": "x.ae"
+        },
+        {
+            "url": "1http://x",
+            "host": "x"
+        },
+        {
+            "url": "h_t://x",
+            "host": ""
+        }
+    ],
+    "path_and_query": [
+        {
+            "url": "https://user:pw@Example.AE:8443/p/a?q=1&r[]=2#frag",
+            "path": "/p/a?q=1&r[]=2"
+        },
+        {
+            "url": "http://example.ae",
+            "path": "/"
+        },
+        {
+            "url": "//example.ae/x",
+            "path": "/x"
+        },
+        {
+            "url": "example.ae:8080",
+            "path": "/"
+        },
+        {
+            "url": "example.ae:8080/x",
+            "path": "/x"
+        },
+        {
+            "url": "mailto:a@b.ae",
+            "path": "a@b.ae"
+        },
+        {
+            "url": "https:example.ae",
+            "path": "example.ae"
+        },
+        {
+            "url": "https:/example.ae",
+            "path": "/example.ae"
+        },
+        {
+            "url": "https:///path",
+            "path": "/"
+        },
+        {
+            "url": "https://",
+            "path": "/"
+        },
+        {
+            "url": "http://x.com:65535",
+            "path": "/"
+        },
+        {
+            "url": "http://x.com:65536",
+            "path": "/"
+        },
+        {
+            "url": "http://x.com:123456",
+            "path": "/"
+        },
+        {
+            "url": "http://x.com:",
+            "path": "/"
+        },
+        {
+            "url": "http://x.com:0",
+            "path": "/"
+        },
+        {
+            "url": "http://x.com:+80",
+            "path": "/"
+        },
+        {
+            "url": "http://x.com: 80",
+            "path": "/"
+        },
+        {
+            "url": "http://[::1]:8080/",
+            "path": "/"
+        },
+        {
+            "url": "http://[::1",
+            "path": "/"
+        },
+        {
+            "url": "file:///etc/passwd",
+            "path": "/etc/passwd"
+        },
+        {
+            "url": "file:///c:/dir/f.txt",
+            "path": "c:/dir/f.txt"
+        },
+        {
+            "url": "/relative/path?x#y",
+            "path": "/relative/path?x"
+        },
+        {
+            "url": "x?",
+            "path": "x"
+        },
+        {
+            "url": "x#",
+            "path": "x"
+        },
+        {
+            "url": "?only",
+            "path": "/?only"
+        },
+        {
+            "url": "#only",
+            "path": "/"
+        },
+        {
+            "url": "",
+            "path": "/"
+        },
+        {
+            "url": ":80",
+            "path": "/"
+        },
+        {
+            "url": "a:65535",
+            "path": "/"
+        },
+        {
+            "url": "a:1234567",
+            "path": "1234567"
+        },
+        {
+            "url": "http://a@b@c.ae/",
+            "path": "/"
+        },
+        {
+            "url": "http://u:p:q@h/",
+            "path": "/"
+        },
+        {
+            "url": "http://ex\tample.ae/\u0001x",
+            "path": "/_x"
+        },
+        {
+            "url": "http://host/パス?ク=1#フ",
+            "path": "/パス?ク=1"
+        },
+        {
+            "url": "http://éxample.ae/",
+            "path": "/"
+        },
+        {
+            "url": "http://x.ae:1é/",
+            "path": "/"
+        },
+        {
+            "url": "http://x.ae:é/",
+            "path": "/"
+        },
+        {
+            "url": "http://x.ae/a:b",
+            "path": "/a:b"
+        },
+        {
+            "url": "javascript:alert(1)",
+            "path": "alert(1)"
+        },
+        {
+            "url": "http:/\\x.ae",
+            "path": "/\\x.ae"
+        },
+        {
+            "url": "http://x.ae?a",
+            "path": "/?a"
+        },
+        {
+            "url": "http://x.ae#f",
+            "path": "/"
+        },
+        {
+            "url": "1http://x",
+            "path": "/"
+        },
+        {
+            "url": "h_t://x",
+            "path": "h_t://x"
+        }
+    ],
+    "origin": [
+        {
+            "url": "https://Example.ae/path?x=1",
+            "origin": "https://example.ae"
+        },
+        {
+            "url": "http://localhost:8080",
+            "origin": "http://localhost:8080"
+        },
+        {
+            "url": "https://x.com:443",
+            "origin": "https://x.com"
+        },
+        {
+            "url": "http://x.com:80",
+            "origin": "http://x.com"
+        },
+        {
+            "url": "https://x.com:80",
+            "origin": "https://x.com:80"
+        },
+        {
+            "url": "HTTPS://EXAMPLE.AE",
+            "origin": "https://example.ae"
+        },
+        {
+            "url": " https://example.ae ",
+            "origin": "https://example.ae"
+        },
+        {
+            "url": "https://[2001:db8::1]:8443/",
+            "origin": "https://[2001:db8::1]:8443"
+        },
+        {
+            "url": "ftp://example.ae",
+            "origin": null
+        },
+        {
+            "url": "https://",
+            "origin": null
+        },
+        {
+            "url": "example.ae",
+            "origin": null
+        },
+        {
+            "url": "https://a@b.ae:81",
+            "origin": "https://b.ae:81"
+        }
+    ],
+    "twin": [
+        {
+            "host": "example.ae",
+            "twin": "www.example.ae"
+        },
+        {
+            "host": "www.example.ae",
+            "twin": "example.ae"
+        },
+        {
+            "host": "www.",
+            "twin": ""
+        },
+        {
+            "host": "wwwexample.ae",
+            "twin": "www.wwwexample.ae"
+        },
+        {
+            "host": "WWW.example.ae",
+            "twin": "www.WWW.example.ae"
+        },
+        {
+            "host": "shop.example.ae",
+            "twin": "www.shop.example.ae"
+        },
+        {
+            "host": "",
+            "twin": "www."
+        }
+    ],
+    "robots": [
+        {
+            "robots_txt": "User-agent: *\nDisallow: /private/\nAllow: /private/open\nDisallow: /*.pdf$\nDisallow: /*?sort=\n",
+            "sitemaps": [],
+            "allowed": [
+                {
+                    "path": "/",
+                    "allowed": true
+                },
+                {
+                    "path": "/private/x",
+                    "allowed": false
+                },
+                {
+                    "path": "/private/open/page",
+                    "allowed": true
+                },
+                {
+                    "path": "/files/a.pdf",
+                    "allowed": false
+                },
+                {
+                    "path": "/files/a.pdf?x=1",
+                    "allowed": true
+                },
+                {
+                    "path": "/shop?sort=price",
+                    "allowed": false
+                },
+                {
+                    "path": "/about/",
+                    "allowed": true
+                },
+                {
+                    "path": "/secret/x",
+                    "allowed": true
+                },
+                {
+                    "path": "/g",
+                    "allowed": true
+                },
+                {
+                    "path": "/g/ok/1",
+                    "allowed": true
+                },
+                {
+                    "path": "/aXb",
+                    "allowed": true
+                },
+                {
+                    "path": "/aXb/",
+                    "allowed": true
+                },
+                {
+                    "path": "/ab",
+                    "allowed": true
+                },
+                {
+                    "path": "/~user/x",
+                    "allowed": true
+                },
+                {
+                    "path": "/%7euser/x",
+                    "allowed": true
+                },
+                {
+                    "path": "/café",
+                    "allowed": true
+                },
+                {
+                    "path": "/caf%C3%A9/x",
+                    "allowed": true
+                },
+                {
+                    "path": "/xx",
+                    "allowed": true
+                },
+                {
+                    "path": "/orphan",
+                    "allowed": true
+                },
+                {
+                    "path": "noslash",
+                    "allowed": true
+                },
+                {
+                    "path": "",
+                    "allowed": true
+                },
+                {
+                    "path": "/a%0Ab",
+                    "allowed": true
+                }
+            ]
+        },
+        {
+            "robots_txt": "User-agent: *\nDisallow: /\n\nUser-agent: YuzuBot\nDisallow: /secret\nSitemap: https://example.ae/sm.xml\nSitemap: https://example.ae/sm.xml\n",
+            "sitemaps": [
+                "https://example.ae/sm.xml"
+            ],
+            "allowed": [
+                {
+                    "path": "/",
+                    "allowed": true
+                },
+                {
+                    "path": "/private/x",
+                    "allowed": true
+                },
+                {
+                    "path": "/private/open/page",
+                    "allowed": true
+                },
+                {
+                    "path": "/files/a.pdf",
+                    "allowed": true
+                },
+                {
+                    "path": "/files/a.pdf?x=1",
+                    "allowed": true
+                },
+                {
+                    "path": "/shop?sort=price",
+                    "allowed": true
+                },
+                {
+                    "path": "/about/",
+                    "allowed": true
+                },
+                {
+                    "path": "/secret/x",
+                    "allowed": false
+                },
+                {
+                    "path": "/g",
+                    "allowed": true
+                },
+                {
+                    "path": "/g/ok/1",
+                    "allowed": true
+                },
+                {
+                    "path": "/aXb",
+                    "allowed": true
+                },
+                {
+                    "path": "/aXb/",
+                    "allowed": true
+                },
+                {
+                    "path": "/ab",
+                    "allowed": true
+                },
+                {
+                    "path": "/~user/x",
+                    "allowed": true
+                },
+                {
+                    "path": "/%7euser/x",
+                    "allowed": true
+                },
+                {
+                    "path": "/café",
+                    "allowed": true
+                },
+                {
+                    "path": "/caf%C3%A9/x",
+                    "allowed": true
+                },
+                {
+                    "path": "/xx",
+                    "allowed": true
+                },
+                {
+                    "path": "/orphan",
+                    "allowed": true
+                },
+                {
+                    "path": "noslash",
+                    "allowed": true
+                },
+                {
+                    "path": "",
+                    "allowed": true
+                },
+                {
+                    "path": "/a%0Ab",
+                    "allowed": true
+                }
+            ]
+        },
+        {
+            "robots_txt": "# comment\nUser-agent: Googlebot\nUser-agent: yuzu\nDisallow: /g # trailing\nAllow: /g/ok\n\nUser-agent: *\nDisallow:\nsitemap:   /rel.xml  \n",
+            "sitemaps": [
+                "/rel.xml"
+            ],
+            "allowed": [
+                {
+                    "path": "/",
+                    "allowed": true
+                },
+                {
+                    "path": "/private/x",
+                    "allowed": true
+                },
+                {
+                    "path": "/private/open/page",
+                    "allowed": true
+                },
+                {
+                    "path": "/files/a.pdf",
+                    "allowed": true
+                },
+                {
+                    "path": "/files/a.pdf?x=1",
+                    "allowed": true
+                },
+                {
+                    "path": "/shop?sort=price",
+                    "allowed": true
+                },
+                {
+                    "path": "/about/",
+                    "allowed": true
+                },
+                {
+                    "path": "/secret/x",
+                    "allowed": true
+                },
+                {
+                    "path": "/g",
+                    "allowed": false
+                },
+                {
+                    "path": "/g/ok/1",
+                    "allowed": true
+                },
+                {
+                    "path": "/aXb",
+                    "allowed": true
+                },
+                {
+                    "path": "/aXb/",
+                    "allowed": true
+                },
+                {
+                    "path": "/ab",
+                    "allowed": true
+                },
+                {
+                    "path": "/~user/x",
+                    "allowed": true
+                },
+                {
+                    "path": "/%7euser/x",
+                    "allowed": true
+                },
+                {
+                    "path": "/café",
+                    "allowed": true
+                },
+                {
+                    "path": "/caf%C3%A9/x",
+                    "allowed": true
+                },
+                {
+                    "path": "/xx",
+                    "allowed": true
+                },
+                {
+                    "path": "/orphan",
+                    "allowed": true
+                },
+                {
+                    "path": "noslash",
+                    "allowed": true
+                },
+                {
+                    "path": "",
+                    "allowed": true
+                },
+                {
+                    "path": "/a%0Ab",
+                    "allowed": true
+                }
+            ]
+        },
+        {
+            "robots_txt": "User-agent: *\r\nDisallow: /a*b$\r\nDisallow: /%7Euser/\r\nAllow: /caf%C3%A9\r\nDisallow: /café\r\nDisallow: /**x**\r\n",
+            "sitemaps": [],
+            "allowed": [
+                {
+                    "path": "/",
+                    "allowed": true
+                },
+                {
+                    "path": "/private/x",
+                    "allowed": false
+                },
+                {
+                    "path": "/private/open/page",
+                    "allowed": true
+                },
+                {
+                    "path": "/files/a.pdf",
+                    "allowed": true
+                },
+                {
+                    "path": "/files/a.pdf?x=1",
+                    "allowed": false
+                },
+                {
+                    "path": "/shop?sort=price",
+                    "allowed": true
+                },
+                {
+                    "path": "/about/",
+                    "allowed": true
+                },
+                {
+                    "path": "/secret/x",
+                    "allowed": false
+                },
+                {
+                    "path": "/g",
+                    "allowed": true
+                },
+                {
+                    "path": "/g/ok/1",
+                    "allowed": true
+                },
+                {
+                    "path": "/aXb",
+                    "allowed": false
+                },
+                {
+                    "path": "/aXb/",
+                    "allowed": true
+                },
+                {
+                    "path": "/ab",
+                    "allowed": false
+                },
+                {
+                    "path": "/~user/x",
+                    "allowed": false
+                },
+                {
+                    "path": "/%7euser/x",
+                    "allowed": false
+                },
+                {
+                    "path": "/café",
+                    "allowed": true
+                },
+                {
+                    "path": "/caf%C3%A9/x",
+                    "allowed": true
+                },
+                {
+                    "path": "/xx",
+                    "allowed": false
+                },
+                {
+                    "path": "/orphan",
+                    "allowed": true
+                },
+                {
+                    "path": "noslash",
+                    "allowed": true
+                },
+                {
+                    "path": "",
+                    "allowed": true
+                },
+                {
+                    "path": "/a%0Ab",
+                    "allowed": true
+                }
+            ]
+        },
+        {
+            "robots_txt": "Disallow: /orphan\nUser-agent: other\nDisallow: /\nno colon line\nUser-agent: *\nAllow: /\nDisallow: /$\n",
+            "sitemaps": [],
+            "allowed": [
+                {
+                    "path": "/",
+                    "allowed": false
+                },
+                {
+                    "path": "/private/x",
+                    "allowed": true
+                },
+                {
+                    "path": "/private/open/page",
+                    "allowed": true
+                },
+                {
+                    "path": "/files/a.pdf",
+                    "allowed": true
+                },
+                {
+                    "path": "/files/a.pdf?x=1",
+                    "allowed": true
+                },
+                {
+                    "path": "/shop?sort=price",
+                    "allowed": true
+                },
+                {
+                    "path": "/about/",
+                    "allowed": true
+                },
+                {
+                    "path": "/secret/x",
+                    "allowed": true
+                },
+                {
+                    "path": "/g",
+                    "allowed": true
+                },
+                {
+                    "path": "/g/ok/1",
+                    "allowed": true
+                },
+                {
+                    "path": "/aXb",
+                    "allowed": true
+                },
+                {
+                    "path": "/aXb/",
+                    "allowed": true
+                },
+                {
+                    "path": "/ab",
+                    "allowed": true
+                },
+                {
+                    "path": "/~user/x",
+                    "allowed": true
+                },
+                {
+                    "path": "/%7euser/x",
+                    "allowed": true
+                },
+                {
+                    "path": "/café",
+                    "allowed": true
+                },
+                {
+                    "path": "/caf%C3%A9/x",
+                    "allowed": true
+                },
+                {
+                    "path": "/xx",
+                    "allowed": true
+                },
+                {
+                    "path": "/orphan",
+                    "allowed": true
+                },
+                {
+                    "path": "noslash",
+                    "allowed": true
+                },
+                {
+                    "path": "",
+                    "allowed": false
+                },
+                {
+                    "path": "/a%0Ab",
+                    "allowed": true
+                }
+            ]
+        }
+    ]
+}

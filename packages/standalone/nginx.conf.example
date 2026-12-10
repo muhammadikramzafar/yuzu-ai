@@ -1,0 +1,22 @@
+# Yuzu AI, plain PHP edition: nginx example (nginx ignores .htaccess files).
+# Put these blocks inside your site's "server { ... }" and adjust /yuzu/ and the PHP-FPM socket.
+# Then reload nginx (sudo nginx -t && sudo systemctl reload nginx).
+
+# Settings, data, code internals and docs are never served
+location ~ ^/yuzu/(config[^/]*\.php|core/|app/|data/|.*\.(sqlite|db|log|md|json|lock|txt|example)$|\.) {
+    return 404;
+}
+
+# The three entry points run through PHP; PATH_INFO keeps /yuzu/index.php/chat working too
+location ~ ^/yuzu/(index|install|cron)\.php(/|$) {
+    fastcgi_split_path_info ^(.+?\.php)(/.*)$;
+    include fastcgi_params;
+    fastcgi_param SCRIPT_FILENAME $document_root$fastcgi_script_name;
+    fastcgi_param PATH_INFO $fastcgi_path_info;
+    fastcgi_pass unix:/run/php/php8.2-fpm.sock;   # or 127.0.0.1:9000
+}
+
+# Every other /yuzu/... address (chat, widget.js, admin/...) goes to index.php
+location /yuzu/ {
+    try_files $uri /yuzu/index.php$is_args$args;
+}

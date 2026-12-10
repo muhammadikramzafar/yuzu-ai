@@ -1,0 +1,639 @@
+{
+    "$comment": "Support\\Text cases (spec/v0.3.md 21.5), generated from the PHP core by tools/fixtures/text.php. Do not edit by hand.",
+    "clean": [
+        {
+            "input": "hello",
+            "clean": "hello"
+        },
+        {
+            "input": "  padded  ",
+            "clean": "padded"
+        },
+        {
+            "input": "line one\nline two",
+            "clean": "line one\nline two"
+        },
+        {
+            "input": "tab\there",
+            "clean": "tab\there"
+        },
+        {
+            "input": "bell\u0007 and esc\u001b[0m",
+            "clean": "bell and esc[0m"
+        },
+        {
+            "input": "null\u0000byte",
+            "clean": "nullbyte"
+        },
+        {
+            "input": "\r\nCRLF\r\n",
+            "clean": "CRLF"
+        },
+        {
+            "input": "nbsp kept",
+            "clean": "nbsp kept"
+        },
+        {
+            "input": " only nbsp ",
+            "clean": " only nbsp "
+        },
+        {
+            "input": "zwj‍joiner",
+            "clean": "zwjjoiner"
+        },
+        {
+            "input": "zwsp​space",
+            "clean": "zwspspace"
+        },
+        {
+            "input": "bom﻿mark",
+            "clean": "bommark"
+        },
+        {
+            "input": "soft­hyphen",
+            "clean": "softhyphen"
+        },
+        {
+            "input": "rtl‏mark",
+            "clean": "rtlmark"
+        },
+        {
+            "input": "ls\u2028ps\u2029",
+            "clean": "ls\u2028ps\u2029"
+        },
+        {
+            "input": "privateuse",
+            "clean": "privateuse"
+        },
+        {
+            "input": "replacement � char",
+            "clean": "replacement � char"
+        },
+        {
+            "input": "emoji 😀 👍🏽",
+            "clean": "emoji 😀 👍🏽"
+        },
+        {
+            "input": "مرحبا‌بك",
+            "clean": "مرحبابك"
+        },
+        {
+            "input": "\u000b\fvt ff",
+            "clean": "vt ff"
+        },
+        {
+            "input": "nel",
+            "clean": "nel"
+        },
+        {
+            "input": "del",
+            "clean": "del"
+        },
+        {
+            "input": "C1",
+            "clean": "C1"
+        },
+        {
+            "input": "  \t\n ",
+            "clean": ""
+        },
+        {
+            "input": "",
+            "clean": ""
+        },
+        {
+            "input": "noncharacter￿",
+            "clean": "noncharacter"
+        },
+        {
+            "input": "tag󠁁char",
+            "clean": "tagchar"
+        }
+    ],
+    "valid_page": [
+        {
+            "page": null,
+            "valid": null
+        },
+        {
+            "page": "",
+            "valid": null
+        },
+        {
+            "page": "/",
+            "valid": "/"
+        },
+        {
+            "page": "/about",
+            "valid": "/about"
+        },
+        {
+            "page": "/a b",
+            "valid": null
+        },
+        {
+            "page": "/q?x=1",
+            "valid": null
+        },
+        {
+            "page": "/frag#x",
+            "valid": null
+        },
+        {
+            "page": "relative",
+            "valid": null
+        },
+        {
+            "page": "//evil.com",
+            "valid": "//evil.com"
+        },
+        {
+            "page": "/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "valid": "/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        {
+            "page": "/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "valid": null
+        },
+        {
+            "page": "/بببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببب",
+            "valid": "/بببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببب"
+        },
+        {
+            "page": "/ببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببب",
+            "valid": null
+        },
+        {
+            "page": "/x\n",
+            "valid": "/x\n"
+        },
+        {
+            "page": "/x\n\n",
+            "valid": null
+        },
+        {
+            "page": "/x\r",
+            "valid": null
+        },
+        {
+            "page": "/x y",
+            "valid": null
+        },
+        {
+            "page": "/x y",
+            "valid": null
+        },
+        {
+            "page": "/x﻿y",
+            "valid": "/x﻿y"
+        },
+        {
+            "page": "/ar/عن-الشركة",
+            "valid": "/ar/عن-الشركة"
+        },
+        {
+            "page": "/%20encoded",
+            "valid": "/%20encoded"
+        },
+        {
+            "page": "/tab\there",
+            "valid": null
+        },
+        {
+            "page": "/😀",
+            "valid": "/😀"
+        }
+    ],
+    "is_arabic": [
+        {
+            "input": "مرحبا",
+            "arabic": true
+        },
+        {
+            "input": "hello",
+            "arabic": false
+        },
+        {
+            "input": "hello مرحبا",
+            "arabic": true
+        },
+        {
+            "input": "١٢٣",
+            "arabic": true
+        },
+        {
+            "input": "۱۲۳",
+            "arabic": true
+        },
+        {
+            "input": "ـ",
+            "arabic": true
+        },
+        {
+            "input": "،",
+            "arabic": true
+        },
+        {
+            "input": "ﷺ",
+            "arabic": true
+        },
+        {
+            "input": "ݐ",
+            "arabic": true
+        },
+        {
+            "input": "Ӑ",
+            "arabic": false
+        },
+        {
+            "input": "",
+            "arabic": false
+        },
+        {
+            "input": "123",
+            "arabic": false
+        },
+        {
+            "input": "فارسی",
+            "arabic": true
+        }
+    ],
+    "lang": [
+        {
+            "message": "مرحبا",
+            "hint": null,
+            "lang": "ar"
+        },
+        {
+            "message": "hello",
+            "hint": "ar",
+            "lang": "en"
+        },
+        {
+            "message": "",
+            "hint": "ar",
+            "lang": "ar"
+        },
+        {
+            "message": "",
+            "hint": "en",
+            "lang": "en"
+        },
+        {
+            "message": "",
+            "hint": "fr",
+            "lang": "en"
+        },
+        {
+            "message": "",
+            "hint": null,
+            "lang": "en"
+        },
+        {
+            "message": "hi, عندكم شقق؟",
+            "hint": "en",
+            "lang": "ar"
+        },
+        {
+            "message": "123",
+            "hint": "ar",
+            "lang": "en"
+        }
+    ],
+    "strip_lead": [
+        {
+            "reply": "Call us [[lead]]",
+            "result": [
+                "Call us",
+                true
+            ]
+        },
+        {
+            "reply": "[[lead]] Sure.",
+            "result": [
+                "Sure.",
+                true
+            ]
+        },
+        {
+            "reply": "Text \t[[lead]]\t more",
+            "result": [
+                "Textmore",
+                true
+            ]
+        },
+        {
+            "reply": "No marker",
+            "result": [
+                "No marker",
+                false
+            ]
+        },
+        {
+            "reply": "[[lead]][[lead]]",
+            "result": [
+                "",
+                true
+            ]
+        },
+        {
+            "reply": "a\n[[lead]]\nb",
+            "result": [
+                "a\n\nb",
+                true
+            ]
+        },
+        {
+            "reply": "[[LEAD]] upper",
+            "result": [
+                "[[LEAD]] upper",
+                false
+            ]
+        },
+        {
+            "reply": " [[lead]] ",
+            "result": [
+                "",
+                true
+            ]
+        },
+        {
+            "reply": "[[no-info]] I do not know",
+            "result": [
+                "[[no-info]] I do not know",
+                false
+            ]
+        },
+        {
+            "reply": "Sorry. [[no-info]]",
+            "result": [
+                "Sorry. [[no-info]]",
+                false
+            ]
+        },
+        {
+            "reply": "[[no-info]][[lead]]",
+            "result": [
+                "[[no-info]]",
+                true
+            ]
+        }
+    ],
+    "strip_no_info": [
+        {
+            "reply": "Call us [[lead]]",
+            "result": [
+                "Call us [[lead]]",
+                false
+            ]
+        },
+        {
+            "reply": "[[lead]] Sure.",
+            "result": [
+                "[[lead]] Sure.",
+                false
+            ]
+        },
+        {
+            "reply": "Text \t[[lead]]\t more",
+            "result": [
+                "Text \t[[lead]]\t more",
+                false
+            ]
+        },
+        {
+            "reply": "No marker",
+            "result": [
+                "No marker",
+                false
+            ]
+        },
+        {
+            "reply": "[[lead]][[lead]]",
+            "result": [
+                "[[lead]][[lead]]",
+                false
+            ]
+        },
+        {
+            "reply": "a\n[[lead]]\nb",
+            "result": [
+                "a\n[[lead]]\nb",
+                false
+            ]
+        },
+        {
+            "reply": "[[LEAD]] upper",
+            "result": [
+                "[[LEAD]] upper",
+                false
+            ]
+        },
+        {
+            "reply": " [[lead]] ",
+            "result": [
+                "[[lead]]",
+                false
+            ]
+        },
+        {
+            "reply": "[[no-info]] I do not know",
+            "result": [
+                "I do not know",
+                true
+            ]
+        },
+        {
+            "reply": "Sorry. [[no-info]]",
+            "result": [
+                "Sorry.",
+                true
+            ]
+        },
+        {
+            "reply": "[[no-info]][[lead]]",
+            "result": [
+                "[[lead]]",
+                true
+            ]
+        }
+    ],
+    "origin": [
+        {
+            "url": "https://Example.ae/path?x=1",
+            "origin": "https://example.ae"
+        },
+        {
+            "url": "http://localhost:8080",
+            "origin": "http://localhost:8080"
+        },
+        {
+            "url": "javascript:alert(1)",
+            "origin": null
+        },
+        {
+            "url": "example.ae",
+            "origin": null
+        },
+        {
+            "url": "https://x.com:443",
+            "origin": "https://x.com"
+        },
+        {
+            "url": "http://x.com:80",
+            "origin": "http://x.com"
+        },
+        {
+            "url": "https://x.com:80",
+            "origin": "https://x.com:80"
+        },
+        {
+            "url": "http://x.com:443/",
+            "origin": "http://x.com:443"
+        },
+        {
+            "url": "HTTPS://EXAMPLE.AE",
+            "origin": "https://example.ae"
+        },
+        {
+            "url": " https://example.ae ",
+            "origin": "https://example.ae"
+        },
+        {
+            "url": "https://user:pw@example.ae:8443/x",
+            "origin": "https://example.ae:8443"
+        },
+        {
+            "url": "https://[2001:db8::1]:8443/",
+            "origin": "https://[2001:db8::1]:8443"
+        },
+        {
+            "url": "https://[2001:db8::1]/",
+            "origin": "https://[2001:db8::1]"
+        },
+        {
+            "url": "ftp://example.ae",
+            "origin": null
+        },
+        {
+            "url": "https://",
+            "origin": null
+        },
+        {
+            "url": "https:///path",
+            "origin": null
+        },
+        {
+            "url": "https://example.ae:99999",
+            "origin": null
+        },
+        {
+            "url": "https://example.ae:0",
+            "origin": "https://example.ae:0"
+        },
+        {
+            "url": "https://example.ae:",
+            "origin": "https://example.ae"
+        },
+        {
+            "url": "http://0/",
+            "origin": null
+        },
+        {
+            "url": "http://0:8080",
+            "origin": null
+        },
+        {
+            "url": "0://host",
+            "origin": null
+        },
+        {
+            "url": "//example.ae/x",
+            "origin": null
+        },
+        {
+            "url": "example.ae:8080",
+            "origin": null
+        },
+        {
+            "url": "https://exa mple.ae",
+            "origin": "https://exa mple.ae"
+        },
+        {
+            "url": "https://example.ae?x",
+            "origin": "https://example.ae"
+        },
+        {
+            "url": "https://example.ae#f",
+            "origin": "https://example.ae"
+        },
+        {
+            "url": "https://a@b@c.ae",
+            "origin": "https://c.ae"
+        },
+        {
+            "url": "http://example.ae:8080:9090",
+            "origin": "http://example.ae:8080:9090"
+        },
+        {
+            "url": "https://example.ae:+443",
+            "origin": "https://example.ae"
+        },
+        {
+            "url": "http://example.ae: 80",
+            "origin": "http://example.ae"
+        },
+        {
+            "url": "https:example.ae",
+            "origin": null
+        },
+        {
+            "url": "https:/example.ae",
+            "origin": null
+        },
+        {
+            "url": "https://ex\tample.ae",
+            "origin": "https://ex_ample.ae"
+        },
+        {
+            "url": "https://éxample.ae",
+            "origin": "https://éxample.ae"
+        },
+        {
+            "url": "mailto:a@b.ae",
+            "origin": null
+        },
+        {
+            "url": "http://example.ae:65535",
+            "origin": "http://example.ae:65535"
+        },
+        {
+            "url": "http://example.ae:065535",
+            "origin": null
+        },
+        {
+            "url": "http://example.ae:123456",
+            "origin": null
+        },
+        {
+            "url": ":80",
+            "origin": null
+        },
+        {
+            "url": "https://example.ae:443.5",
+            "origin": "https://example.ae"
+        },
+        {
+            "url": "file:///etc/passwd",
+            "origin": null
+        },
+        {
+            "url": "http://[::1",
+            "origin": "http://[::1"
+        },
+        {
+            "url": "HTTP://Example.AE:8080/",
+            "origin": "http://example.ae:8080"
+        }
+    ]
+}

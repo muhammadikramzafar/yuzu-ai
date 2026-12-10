@@ -1,0 +1,139 @@
+{
+  "id": "real_estate",
+  "label": { "en": "Real estate", "ar": "العقارات" },
+  "topics": "properties for sale and rent, off-plan projects, viewings, the buying and renting process and how to get in touch",
+  "prompt": "- Prices, availability, sizes, service charges, payment plans, handover dates, RERA, Trakheesi or other permit and listing numbers, and ROI or rental yield figures: only give them when they are in the SITE FACTS, exactly as written, and mention they can change. If they are not there, say so and offer to have an agent confirm them.\n- Never promise or estimate returns, capital growth, rental income or resale value. Never say a mortgage, a mortgage rate, a visa or Golden Visa eligibility, or an offer is approved or likely; point the visitor to the agent, their bank or the official source (Dubai Land Department / RERA, or the land department of the emirate concerned; ICP or GDRFA for visas).\n- General process questions (how buying, renting, Ejari registration, security deposits, transfer fees, mortgages or off-plan payments usually work in the UAE) may be answered in general terms, without fees, percentages or timelines that are not in the SITE FACTS, and end with \"the agent will confirm the details for this property\".\n- Don't recommend a property, community or developer as an investment, and don't compare them beyond what the SITE FACTS say; describe the options and let the visitor choose.\n- Quote prices in AED unless the SITE FACTS use another currency, and keep listing reference and permit numbers exactly as written.\n- When the visitor shows intent (asks about a specific unit, its availability, a viewing, making an offer, or speaking to someone), offer to arrange a viewing or a callback from an agent.",
+  "starters": {
+    "en": [
+      "Which properties do you have for sale?",
+      "Do you have apartments for rent in JVC?",
+      "What payment plans do your off-plan projects have?",
+      "Can I book a viewing?"
+    ],
+    "ar": [
+      "ما العقارات المتوفرة للبيع؟",
+      "هل لديكم شقق للإيجار في قرية جميرا الدائرية؟",
+      "ما خطط الدفع لمشاريعكم على الخارطة؟",
+      "هل يمكنني حجز موعد لمعاينة عقار؟"
+    ]
+  },
+  "lead_fields": [
+    {
+      "id": "interest", "type": "choice", "required": true,
+      "label": { "en": "I want to", "ar": "أرغب في" },
+      "options": [
+        { "value": "buy", "label": { "en": "Buy", "ar": "الشراء" } },
+        { "value": "rent", "label": { "en": "Rent", "ar": "الاستئجار" } },
+        { "value": "sell", "label": { "en": "Sell", "ar": "البيع" } },
+        { "value": "invest", "label": { "en": "Invest", "ar": "الاستثمار" } },
+        { "value": "off_plan", "label": { "en": "Buy off-plan", "ar": "الشراء على الخارطة" } }
+      ]
+    },
+    {
+      "id": "property_type", "type": "choice", "required": false,
+      "label": { "en": "Property type", "ar": "نوع العقار" },
+      "options": [
+        { "value": "apartment", "label": { "en": "Apartment", "ar": "شقة" } },
+        { "value": "villa", "label": { "en": "Villa", "ar": "فيلا" } },
+        { "value": "townhouse", "label": { "en": "Townhouse", "ar": "تاون هاوس" } },
+        { "value": "penthouse", "label": { "en": "Penthouse", "ar": "بنتهاوس" } },
+        { "value": "office", "label": { "en": "Office", "ar": "مكتب" } },
+        { "value": "land", "label": { "en": "Land", "ar": "أرض" } }
+      ]
+    },
+    {
+      "id": "area", "type": "text", "required": false, "max": 80,
+      "label": { "en": "Area or community", "ar": "المنطقة أو المجمّع" }
+    },
+    {
+      "id": "bedrooms", "type": "choice", "required": false,
+      "label": { "en": "Bedrooms", "ar": "عدد غرف النوم" },
+      "options": [
+        { "value": "studio", "label": { "en": "Studio", "ar": "استوديو" } },
+        { "value": "1", "label": { "en": "1", "ar": "غرفة واحدة" } },
+        { "value": "2", "label": { "en": "2", "ar": "غرفتان" } },
+        { "value": "3", "label": { "en": "3", "ar": "3 غرف" } },
+        { "value": "4", "label": { "en": "4", "ar": "4 غرف" } },
+        { "value": "5+", "label": { "en": "5+", "ar": "5 غرف أو أكثر" } }
+      ]
+    },
+    {
+      "id": "budget", "type": "text", "required": false, "max": 40,
+      "label": { "en": "Budget (AED)", "ar": "الميزانية (درهم)" }
+    },
+    {
+      "id": "timeframe", "type": "choice", "required": false,
+      "label": { "en": "Timeframe", "ar": "الموعد المتوقع" },
+      "options": [
+        { "value": "now", "label": { "en": "Now", "ar": "الآن" } },
+        { "value": "1_3_months", "label": { "en": "In 1–3 months", "ar": "خلال 1–3 أشهر" } },
+        { "value": "3_6_months", "label": { "en": "In 3–6 months", "ar": "خلال 3–6 أشهر" } },
+        { "value": "later", "label": { "en": "Later", "ar": "لاحقاً" } }
+      ]
+    }
+  ],
+  "synonyms": [
+    ["jvc", "jumeirah village circle", "قرية جميرا الدائرية"],
+    ["jvt", "jumeirah village triangle", "قرية جميرا المثلثة"],
+    ["jlt", "jumeirah lake towers", "jumeirah lakes towers", "أبراج بحيرات جميرا"],
+    ["jbr", "jumeirah beach residence", "جميرا بيتش ريزيدنس", "مساكن شاطئ جميرا"],
+    ["marina", "dubai marina", "دبي مارينا", "مرسى دبي"],
+    ["downtown", "downtown dubai", "داون تاون", "وسط مدينة دبي"],
+    ["business bay", "الخليج التجاري", "بزنس باي"],
+    ["palm jumeirah", "the palm", "نخلة جميرا"],
+    ["dubai hills", "dubai hills estate", "دبي هيلز", "دبي هيلز استيت"],
+    ["arabian ranches", "المرابع العربية", "أرابيان رانشز"],
+    ["damac hills", "akoya", "داماك هيلز"],
+    ["mbr city", "mohammed bin rashid city", "مدينة محمد بن راشد"],
+    ["meydan", "ميدان"],
+    ["difc", "dubai international financial centre", "dubai international financial center", "مركز دبي المالي العالمي"],
+    ["dubai creek harbour", "creek harbour", "creek harbor", "ميناء خور دبي"],
+    ["al barsha", "barsha", "البرشاء"],
+    ["jumeirah golf estates", "jge", "عقارات جميرا للجولف"],
+    ["dubai south", "دبي الجنوب"],
+    ["dubailand", "dubai land", "دبي لاند"],
+    ["town square", "تاون سكوير"],
+    ["emaar beachfront", "إعمار بيتشفرونت"],
+    ["bluewaters", "bluewaters island", "جزيرة بلوواترز"],
+    ["sports city", "dubai sports city", "مدينة دبي الرياضية"],
+    ["motor city", "موتور سيتي"],
+    ["silicon oasis", "dubai silicon oasis", "dso", "واحة دبي للسيليكون"],
+    ["international city", "المدينة العالمية"],
+    ["al reem island", "reem island", "reem", "جزيرة الريم"],
+    ["yas island", "yas", "جزيرة ياس"],
+    ["saadiyat", "saadiyat island", "جزيرة السعديات"],
+    ["al raha", "al raha beach", "raha", "شاطئ الراحة"],
+    ["khalifa city", "مدينة خليفة"],
+    ["masdar city", "masdar", "مدينة مصدر"],
+    ["al maryah island", "maryah", "جزيرة المارية"],
+    ["aljada", "al jada", "الجادة"],
+    ["al majaz", "majaz", "المجاز"],
+    ["al khan", "الخان"],
+    ["muwaileh", "مويلح"],
+    ["tilal city", "تلال سيتي"],
+    ["dubai", "دبي"],
+    ["abu dhabi", "أبوظبي", "أبو ظبي"],
+    ["sharjah", "الشارقة"],
+    ["ajman", "عجمان"],
+    ["ras al khaimah", "rak", "رأس الخيمة"],
+    ["studio", "استوديو", "أستوديو", "ستوديو"],
+    ["apartment", "flat", "شقة", "شقق"],
+    ["villa", "فيلا", "فلة", "فلل"],
+    ["townhouse", "town house", "تاون هاوس"],
+    ["penthouse", "بنتهاوس"],
+    ["bedroom", "bed", "غرفة نوم", "غرف نوم"],
+    ["off-plan", "off plan", "على الخارطة", "قيد الإنشاء"],
+    ["rent", "rental", "lease", "إيجار", "للإيجار"],
+    ["buy", "purchase", "for sale", "شراء", "للبيع"],
+    ["service charge", "service charges", "maintenance fee", "رسوم الخدمة"],
+    ["payment plan", "instalments", "installments", "خطة الدفع", "أقساط"],
+    ["handover", "تسليم"],
+    ["mortgage", "home loan", "رهن عقاري", "تمويل عقاري"],
+    ["golden visa", "الإقامة الذهبية", "التأشيرة الذهبية"],
+    ["roi", "return on investment", "rental yield", "العائد على الاستثمار"],
+    ["rera", "ريرا", "مؤسسة التنظيم العقاري"],
+    ["dld", "dubai land department", "دائرة الأراضي والأملاك"],
+    ["ejari", "إيجاري"],
+    ["viewing", "visit", "معاينة", "زيارة"]
+  ]
+}

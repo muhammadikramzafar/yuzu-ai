@@ -1,0 +1,115 @@
+name: Release
+
+# Push a tag like v0.1.0 (matching Yuzu::VERSION, with its CHANGELOG section dated) to build the
+# zips and publish a GitHub Release with them.
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: true
+      matrix:
+        php: ['8.1', '8.4']
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          extensions: curl, json, mbstring, openssl, pdo, pdo_sqlite
+          coverage: none
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Versions match the tag
+        run: php tools/check-versions.php "--tag=${GITHUB_REF_NAME}"
+
+      - name: Spec copies and translation template are up to date
+        run: |
+          php tools/sync-spec.php --check
+          php tools/make-pot.php --check
+
+      - name: Lint
+        run: find packages tools examples -name '*.php' -print0 | xargs -0 -n1 php -l > /dev/null
+
+      - name: PHP tests
+        working-directory: packages/php-core
+        run: php tests/run.php
+
+      - name: Widget and panel tests
+        run: node --test "packages/widget/test/*.test.mjs" "packages/admin/test/*.test.mjs"
+
+  release:
+    needs: test
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.1'
+          extensions: curl, json, mbstring, openssl, pdo, pdo_sqlite, zip
+          coverage: none
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Build the zips
+        run: |
+          VERSION="${GITHUB_REF_NAME#v}"
+          echo "VERSION=$VERSION" >> "$GITHUB_ENV"
+          php tools/build.php all "--version=$VERSION"
+          ls -l dist/*.zip
+          test -f "dist/yuzu-ai-standalone-$VERSION.zip"
+          test -f "dist/yuzu-ai-wordpress-$VERSION.zip"
+
+      - name: Lint the built PHP
+        run: find dist -name '*.php' -print0 | xargs -0 -n1 php -l > /dev/null
+
+      - name: The zips contain no tests, configs or data
+        run: |
+          for z in dist/*.zip; do
+            unzip -l "$z" | awk '{print $4}' > list.txt
+            if grep -E '(^|/)(tests?|node_modules|data)/|\.local\.php$|\.sqlite$|^yuzu/config\.php$' list.txt; then echo "Unwanted files in $z"; exit 1; fi
+          done
+
+      - name: Release notes from CHANGELOG.md
+        run: |
+          awk -v v="$VERSION" '
+            index($0, "## " v) == 1 && (length($0) == length("## " v) || substr($0, length("## " v) + 1, 1) ~ /[ \t]/) { on = 1; next }
+            on && /^## / { exit }
+            on { print }
+          ' CHANGELOG.md > notes.md
+          if ! grep -q '[^[:space:]]' notes.md; then echo "No CHANGELOG.md section for $VERSION"; exit 1; fi
+          # Relative links (docs/...) don't work on the release page: point them at the tagged files
+          sed -i -E "s#\]\(((docs|spec|packages)/[^)]*)\)#](https://github.com/${GITHUB_REPOSITORY}/blob/${GITHUB_REF_NAME}/\1)#g" notes.md
+          cat notes.md
+
+      - name: Create the GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          PRERELEASE=""
+          case "$VERSION" in *-*) PRERELEASE="--prerelease" ;; esac
+          gh release create "$GITHUB_REF_NAME" \
+            "dist/yuzu-ai-standalone-$VERSION.zip" \
+            "dist/yuzu-ai-wordpress-$VERSION.zip" \
+            --title "Yuzu AI $VERSION" \
+            --notes-file notes.md \
+            --verify-tag $PRERELEASE

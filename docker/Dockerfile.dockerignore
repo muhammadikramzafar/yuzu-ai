@@ -1,0 +1,29 @@
+# Build context filter for docker/Dockerfile (BuildKit reads <Dockerfile>.dockerignore).
+# The context is the repository root. Everything is left out except what the Dockerfile copies.
+*
+
+!package.json
+!package-lock.json
+!packages/node-core/package.json
+!packages/node-core/LICENSE
+!packages/node-core/README.md
+!packages/node-core/bin
+!packages/node-core/src
+!packages/node-core/resources
+!templates/cloudflare/package.json
+
+# Never, not even inside the folders above
+**/node_modules
+**/.git
+**/test
+**/tests
+**/vendor
+**/*.sqlite
+**/*.sqlite-*
+**/secret
+**/*secret*.txt
+**/.env
+**/.env.*
+**/*.local.php
+**/.DS_Store
+**/Thumbs.db

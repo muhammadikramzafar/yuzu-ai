@@ -1,0 +1,35 @@
+# Local configuration and keys: never commit
+config.local.php
+*.local.php
+.env
+.env.*
+
+# Runtime data
+*.sqlite
+*.sqlite-journal
+*.sqlite-wal
+*.sqlite-shm
+/examples/*/data/
+
+# Dependencies and tools
+/vendor/
+/packages/*/vendor/
+node_modules/
+packages/node-core/node_modules/
+.wrangler/
+templates/cloudflare/dist/
+composer.lock
+.phpunit.cache/
+
+# Editors and OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Release builds (php tools/build.php)
+/dist/
+
+# Cloudflare Worker local secrets (wrangler dev)
+.dev.vars
+.wrangler/

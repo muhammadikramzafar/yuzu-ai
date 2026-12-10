@@ -1,0 +1,35 @@
+# Yuzu AI on Cloudflare Workers (spec/v0.3.md 16.2). Needs Workers Paid (see README.md).
+name = "yuzu-ai"
+main = "src/worker.js"
+compatibility_date = "2026-12-01"
+# No nodejs_compat: the shared core needs none.
+
+[[d1_databases]]
+binding = "DB"
+database_name = "yuzu"
+database_id = ""          # filled by the Deploy button / `npx wrangler d1 create yuzu`
+
+# The core package's own resources folder (widget, admin panel, packs, prompts, providers.json).
+# Inside the Yuzu monorepo, node_modules is at the repository root: deploy with
+#   npx wrangler deploy --assets ../../packages/node-core/resources
+[assets]
+directory = "./node_modules/@yuzu-ai/core/resources"
+binding = "ASSETS"
+run_worker_first = true   # every request reaches Yuzu; nothing is served directly
+
+[triggers]
+crons = ["*/5 * * * *", "17 3 * * *"]   # crawl steps while a crawl runs; daily clean-up
+
+[vars]
+YUZU_SITE_NAME = ""
+YUZU_SITE_URL = ""        # https://your-site.example
+YUZU_PUBLIC_PATH = "/yuzu/"
+YUZU_ADMIN_PATH = "/yuzu-admin/"
+
+[observability]
+enabled = true
+
+# Optional, for lead and budget emails (addresses must be verified in Email Routing),
+# together with the secret/var YUZU_MAIL_FROM:
+# [[send_email]]
+# name = "MAIL"

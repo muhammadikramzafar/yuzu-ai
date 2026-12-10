@@ -1,0 +1,704 @@
+{
+    "free_guard": [
+        {
+            "name": "groq free model",
+            "provider": "groq",
+            "model": "openai/gpt-oss-20b",
+            "allow_paid": false,
+            "allowed": true
+        },
+        {
+            "name": "groq unknown model is not known to be free",
+            "provider": "groq",
+            "model": "llama-9-400b",
+            "allow_paid": false,
+            "allowed": false
+        },
+        {
+            "name": "openrouter free chain",
+            "provider": "openrouter",
+            "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+            "allow_paid": false,
+            "allowed": true
+        },
+        {
+            "name": "openrouter paid model",
+            "provider": "openrouter",
+            "model": "openai/gpt-5",
+            "allow_paid": false,
+            "allowed": false
+        },
+        {
+            "name": "openrouter free model with a paid model in the fallback list",
+            "provider": "openrouter",
+            "model": "google/gemma-4-31b-it:free",
+            "extra": {
+                "models": [
+                    "google/gemma-4-31b-it:free",
+                    "openai/gpt-5"
+                ],
+                "provider": {
+                    "max_price": {
+                        "prompt": 0,
+                        "completion": 0
+                    }
+                }
+            },
+            "allow_paid": false,
+            "allowed": false
+        },
+        {
+            "name": "openrouter free model without max_price",
+            "provider": "openrouter",
+            "model": "google/gemma-4-31b-it:free",
+            "extra": {
+                "provider": {}
+            },
+            "allow_paid": false,
+            "allowed": false
+        },
+        {
+            "name": "unknown provider",
+            "provider": "acme",
+            "model": "x",
+            "allow_paid": false,
+            "allowed": false
+        },
+        {
+            "name": "paid allowed on purpose",
+            "provider": "openrouter",
+            "model": "openai/gpt-5",
+            "allow_paid": true,
+            "allowed": true
+        },
+        {
+            "name": "openrouter max_price without a completion cap",
+            "provider": "openrouter",
+            "model": "google/gemma-4-31b-it:free",
+            "extra": {
+                "models": [
+                    "google/gemma-4-31b-it:free"
+                ],
+                "provider": {
+                    "allow_fallbacks": false,
+                    "max_price": {
+                        "prompt": 0
+                    }
+                }
+            },
+            "allow_paid": false,
+            "allowed": false
+        },
+        {
+            "name": "openrouter caps that only add up to 0",
+            "provider": "openrouter",
+            "model": "google/gemma-4-31b-it:free",
+            "extra": {
+                "models": [
+                    "google/gemma-4-31b-it:free"
+                ],
+                "provider": {
+                    "allow_fallbacks": false,
+                    "max_price": {
+                        "prompt": 5,
+                        "completion": -5
+                    }
+                }
+            },
+            "allow_paid": false,
+            "allowed": false
+        },
+        {
+            "name": "openrouter with provider fallbacks allowed",
+            "provider": "openrouter",
+            "model": "google/gemma-4-31b-it:free",
+            "extra": {
+                "models": [
+                    "google/gemma-4-31b-it:free"
+                ],
+                "provider": {
+                    "allow_fallbacks": true,
+                    "max_price": {
+                        "prompt": 0,
+                        "completion": 0
+                    }
+                }
+            },
+            "allow_paid": false,
+            "allowed": false
+        },
+        {
+            "name": "openrouter price cap given as a string",
+            "provider": "openrouter",
+            "model": "google/gemma-4-31b-it:free",
+            "extra": {
+                "models": [
+                    "google/gemma-4-31b-it:free"
+                ],
+                "provider": {
+                    "allow_fallbacks": false,
+                    "max_price": {
+                        "prompt": "0",
+                        "completion": "abc"
+                    }
+                }
+            },
+            "allow_paid": false,
+            "allowed": false
+        },
+        {
+            "name": "openrouter properly capped free model",
+            "provider": "openrouter",
+            "model": "google/gemma-4-31b-it:free",
+            "extra": {
+                "models": [
+                    "google/gemma-4-31b-it:free"
+                ],
+                "provider": {
+                    "allow_fallbacks": false,
+                    "max_price": {
+                        "prompt": 0,
+                        "completion": 0
+                    }
+                }
+            },
+            "allow_paid": false,
+            "allowed": true
+        }
+    ],
+    "messages": [
+        {
+            "name": "empty",
+            "message": "   ",
+            "error": "invalid"
+        },
+        {
+            "name": "control characters only",
+            "message": "\u0000\u0007",
+            "error": "invalid"
+        },
+        {
+            "name": "too long",
+            "message_repeat": {
+                "text": "a",
+                "times": 2001
+            },
+            "error": "too_long"
+        },
+        {
+            "name": "arabic ok",
+            "message": "ما هي الفلل المتوفرة في دبي هيلز؟",
+            "error": null
+        },
+        {
+            "name": "newlines kept",
+            "message": "line one\nline two",
+            "error": null,
+            "clean": "line one\nline two"
+        },
+        {
+            "name": "control characters removed",
+            "message": "hi\u0000 there\u0007",
+            "error": null,
+            "clean": "hi there"
+        }
+    ],
+    "pages": [
+        {
+            "page": "/",
+            "valid": true
+        },
+        {
+            "page": "/projects/dubai-hills",
+            "valid": true
+        },
+        {
+            "page": "/ar/مشاريع",
+            "valid": true
+        },
+        {
+            "page": "projects",
+            "valid": false
+        },
+        {
+            "page": "/a b",
+            "valid": false
+        },
+        {
+            "page": "/search?q=x",
+            "valid": false
+        },
+        {
+            "page": "/page#top",
+            "valid": false
+        },
+        {
+            "page": "https://evil.example/",
+            "valid": false
+        }
+    ],
+    "no_info": [
+        {
+            "reply": "I don't have that information.\n[[no-info]]",
+            "clean": "I don't have that information.",
+            "no_info": true
+        },
+        {
+            "reply": "Sure, here it is.",
+            "clean": "Sure, here it is.",
+            "no_info": false
+        }
+    ],
+    "status_mapping": [
+        {
+            "http": 429,
+            "body": {},
+            "status": "rate_limited"
+        },
+        {
+            "http": 401,
+            "body": {},
+            "status": "auth"
+        },
+        {
+            "http": 403,
+            "body": {},
+            "status": "auth"
+        },
+        {
+            "http": 404,
+            "body": {},
+            "status": "not_found"
+        },
+        {
+            "http": 500,
+            "body": {},
+            "status": "server_error"
+        },
+        {
+            "http": 503,
+            "body": {},
+            "status": "server_error"
+        },
+        {
+            "http": 400,
+            "body": {
+                "error": {
+                    "message": "Quota exceeded for this model"
+                }
+            },
+            "status": "rate_limited"
+        },
+        {
+            "http": 400,
+            "body": {
+                "error": {
+                    "message": "Invalid parameter"
+                }
+            },
+            "status": "bad_request"
+        },
+        {
+            "http": 200,
+            "body": {
+                "choices": [
+                    {
+                        "message": {
+                            "content": ""
+                        },
+                        "finish_reason": "length"
+                    }
+                ]
+            },
+            "status": "malformed"
+        },
+        {
+            "http": 200,
+            "body": {
+                "choices": [
+                    {
+                        "message": {
+                            "content": ""
+                        },
+                        "finish_reason": "content_filter"
+                    }
+                ]
+            },
+            "status": "refused"
+        },
+        {
+            "http": 200,
+            "body": {
+                "choices": [
+                    {
+                        "message": {
+                            "content": "Hello"
+                        },
+                        "finish_reason": "stop"
+                    }
+                ],
+                "usage": {
+                    "prompt_tokens": 10,
+                    "completion_tokens": 2,
+                    "total_tokens": 12
+                }
+            },
+            "status": "ok"
+        },
+        {
+            "http": 413,
+            "body": {
+                "error": {
+                    "message": "Request too large"
+                }
+            },
+            "status": "bad_request"
+        }
+    ],
+    "classify": [
+        {
+            "name": "groq free plan, catalog model",
+            "provider": "groq",
+            "model": "openai/gpt-oss-20b",
+            "plans": {},
+            "custom_self_hosted": false,
+            "billing": "free"
+        },
+        {
+            "name": "groq free plan, unknown model",
+            "provider": "groq",
+            "model": "llama-9-400b",
+            "plans": {},
+            "custom_self_hosted": false,
+            "billing": "refused"
+        },
+        {
+            "name": "groq paid plan, catalog model",
+            "provider": "groq",
+            "model": "openai/gpt-oss-20b",
+            "plans": {
+                "groq": "paid"
+            },
+            "custom_self_hosted": false,
+            "billing": "paid"
+        },
+        {
+            "name": "groq paid plan, unknown model",
+            "provider": "groq",
+            "model": "llama-9-400b",
+            "plans": {
+                "groq": "paid"
+            },
+            "custom_self_hosted": false,
+            "billing": "paid"
+        },
+        {
+            "name": "plan value other than paid counts as free",
+            "provider": "groq",
+            "model": "llama-9-400b",
+            "plans": {
+                "groq": "PAID"
+            },
+            "custom_self_hosted": false,
+            "billing": "refused"
+        },
+        {
+            "name": "openrouter :free with zero max_price",
+            "provider": "openrouter",
+            "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+            "plans": {},
+            "custom_self_hosted": false,
+            "billing": "free"
+        },
+        {
+            "name": "openrouter paid model",
+            "provider": "openrouter",
+            "model": "openai/gpt-5",
+            "plans": {},
+            "custom_self_hosted": false,
+            "billing": "paid"
+        },
+        {
+            "name": "openrouter :free id without the catalog caps",
+            "provider": "openrouter",
+            "model": "google/gemma-4-31b-it:free",
+            "plans": {},
+            "custom_self_hosted": false,
+            "billing": "paid"
+        },
+        {
+            "name": "cloudflare free plan",
+            "provider": "cloudflare",
+            "model": "@cf/openai/gpt-oss-120b",
+            "plans": {},
+            "custom_self_hosted": false,
+            "billing": "free"
+        },
+        {
+            "name": "gemini paid plan",
+            "provider": "gemini",
+            "model": "gemini-3.1-flash-lite",
+            "plans": {
+                "gemini": "paid"
+            },
+            "custom_self_hosted": false,
+            "billing": "paid"
+        },
+        {
+            "name": "sambanova free plan, free model",
+            "provider": "sambanova",
+            "model": "gpt-oss-120b",
+            "plans": {},
+            "custom_self_hosted": false,
+            "billing": "free"
+        },
+        {
+            "name": "sambanova free plan, paid-only model",
+            "provider": "sambanova",
+            "model": "MiniMax-M3.1-Flash",
+            "plans": {},
+            "custom_self_hosted": false,
+            "billing": "refused"
+        },
+        {
+            "name": "sambanova paid plan",
+            "provider": "sambanova",
+            "model": "gpt-oss-120b",
+            "plans": {
+                "sambanova": "paid"
+            },
+            "custom_self_hosted": false,
+            "billing": "paid"
+        },
+        {
+            "name": "cerebras is paid on any plan setting",
+            "provider": "cerebras",
+            "model": "gpt-oss-120b",
+            "plans": {
+                "cerebras": "free"
+            },
+            "custom_self_hosted": false,
+            "billing": "paid"
+        },
+        {
+            "name": "openai catalog model",
+            "provider": "openai",
+            "model": "gpt-5-nano",
+            "plans": {},
+            "custom_self_hosted": false,
+            "billing": "paid"
+        },
+        {
+            "name": "anthropic catalog model",
+            "provider": "anthropic",
+            "model": "claude-haiku-5-5",
+            "plans": {},
+            "custom_self_hosted": false,
+            "billing": "paid"
+        },
+        {
+            "name": "together unknown model",
+            "provider": "together",
+            "model": "acme/new-model",
+            "plans": {},
+            "custom_self_hosted": false,
+            "billing": "paid"
+        },
+        {
+            "name": "huggingface is paid",
+            "provider": "huggingface",
+            "model": "openai/gpt-oss-20b",
+            "plans": {},
+            "custom_self_hosted": false,
+            "billing": "paid"
+        },
+        {
+            "name": "custom",
+            "provider": "custom",
+            "model": "llama3",
+            "plans": {},
+            "custom_self_hosted": false,
+            "billing": "paid"
+        },
+        {
+            "name": "custom self-hosted",
+            "provider": "custom",
+            "model": "llama3",
+            "plans": {},
+            "custom_self_hosted": true,
+            "billing": "free"
+        },
+        {
+            "name": "self_hosted does not make other paid providers free",
+            "provider": "openai",
+            "model": "gpt-5-nano",
+            "plans": {},
+            "custom_self_hosted": true,
+            "billing": "paid"
+        },
+        {
+            "name": "unknown provider",
+            "provider": "acme",
+            "model": "x",
+            "plans": {},
+            "custom_self_hosted": false,
+            "billing": "refused"
+        }
+    ],
+    "price": [
+        {
+            "name": "owner override beats live and catalog",
+            "provider": "openrouter",
+            "model": "openai/gpt-5-nano",
+            "owner": {
+                "openrouter:openai/gpt-5-nano": {
+                    "input": 0.2,
+                    "output": 0.3
+                }
+            },
+            "live": {
+                "input": 0.06,
+                "output": 0.5
+            },
+            "expected": {
+                "input": 0.2,
+                "output": 0.3,
+                "source": "owner"
+            }
+        },
+        {
+            "name": "live beats catalog",
+            "provider": "openrouter",
+            "model": "openai/gpt-5-nano",
+            "owner": {},
+            "live": {
+                "input": 0.06,
+                "output": 0.5
+            },
+            "expected": {
+                "input": 0.06,
+                "output": 0.5,
+                "source": "provider"
+            }
+        },
+        {
+            "name": "catalog",
+            "provider": "openai",
+            "model": "gpt-5-nano",
+            "owner": {},
+            "live": null,
+            "expected": {
+                "input": 0.05,
+                "output": 0.4,
+                "source": "catalog"
+            }
+        },
+        {
+            "name": "owner 0 accepted",
+            "provider": "azure",
+            "model": "my-deploy",
+            "owner": {
+                "azure:my-deploy": {
+                    "input": 0,
+                    "output": 0
+                }
+            },
+            "live": null,
+            "expected": {
+                "input": 0,
+                "output": 0,
+                "source": "owner"
+            }
+        },
+        {
+            "name": "live {0,0} falls through to catalog",
+            "provider": "openrouter",
+            "model": "openai/gpt-5-nano",
+            "owner": {},
+            "live": {
+                "input": 0,
+                "output": 0
+            },
+            "expected": {
+                "input": 0.05,
+                "output": 0.4,
+                "source": "catalog"
+            }
+        },
+        {
+            "name": "out-of-range owner price ignored",
+            "provider": "azure",
+            "model": "d",
+            "owner": {
+                "azure:d": {
+                    "input": 5000,
+                    "output": 1
+                }
+            },
+            "live": null,
+            "expected": null
+        },
+        {
+            "name": "no price anywhere",
+            "provider": "together",
+            "model": "acme/new-model",
+            "owner": {},
+            "live": null,
+            "expected": null
+        }
+    ],
+    "scrub": [
+        {
+            "name": "given secret",
+            "text": "bad key abcd1234secretXYZ here",
+            "secrets": [
+                "abcd1234secretXYZ"
+            ],
+            "expected": "bad key [key] here"
+        },
+        {
+            "name": "url-encoded secret",
+            "text": "url ?key=a%2Fb%2Bc123",
+            "secrets": [
+                "a/b+c123"
+            ],
+            "expected": "url ?key=[key]"
+        },
+        {
+            "name": "openai-shaped",
+            "text": "Incorrect API key provided: sk-proj-abcdefghijklmnop",
+            "secrets": [],
+            "expected": "Incorrect API key provided: [key]"
+        },
+        {
+            "name": "anthropic-shaped",
+            "text": "key sk-ant-api03-abcdefghijklmnop bad",
+            "secrets": [],
+            "expected": "key [key] bad"
+        },
+        {
+            "name": "groq-shaped",
+            "text": "gsk_abcdefghijklmnop",
+            "secrets": [],
+            "expected": "[key]"
+        },
+        {
+            "name": "xai-shaped",
+            "text": "xai-abcdefghijklmnop.",
+            "secrets": [],
+            "expected": "[key]."
+        },
+        {
+            "name": "google-shaped",
+            "text": "API key AIzaSyA1234567890abcdefghijklmnopqrstu not valid",
+            "secrets": [],
+            "expected": "API key [key] not valid"
+        },
+        {
+            "name": "bearer header",
+            "text": "sent Authorization: Bearer abc.def",
+            "secrets": [],
+            "expected": "sent Authorization: [key]"
+        }
+    ]
+}
