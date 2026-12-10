@@ -35,7 +35,7 @@ export function phpPattern(p: RegExp | string): RegExp | null;
  * @property {boolean} [keep_query]
  */
 /** @typedef {{ done: boolean, processed: number, indexed: number, errors: number, skipped: number, queued: number }} StepResult */
-export const USER_AGENT: "YuzuBot/0.2 (+https://github.com/muhammadikramzafar/yuzu-ai)";
+export const USER_AGENT: "YuzuBot/0.3 (+https://github.com/muhammadikramzafar/yuzu-ai)";
 export const DEFAULT_EXCLUDE: readonly RegExp[];
 /** Port of Crawl\Crawler. */
 export class Crawler {
