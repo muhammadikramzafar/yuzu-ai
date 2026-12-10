@@ -20,7 +20,7 @@
   ],
   "require": {
     "php": "^8.1",
-    "yuzu-ai/core": "^0.2",
+    "yuzu-ai/core": "^0.3",
     "illuminate/console": "^10.0 || ^11.0 || ^12.0",
     "illuminate/contracts": "^10.0 || ^11.0 || ^12.0",
     "illuminate/database": "^10.0 || ^11.0 || ^12.0",

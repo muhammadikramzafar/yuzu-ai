@@ -2,7 +2,7 @@
 # This file is distributed under the MIT license.
 msgid ""
 msgstr ""
-"Project-Id-Version: Yuzu AI 0.2.0\n"
+"Project-Id-Version: Yuzu AI 0.3.0\n"
 "Report-Msgid-Bugs-To: https://muhammadikram.dev\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"

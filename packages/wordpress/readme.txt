@@ -4,7 +4,7 @@ Tags: ai chatbot, chat, arabic, woocommerce, whatsapp
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 0.2.0
+Stable tag: 0.3.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -127,6 +127,11 @@ If the owner enters a webhook address (in the Yuzu panel, under the lead setting
 6. The AI mode screen, where you choose free or paid AI.
 
 == Changelog ==
+
+= 0.3.0 =
+* Fixed: an admin search for a chat by its short code (for example YZZF for YZ-YZZF) now finds codes that start with YZ.
+* Search results with exactly equal scores now come in a fixed order. The crawler identifies itself as YuzuBot/0.3.
+* The same release adds a Node.js version of Yuzu (Node.js, Cloudflare Workers and Docker); nothing changes in the plugin's behaviour.
 
 = 0.2.0 =
 * Meant for the WordPress.org directory: licence is GPLv2 or later, outgoing requests use the WordPress HTTP API, the "Powered by Yuzu AI" line is off by default, and the readme lists every external service. The widget and admin scripts ship unminified.

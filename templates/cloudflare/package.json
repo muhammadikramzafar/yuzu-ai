@@ -1,6 +1,6 @@
 {
   "name": "yuzu-ai-cloudflare",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "private": true,
   "description": "Yuzu AI assistant on Cloudflare Workers (D1 + Cron Triggers): deploy template",
   "license": "MIT",
@@ -11,6 +11,6 @@
     "dry-run": "npx wrangler@4 deploy --dry-run --outdir dist"
   },
   "dependencies": {
-    "@yuzu-ai/core": "^0.2.0"
+    "@yuzu-ai/core": "^0.3.0"
   }
 }

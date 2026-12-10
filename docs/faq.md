@@ -64,8 +64,10 @@ library in any PHP app.
 
 ## Does it work with Node.js, Python or static hosting only?
 
-Not yet. A Node.js version is planned (see the [roadmap](ROADMAP.md)). Today you need PHP 8.1+
-somewhere on the same site (or an allowed other origin).
+Node.js: yes, since 0.3 (Node 22.13+, with Express, Fastify, Next.js or plain `node:http`); see
+[install/node.md](install/node.md). Static hosting: use the Cloudflare Workers template
+([install/cloudflare.md](install/cloudflare.md)) or Docker ([install/docker.md](install/docker.md)),
+or PHP 8.1+ on the same site (or an allowed other origin). Python: no.
 
 ## Do I need MySQL?
 

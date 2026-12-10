@@ -64,7 +64,7 @@ import { asciiLower, byteLength, mbSubstr, phpInt, phpString, phpTrim } from '..
  */
 /** @typedef {{ done: boolean, processed: number, indexed: number, errors: number, skipped: number, queued: number }} StepResult */
 
-export const USER_AGENT = 'YuzuBot/0.2 (+https://github.com/muhammadikramzafar/yuzu-ai)';
+export const USER_AGENT = 'YuzuBot/0.3 (+https://github.com/muhammadikramzafar/yuzu-ai)';
 
 export const DEFAULT_EXCLUDE = Object.freeze([
   /\/wp-(?:admin|login|json)/i,

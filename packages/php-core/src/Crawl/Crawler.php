@@ -24,7 +24,7 @@ use Yuzu\Support\IpGuard;
  */
 final class Crawler
 {
-    public const USER_AGENT = 'YuzuBot/0.2 (+https://github.com/muhammadikramzafar/yuzu-ai)';
+    public const USER_AGENT = 'YuzuBot/0.3 (+https://github.com/muhammadikramzafar/yuzu-ai)';
 
     public const DEFAULT_EXCLUDE = [
         '#/wp-(?:admin|login|json)#i',

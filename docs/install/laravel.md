@@ -23,12 +23,12 @@ Contributors can install from a local clone instead. In your app's `composer.jso
 
 ```json
 "repositories": [
-    { "type": "path", "url": "../yuzu-ai/packages/php-core", "options": { "versions": { "yuzu-ai/core": "0.2.x-dev" } } },
-    { "type": "path", "url": "../yuzu-ai/packages/laravel", "options": { "versions": { "yuzu-ai/laravel": "0.2.x-dev" } } }
+    { "type": "path", "url": "../yuzu-ai/packages/php-core", "options": { "versions": { "yuzu-ai/core": "0.3.x-dev" } } },
+    { "type": "path", "url": "../yuzu-ai/packages/laravel", "options": { "versions": { "yuzu-ai/laravel": "0.3.x-dev" } } }
 ]
 ```
 
-then `composer require yuzu-ai/laravel:^0.2@dev`. To run the package's own tests from the clone:
+then `composer require yuzu-ai/laravel:^0.3@dev`. To run the package's own tests from the clone:
 `cd packages/laravel && COMPOSER=composer.dev.json composer update && vendor/bin/phpunit`
 (`composer.dev.json` is `composer.json` plus the path repository for the core; the published
 `composer.json` has none).

@@ -1,5 +1,34 @@
 # Changelog
 
+## 0.3.0
+
+Released: 2026-12-10
+
+Node.js, Cloudflare Workers and Docker. The full contract is in [spec/v0.3.md](spec/v0.3.md).
+No HTTP behaviour changes: the widget, the admin panel and the database work the same with either core.
+
+- **Node.js core** `@yuzu-ai/core` (Node 22.13 or newer), with the PHP core's behaviour: chat,
+  admin panel, leads, privacy tools, crawler, Arabic-aware search, paid providers, budget and geo
+  routing. Adapters for `node:http`, Express, Fastify and Next.js (App Router), and a CLI
+  (`npx yuzu serve | install | cron | secret | setup-code`). Not on npm yet (it stays private until
+  1.0): use it from this repository. See [docs/install/node.md](docs/install/node.md).
+- **Databases on Node:** SQLite (`node:sqlite` or `better-sqlite3`), MySQL and MariaDB (`mysql2`),
+  Postgres (`pg`, Node only) and Cloudflare D1. A site can move between the PHP and Node cores on
+  the same SQLite or MySQL database.
+- **Cloudflare Workers template** (`templates/cloudflare`): a Worker with D1 and Cron Triggers.
+  Needs Workers Paid for admin login and crawling. See [docs/install/cloudflare.md](docs/install/cloudflare.md).
+- **Docker image** of the Node server with SQLite on a volume, and a compose example. Build it
+  yourself; nothing is pushed to a registry. See [docs/install/docker.md](docs/install/docker.md).
+- **Both cores proven equal:** shared fixtures, a 136-test HTTP conformance suite (PHP, Node and the
+  Worker), and interop tests where one core writes and the other reads.
+- **PHP core:** search results with exactly equal scores now come in a fixed order; IPv4 addresses
+  written as `::ffff:a.b.c.d` are rate-limited as IPv4; crawler user agent `YuzuBot/0.3`.
+- **Fixed:** finding a conversation by a code that itself starts with `YZ` (e.g. `YZZF` for
+  `YZ-YZZF`) without its prefix; on Postgres, two reservations racing to create the month's budget
+  row could stop the budget early.
+- **Known limits:** before Node 24, `node:sqlite` cuts text at a NUL character (use Node 24 or
+  `better-sqlite3`); the PHP core has no Postgres driver.
+
 ## 0.2.0
 
 Released: 2026-12-10

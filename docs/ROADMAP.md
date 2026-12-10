@@ -16,11 +16,12 @@ Versions stay 0.x until the public launch, which will be 1.0.
 | 5 | WordPress + WooCommerce plugin, Laravel package, plain-PHP folder | ✅ done |
 | 6 | Pilot on real sites, documentation, first release (v0.1.0) | in progress: docs and release tooling done, pilot on muhammadikram.dev |
 | 0.2 | Paid providers, budget, geo, e-commerce pack: 20 providers (free plans plus paid ones with your own key, Azure OpenAI and custom endpoints), AI mode, monthly budget with 80% warning and pause at 100%, costs on the Usage screen, Gemini's free tier with visitor-country routing, e-commerce pack and WooCommerce store facts ([providers](providers.md)) | ✅ done |
+| 0.3 | Node.js core with the PHP core's behaviour (node:http, Express, Fastify, Next.js), SQLite, MySQL, Postgres and D1, Cloudflare Workers template, Docker image; proven equal by shared fixtures, a 136-test HTTP conformance suite and interop tests ([Node](install/node.md), [Cloudflare](install/cloudflare.md), [Docker](install/docker.md)) | ✅ done |
 
 ## After 1.0
 
 - **Packagist:** ✅ done: `yuzu-ai/core` and `yuzu-ai/laravel` are published from read-only split repositories.
-- **v1.2:** Node.js core (Express, Fastify, Next.js), one-click Cloudflare deploy, Docker image.
+- **v1.2:** `@yuzu-ai/core` on npm, a published Docker image and a one-click Deploy to Cloudflare button (the code is in 0.3).
 - **v1.3:** self-hosted Arabic models (Falcon / Jais) for data that must stay in the country;
   clinic and services packs; WordPress.org directory listing.
 

@@ -8,8 +8,8 @@ in English or Arabic (including Gulf dialect and Arabizi), hands interested visi
 WhatsApp or a short lead form, and doesn't make up prices or promises. Install it the normal way
 for your platform, paste a free API key in its admin panel, and it's live.
 
-> **Status: v0.2.0.** It works on WordPress (+ WooCommerce), Laravel and plain PHP, and is being
-> piloted on [muhammadikram.dev](https://muhammadikram.dev). Versions stay 0.x until the public
+> **Status: v0.3.0.** It works on WordPress (+ WooCommerce), Laravel, plain PHP, Node.js,
+> Cloudflare Workers and Docker, and is being piloted on [muhammadikram.dev](https://muhammadikram.dev). Versions stay 0.x until the public
 > launch (1.0). Expect rough edges; test it on your site before relying on it. See the
 > [roadmap](docs/ROADMAP.md) and the [changelog](CHANGELOG.md).
 
@@ -65,16 +65,19 @@ only*. Prices are estimates checked on 8 Dec 2026. Details for each provider:
 
 ## Platforms
 
-| Platform | Package | v0.2.0 |
+| Platform | Package | v0.3.0 |
 |---|---|---|
-| WordPress + WooCommerce | `yuzu-ai-wordpress-0.2.0.zip` | ✅ [install](docs/install/wordpress.md) |
+| WordPress + WooCommerce | `yuzu-ai-wordpress-0.3.0.zip` | ✅ [install](docs/install/wordpress.md) |
 | Laravel 10–12 | `yuzu-ai/laravel` (Composer) | ✅ [install](docs/install/laravel.md) |
-| Any PHP site, shared hosting | `yuzu-ai-standalone-0.2.0.zip` | ✅ [install](docs/install/php.md) |
+| Any PHP site, shared hosting | `yuzu-ai-standalone-0.3.0.zip` | ✅ [install](docs/install/php.md) |
 | Your own PHP app | `yuzu-ai/core` (`packages/php-core`) | ✅ [core options](docs/configuration.md#core-options-new-yuzuyuzu) |
-| Node.js, Cloudflare, Docker | | planned ([roadmap](docs/ROADMAP.md)) |
+| Node.js (node:http, Express, Fastify, Next.js) | `@yuzu-ai/core` (`packages/node-core`, not on npm before 1.0) | ✅ [install](docs/install/node.md) |
+| Cloudflare Workers + D1 | `templates/cloudflare` (needs Workers Paid) | ✅ [install](docs/install/cloudflare.md) |
+| Docker | `docker/Dockerfile` (build it yourself) | ✅ [install](docs/install/docker.md) |
 
 Requirements: PHP 8.1+ with `curl`, `mbstring`, `openssl`, `json`, `dom`, and `pdo_sqlite` or
-`pdo_mysql`. MySQL 5.7.9+ or MariaDB 10.2.2+ when using MySQL.
+`pdo_mysql`. MySQL 5.7.9+ or MariaDB 10.2.2+ when using MySQL. Node.js 22.13+ for the Node core
+(SQLite, MySQL/MariaDB, Postgres or D1).
 
 ## Try it locally
 
