@@ -119,7 +119,10 @@ function takeInteractive(db, t) {
       [t.micros, t.now, t.month, t.micros, t.budget],
     )).changes === 1;
     let taken = await reserve();
-    if (!taken && (await tx.insertIgnore('ai_budget', { month: t.month, spent_micros: 0, reserved_micros: 0, updated_at: t.now }))) {
+    if (!taken) {
+      // Retry even when the insert was ignored, as PHP does: another connection may have created
+      // the row between our UPDATE and the INSERT (on Postgres the INSERT waits, then does nothing).
+      await tx.insertIgnore('ai_budget', { month: t.month, spent_micros: 0, reserved_micros: 0, updated_at: t.now });
       taken = await reserve();
     }
     if (taken) {

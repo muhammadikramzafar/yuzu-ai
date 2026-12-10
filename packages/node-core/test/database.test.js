@@ -45,9 +45,17 @@ for (const kind of ALL_KINDS) {
     const { db, cleanup } = await openDatabase(kind);
     try {
       await makeTable(db);
-      const id = await db.insert('t', { name: "it's ? a 'test'", n: 7 });
+      // On Postgres insert() returns the id only for the Yuzu tables with an id column (ID_TABLES)
+      const idOf = async (/** @type {number} */ got, /** @type {string} */ name) => {
+        if (kind !== 'postgres') {
+          return got;
+        }
+        assert.equal(got, 0, 'no RETURNING for a table outside ID_TABLES');
+        return Number(await db.value('SELECT id FROM {t} WHERE name = ?', [name]));
+      };
+      const id = await idOf(await db.insert('t', { name: "it's ? a 'test'", n: 7 }), "it's ? a 'test'");
       assert.ok(id >= 1);
-      const id2 = await db.insert('t', { name: 'b', n: 9_000_000_000 });
+      const id2 = await idOf(await db.insert('t', { name: 'b', n: 9_000_000_000 }), 'b');
       assert.equal(id2, id + 1);
       assert.equal(Number(await db.value('SELECT n FROM {t} WHERE name = ?', ["it's ? a 'test'"])), 7);
       assert.equal(Number(await db.value('SELECT n FROM {t} WHERE id = ?', [id2])), 9_000_000_000, 'BIGINT');
@@ -64,9 +72,12 @@ for (const kind of ALL_KINDS) {
       // Booleans become 1/0; BigInt is refused
       assert.equal(Number(await db.value('SELECT COUNT(*) FROM {t} WHERE n > ?', [true])), 2);
       await assert.rejects(db.run('SELECT ?', [10n]), InvalidArgumentError);
-      // A string with a NUL: stored on SQLite/MySQL/D1, stripped on Postgres
+      // A string with a NUL: stored on SQLite/MySQL/D1, stripped on Postgres. node:sqlite before
+      // Node 24 binds strings up to the first NUL (a runtime limit; the d1-fake runs on it too).
       await db.insert('t', { name: 'nul', note: 'a\u0000b' });
-      assert.equal(await db.value('SELECT note FROM {t} WHERE name = ?', ['nul']), kind === 'postgres' ? 'ab' : 'a\u0000b');
+      const nodeSqliteCuts = (kind === 'd1-fake' || (kind === 'sqlite' && SQLITE_DRIVER === 'node:sqlite'))
+        && Number(process.versions.node.split('.')[0]) < 24;
+      assert.equal(await db.value('SELECT note FROM {t} WHERE name = ?', ['nul']), kind === 'postgres' ? 'ab' : nodeSqliteCuts ? 'a' : 'a\u0000b');
       // LIKE is case-insensitive on every store (ILIKE on Postgres)
       assert.equal(Number(await db.value("SELECT COUNT(*) FROM {t} WHERE name LIKE ? ESCAPE '!'", ['%TEST%'])), 1);
       await dropTable(db);
