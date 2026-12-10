@@ -1,17 +1,18 @@
 # Changelog
 
-## Unreleased
+## 0.2.0
+
+Released: 2026-12-10
+
+Optional paid AI with a budget, more providers, geo routing, e-commerce pack.
+The full contract is in [spec/v0.2.md](spec/v0.2.md).
 
 - **Packages on Packagist:** `yuzu-ai/core` and `yuzu-ai/laravel`, split from `packages/php-core` and
   `packages/laravel` into read-only repositories. `composer require yuzu-ai/laravel` no longer needs
   a path repository. Monorepo development of the Laravel package uses `composer.dev.json`.
-
-## 0.2.0
-
-Released: YYYY-MM-DD
-
-Optional paid AI with a budget, more providers, geo routing, e-commerce pack.
-The full contract is in [spec/v0.2.md](spec/v0.2.md).
+- **WordPress.org-ready plugin** (Plugin Check: no errors or warnings): uses WordPress's own
+  database (`$wpdb`) and HTTP API, "Powered by" off by default, every external service listed in
+  the readme, GPLv2 or later, WordPress 6.5+ (tested up to 7.2).
 
 - **20 AI providers:** Groq, OpenRouter, Cloudflare, Gemini and SambaNova (free plans), plus
   OpenAI, Anthropic Claude, Mistral, DeepSeek, xAI, Azure OpenAI, Cerebras, Together AI,
