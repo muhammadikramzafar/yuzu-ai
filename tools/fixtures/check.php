@@ -51,11 +51,35 @@ foreach ($scripts as $script) {
     $committed = @file_get_contents("$root/$target");
     if ($committed === false) {
         $failed[] = "$area: $target is missing (run php tools/fixtures/$area.php)";
+    } elseif ($committed !== $out && $area === 'timezones' && ($drift = tzDrift($committed, $out)) !== null) {
+        // The zone list follows each PHP build's bundled tz database, which adds or renames a zone
+        // now and then; a few names of difference is that, not a Yuzu change
+        echo "  ok  $target (tz database differs by " . count($drift) . ": " . implode(', ', $drift) . ")\n";
     } elseif ($committed !== $out) {
         $failed[] = "$area: $target differs from what PHP " . PHP_VERSION . " generates now";
     } else {
         echo "  ok  $target\n";
     }
+}
+
+/**
+ * The zones only one of two timezone lists has (marked + generated / - committed), when there
+ * are at most 5 of them; null when the files are not both lists or differ by more.
+ *
+ * @return list<string>|null
+ */
+function tzDrift(string $committed, string $generated): ?array
+{
+    $a = json_decode($committed, true);
+    $b = json_decode($generated, true);
+    if (!is_array($a) || !is_array($b) || !array_is_list($a) || !array_is_list($b)) {
+        return null;
+    }
+    $drift = array_merge(
+        array_map(static fn ($z) => '+' . $z, array_values(array_diff($b, $a))),
+        array_map(static fn ($z) => '-' . $z, array_values(array_diff($a, $b)))
+    );
+    return count($drift) <= 5 ? $drift : null;
 }
 
 if ($failed !== []) {

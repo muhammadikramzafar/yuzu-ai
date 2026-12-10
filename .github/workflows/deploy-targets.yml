@@ -108,7 +108,8 @@ jobs:
           code=$(docker exec yuzu node packages/node-core/bin/yuzu.js setup-code | tr -d '\r\n ')
           echo "setup code shape: $(echo "$code" | sed 's/[A-Z2-9]/X/g')"
           echo "$code" | grep -Eq '^[A-Z2-9]{4}-[A-Z2-9]{4}-[A-Z2-9]{4}$'
-          curl -sf -c "$RUNNER_TEMP/jar" -H 'Content-Type: application/json' -H 'Origin: https://example.ae' \
+          # Admin writes are same-origin only: Origin must be the address the panel is served from
+          curl -sf -c "$RUNNER_TEMP/jar" -H 'Content-Type: application/json' -H 'Origin: http://127.0.0.1:8080' \
             -d "{\"code\":\"$code\",\"password\":\"ci-password-123456\"}" http://127.0.0.1:8080/yuzu-admin/api/setup | grep -q '"ok":true'
           # No AI key and not dev mode: the visitor gets 503 unavailable
           status=$(curl -s -o "$RUNNER_TEMP/chat.json" -w '%{http_code}' -H 'Content-Type: application/json' -H 'Origin: https://example.ae' \

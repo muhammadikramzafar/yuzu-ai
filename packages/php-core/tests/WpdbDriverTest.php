@@ -13,6 +13,13 @@ T::test('wpdb: MySQL behaviour tests, budget race and WpdbDriver tests (real wpd
     if (!is_string($spec) || $spec === '') {
         return;
     }
+    // The bootstrap loads WordPress's class-wpdb.php right away, so check for it here first
+    $wp = getenv('YUZU_TEST_WP_PATH');
+    $wp = is_string($wp) && $wp !== '' ? $wp : 'C:/xampp/htdocs/projects/yuzu-wp-test';
+    if (!is_file(rtrim(str_replace('\\', '/', $wp), '/') . '/wp-includes/class-wpdb.php') || !extension_loaded('mysqli')) {
+        echo "\n  SKIP wpdb: no WordPress folder or no mysqli (set YUZU_TEST_WP_PATH)\n";
+        return;
+    }
     $child = __DIR__ . '/wp/wpdb_child.php';
     $proc = proc_open([PHP_BINARY, $child], [1 => ['pipe', 'w'], 2 => ['pipe', 'w']], $pipes);
     if (!is_resource($proc)) {

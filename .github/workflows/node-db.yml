@@ -161,7 +161,7 @@ jobs:
         run: npm ci --ignore-scripts
 
       - name: better-sqlite3 (optional peer, not in the lockfile; its install script builds or downloads the binding)
-        run: npm install better-sqlite3 --no-save -w @yuzu-ai/core
+        run: npm install better-sqlite3@12 --no-save
 
       - name: Unit tests with the better-sqlite3 driver
         env:

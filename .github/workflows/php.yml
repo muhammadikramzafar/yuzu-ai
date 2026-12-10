@@ -97,13 +97,21 @@ jobs:
       - uses: shivammathur/setup-php@v2
         with:
           php-version: '8.3'
-          extensions: curl, json, mbstring, openssl, pdo, pdo_sqlite, pdo_mysql
+          extensions: curl, json, mbstring, openssl, pdo, pdo_sqlite, pdo_mysql, mysqli
           coverage: none
+
+      - name: WordPress (for the wpdb driver tests; only wp-includes/class-wpdb.php is used)
+        run: |
+          curl -fsSL https://wordpress.org/latest.tar.gz -o "$RUNNER_TEMP/wp.tar.gz"
+          curl -fsSL https://wordpress.org/latest.tar.gz.sha1 -o "$RUNNER_TEMP/wp.sha1"
+          echo "$(cat "$RUNNER_TEMP/wp.sha1")  $RUNNER_TEMP/wp.tar.gz" | sha1sum -c -
+          tar -xzf "$RUNNER_TEMP/wp.tar.gz" -C "$RUNNER_TEMP"
 
       - name: Tests on MariaDB
         working-directory: packages/php-core
         env:
           YUZU_TEST_MYSQL: host=127.0.0.1;port=3306;database=yuzu_core_test;username=root;password=root
+          YUZU_TEST_WP_PATH: ${{ runner.temp }}/wordpress
         run: php tests/run.php
 
   build:
@@ -155,7 +163,7 @@ jobs:
 
       - uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: '22'
 
       - name: Start the conformance server
         env:
