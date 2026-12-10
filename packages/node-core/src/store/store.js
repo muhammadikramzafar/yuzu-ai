@@ -213,7 +213,8 @@ export class Store {
    */
   static normaliseRef(q) {
     let s = asciiUpper(phpTrim(q).replace(/[ \t\n\x0B\f\r-]+/g, ''));
-    if (s.startsWith('YZ')) {
+    // Only a 6-character "YZxxxx" carries the prefix: a bare code may itself start with YZ.
+    if (s.length === 6 && s.startsWith('YZ')) {
       s = s.slice(2);
     }
     return /^[A-HJ-NP-Z2-9]{4}$/.test(s) ? 'YZ-' + s : null;

@@ -213,6 +213,11 @@ for (const kind of ALL_KINDS) {
     assert.equal(await store.conversationRef(a.id), ref, 'stable');
     assert.equal(Store.normaliseRef(' ' + ref.toLowerCase().replace('-', ' - ') + ' '), ref);
     assert.equal(Store.normaliseRef(ref.slice(3)), ref);
+    // A code that itself starts with YZ (seen in CI as YZ-YZZF)
+    assert.equal(Store.normaliseRef('YZZF'), 'YZ-YZZF');
+    assert.equal(Store.normaliseRef('yz-yzzf'), 'YZ-YZZF');
+    assert.equal(Store.normaliseRef('YZYZZF'), 'YZ-YZZF');
+    assert.equal(Store.normaliseRef('YZZ'), null);
     assert.equal(Store.normaliseRef('YZ-IO10'), null);
     assert.equal(phpInt((await store.conversationByRef(ref.replace('-', '')))?.id), a.id);
     assert.equal(await store.conversationByRef('nope'), null);

@@ -154,7 +154,8 @@ final class Store
     public static function normaliseRef(string $q): ?string
     {
         $q = strtoupper((string) preg_replace('/[\s\-]+/', '', trim($q)));
-        if (str_starts_with($q, 'YZ')) {
+        // Only a 6-character "YZxxxx" carries the prefix: a bare code may itself start with YZ.
+        if (strlen($q) === 6 && str_starts_with($q, 'YZ')) {
             $q = substr($q, 2);
         }
         return preg_match('/^[A-HJ-NP-Z2-9]{4}$/', $q) ? 'YZ-' . $q : null;

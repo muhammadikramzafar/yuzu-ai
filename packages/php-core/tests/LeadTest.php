@@ -16,6 +16,7 @@ use Yuzu\Providers\Provider;
 use Yuzu\Providers\Result;
 use Yuzu\Store\Database;
 use Yuzu\Store\Schema;
+use Yuzu\Store\Store;
 use Yuzu\Support\Hours;
 use Yuzu\Yuzu;
 
@@ -758,6 +759,11 @@ T::test('migration 3: repeatable, ref unique with many NULLs, FK sets leads free
     T::throws(fn () => $db->run('UPDATE {conversations} SET ref = ? WHERE id = ?', [$ref, $b['id']]), PDOException::class);
     T::same($ref, $yuzu->store()->conversationRef((int) $a['id']));
     T::same($ref, $yuzu->store()->conversationByRef(strtolower(str_replace('-', '', $ref)))['ref'] ?? null);
+    // A code that itself starts with YZ
+    T::same('YZ-YZZF', Store::normaliseRef('YZZF'));
+    T::same('YZ-YZZF', Store::normaliseRef('yz-yzzf'));
+    T::same('YZ-YZZF', Store::normaliseRef('YZYZZF'));
+    T::same(null, Store::normaliseRef('YZZ'));
 
     $id = $yuzu->api()->handle(api_request('POST', '/lead', lead_body([], ['conversation' => $a['token']])))->data()['lead_id'];
     $db->run('DELETE FROM {conversations} WHERE id = ?', [$a['id']]);
