@@ -86,7 +86,8 @@ export function selfSignedCert(opts) {
   const san = seq(oid('2.5.29.17'), der(0x04, seq(...altNames)));
   const tbs = seq(
     der(0xa0, der(0x02, Buffer.from([2]))),
-    der(0x02, crypto.randomBytes(8).map((b, i) => (i === 0 ? b & 0x7f : b))),
+    // Serial: positive, and never a leading 0x00 (DER forbids that padding; 1 run in 512 failed)
+    der(0x02, crypto.randomBytes(8).map((b, i) => (i === 0 ? (b & 0x3f) | 0x40 : b))),
     sigAlg,
     name(opts.cn ?? 'Yuzu test'),
     seq(utcTime(new Date(now - 86_400_000)), utcTime(new Date(now + 86_400_000))),
