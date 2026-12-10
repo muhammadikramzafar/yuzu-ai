@@ -4,9 +4,15 @@ Template: `templates/cloudflare/`. The Worker is `createWorker()` from `@yuzu-ai
 database is D1, the widget and admin panel files are served from the Worker's `ASSETS` binding, and
 Cron Triggers do the crawling and clean-up. Everything is configured with `wrangler.toml` and secrets.
 
-> Needs **Workers Paid**. Admin login (bcrypt) and crawl steps (HTML parsing, indexing) exceed the
-> 10 ms CPU limit of the free plan; chat itself fits. Nothing is published to npm yet, so deploy from
-> the monorepo (see the template's README).
+> **Workers Free to try, Workers Paid for a live site.** Tested on a free account on 10 Dec 2026:
+> admin setup, login, a 30-page crawl and 20 chats (English and Arabic) all worked. But every
+> request used more CPU than the 10 ms the free plan documents: chat about 70 ms (up to 185 ms),
+> login about 130 ms, a crawl step up to 400 ms. Cloudflare let them run in that test, but it may
+> stop such requests (error 1102) at any time. Nothing is published to npm yet, so deploy from the
+> monorepo (see the template's README).
+>
+> Add a second AI provider: with only a free Groq key, a burst of chats can reach Groq's per-minute
+> token limit and visitors briefly see "the AI service is busy".
 
 | Setting | Where |
 |---|---|

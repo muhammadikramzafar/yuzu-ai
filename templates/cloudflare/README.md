@@ -1,8 +1,9 @@
 # Yuzu AI on Cloudflare Workers
 
-Runs the Yuzu core on a Worker with a D1 database and Cron Triggers. **Needs Workers Paid**: the
-admin login (bcrypt) and crawling need more than the 10 ms of CPU the free plan gives per request.
-Chat requests are mostly waiting for D1 and the AI provider and fit either plan.
+Runs the Yuzu core on a Worker with a D1 database and Cron Triggers. **Workers Free is fine to try,
+use Workers Paid for a live site:** on a free account (tested 10 Dec 2026) setup, login, crawling and
+chat all worked, but each request used more than the free plan's documented 10 ms of CPU (chat about
+70 ms, login about 130 ms, a crawl step up to 400 ms), so Cloudflare may stop them at any time.
 
 Details: `docs/install/cloudflare.md` in the repository.
 

@@ -1,4 +1,4 @@
-# Yuzu AI on Cloudflare Workers (spec/v0.3.md 16.2). Needs Workers Paid (see README.md).
+# Yuzu AI on Cloudflare Workers (spec/v0.3.md 16.2). Workers Free to try, Workers Paid for a live site (see README.md).
 name = "yuzu-ai"
 main = "src/worker.js"
 compatibility_date = "2026-12-01"

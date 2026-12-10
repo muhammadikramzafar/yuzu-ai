@@ -72,7 +72,7 @@ only*. Prices are estimates checked on 8 Dec 2026. Details for each provider:
 | Any PHP site, shared hosting | `yuzu-ai-standalone-0.3.0.zip` | ✅ [install](docs/install/php.md) |
 | Your own PHP app | `yuzu-ai/core` (`packages/php-core`) | ✅ [core options](docs/configuration.md#core-options-new-yuzuyuzu) |
 | Node.js (node:http, Express, Fastify, Next.js) | `@yuzu-ai/core` (`packages/node-core`, not on npm before 1.0) | ✅ [install](docs/install/node.md) |
-| Cloudflare Workers + D1 | `templates/cloudflare` (needs Workers Paid) | ✅ [install](docs/install/cloudflare.md) |
+| Cloudflare Workers + D1 | `templates/cloudflare` (Workers Paid for a live site) | ✅ [install](docs/install/cloudflare.md) |
 | Docker | `docker/Dockerfile` (build it yourself) | ✅ [install](docs/install/docker.md) |
 
 Requirements: PHP 8.1+ with `curl`, `mbstring`, `openssl`, `json`, `dom`, and `pdo_sqlite` or
