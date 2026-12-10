@@ -40,6 +40,32 @@ jobs:
         working-directory: packages/php-core
         run: php tests/run.php
 
+  laravel:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        php: ['8.2', '8.4']
+    env:
+      # packages/laravel/composer.dev.json takes yuzu-ai/core from ../php-core (composer.json asks for the published ^0.2)
+      COMPOSER: composer.dev.json
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          extensions: curl, json, mbstring, openssl, pdo, pdo_sqlite, dom
+          coverage: none
+
+      - name: Install (core from the monorepo)
+        working-directory: packages/laravel
+        run: composer update --no-interaction --prefer-dist
+
+      - name: Tests
+        working-directory: packages/laravel
+        run: vendor/bin/phpunit
+
   widget:
     runs-on: ubuntu-latest
     steps:

@@ -14,9 +14,24 @@ composer require yuzu-ai/laravel
 php artisan yuzu:install
 ```
 
-`composer require` needs the package on Packagist. If it isn't there yet, install from a local copy
-of the Yuzu repository with path repositories: see
-[Getting started](../getting-started.md#laravel-before-the-package-is-on-packagist).
+The package is on [Packagist](https://packagist.org/packages/yuzu-ai/laravel); it pulls in
+`yuzu-ai/core` by itself.
+
+### Developing from a copy of the repository
+
+Contributors can install from a local clone instead. In your app's `composer.json`:
+
+```json
+"repositories": [
+    { "type": "path", "url": "../yuzu-ai/packages/php-core", "options": { "versions": { "yuzu-ai/core": "0.2.x-dev" } } },
+    { "type": "path", "url": "../yuzu-ai/packages/laravel", "options": { "versions": { "yuzu-ai/laravel": "0.2.x-dev" } } }
+]
+```
+
+then `composer require yuzu-ai/laravel:^0.2@dev`. To run the package's own tests from the clone:
+`cd packages/laravel && COMPOSER=composer.dev.json composer update && vendor/bin/phpunit`
+(`composer.dev.json` is `composer.json` plus the path repository for the core; the published
+`composer.json` has none).
 
 `yuzu:install`:
 

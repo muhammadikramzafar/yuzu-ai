@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- **Packages on Packagist:** `yuzu-ai/core` and `yuzu-ai/laravel`, split from `packages/php-core` and
+  `packages/laravel` into read-only repositories. `composer require yuzu-ai/laravel` no longer needs
+  a path repository. Monorepo development of the Laravel package uses `composer.dev.json`.
+
 ## 0.2.0
 
 Released: YYYY-MM-DD

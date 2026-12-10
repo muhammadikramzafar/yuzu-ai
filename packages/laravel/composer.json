@@ -3,12 +3,24 @@
   "description": "Yuzu AI for Laravel: an Arabic-first AI chat assistant for your site, with its admin panel behind your own login.",
   "type": "library",
   "license": "MIT",
-  "keywords": ["laravel", "ai", "chatbot", "assistant", "arabic", "rag"],
+  "keywords": [
+    "laravel",
+    "ai",
+    "chatbot",
+    "assistant",
+    "arabic",
+    "rag"
+  ],
   "homepage": "https://github.com/muhammadikramzafar/yuzu-ai",
-  "authors": [{ "name": "Muhammad Ikram Zafar", "homepage": "https://muhammadikram.dev" }],
+  "authors": [
+    {
+      "name": "Muhammad Ikram Zafar",
+      "homepage": "https://muhammadikram.dev"
+    }
+  ],
   "require": {
     "php": "^8.1",
-    "yuzu-ai/core": "^0.2@dev",
+    "yuzu-ai/core": "^0.2",
     "illuminate/console": "^10.0 || ^11.0 || ^12.0",
     "illuminate/contracts": "^10.0 || ^11.0 || ^12.0",
     "illuminate/database": "^10.0 || ^11.0 || ^12.0",
@@ -21,19 +33,24 @@
     "orchestra/testbench": "^8.0 || ^9.0 || ^10.0",
     "phpunit/phpunit": "^10.5 || ^11.0"
   },
-  "repositories": [
-    { "type": "path", "url": "../php-core", "options": { "symlink": false, "versions": { "yuzu-ai/core": "0.2.x-dev" } } }
-  ],
   "autoload": {
-    "psr-4": { "Yuzu\\Laravel\\": "src/" }
+    "psr-4": {
+      "Yuzu\\Laravel\\": "src/"
+    }
   },
   "autoload-dev": {
-    "psr-4": { "Yuzu\\Laravel\\Tests\\": "tests/" }
+    "psr-4": {
+      "Yuzu\\Laravel\\Tests\\": "tests/"
+    }
   },
   "extra": {
     "laravel": {
-      "providers": ["Yuzu\\Laravel\\YuzuServiceProvider"],
-      "aliases": { "Yuzu": "Yuzu\\Laravel\\Facades\\Yuzu" }
+      "providers": [
+        "Yuzu\\Laravel\\YuzuServiceProvider"
+      ],
+      "aliases": {
+        "Yuzu": "Yuzu\\Laravel\\Facades\\Yuzu"
+      }
     }
   },
   "scripts": {
@@ -41,5 +58,12 @@
   },
   "minimum-stability": "stable",
   "prefer-stable": true,
-  "config": { "sort-packages": true }
+  "config": {
+    "sort-packages": true
+  },
+  "support": {
+    "issues": "https://github.com/muhammadikramzafar/yuzu-ai/issues",
+    "source": "https://github.com/muhammadikramzafar/yuzu-ai-laravel",
+    "docs": "https://github.com/muhammadikramzafar/yuzu-ai/tree/main/docs"
+  }
 }

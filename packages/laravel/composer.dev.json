@@ -1,0 +1,57 @@
+{
+  "name": "yuzu-ai/laravel-dev",
+  "description": "Local monorepo development only (COMPOSER=composer.dev.json). Same as composer.json, but yuzu-ai/core comes from ../php-core. Not published.",
+  "license": "MIT",
+  "require": {
+    "php": "^8.1",
+    "yuzu-ai/core": "^0.2",
+    "illuminate/console": "^10.0 || ^11.0 || ^12.0",
+    "illuminate/contracts": "^10.0 || ^11.0 || ^12.0",
+    "illuminate/database": "^10.0 || ^11.0 || ^12.0",
+    "illuminate/http": "^10.0 || ^11.0 || ^12.0",
+    "illuminate/routing": "^10.0 || ^11.0 || ^12.0",
+    "illuminate/support": "^10.0 || ^11.0 || ^12.0",
+    "illuminate/view": "^10.0 || ^11.0 || ^12.0"
+  },
+  "require-dev": {
+    "orchestra/testbench": "^8.0 || ^9.0 || ^10.0",
+    "phpunit/phpunit": "^10.5 || ^11.0"
+  },
+  "repositories": [
+    {
+      "type": "path",
+      "url": "../php-core",
+      "options": {
+        "symlink": false,
+        "versions": {
+          "yuzu-ai/core": "0.2.x-dev"
+        }
+      }
+    }
+  ],
+  "autoload": {
+    "psr-4": {
+      "Yuzu\\Laravel\\": "src/"
+    }
+  },
+  "autoload-dev": {
+    "psr-4": {
+      "Yuzu\\Laravel\\Tests\\": "tests/"
+    }
+  },
+  "extra": {
+    "laravel": {
+      "providers": [
+        "Yuzu\\Laravel\\YuzuServiceProvider"
+      ],
+      "aliases": {
+        "Yuzu": "Yuzu\\Laravel\\Facades\\Yuzu"
+      }
+    }
+  },
+  "minimum-stability": "dev",
+  "prefer-stable": true,
+  "config": {
+    "sort-packages": true
+  }
+}

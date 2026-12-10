@@ -19,20 +19,11 @@ All of them need **PHP 8.1 or newer** with `curl`, `mbstring`, `openssl`, `json`
 The zips are attached to each release of the Yuzu repository (or come from whoever gave you
 Yuzu). You can also build them yourself from a copy of the repository: `php tools/build.php all`.
 
-### Laravel before the package is on Packagist
+### Laravel
 
-`composer require yuzu-ai/laravel` works once the package is published to Packagist. Until then,
-install it from a local copy of the Yuzu repository with Composer path repositories. In your
-app's `composer.json`:
-
-```json
-"repositories": [
-    { "type": "path", "url": "../yuzu-ai/packages/php-core", "options": { "versions": { "yuzu-ai/core": "0.2.0" } } },
-    { "type": "path", "url": "../yuzu-ai/packages/laravel", "options": { "versions": { "yuzu-ai/laravel": "0.2.0" } } }
-]
-```
-
-Then `composer require yuzu-ai/laravel:^0.2` and continue with `php artisan yuzu:install`.
+`composer require yuzu-ai/laravel` (the package is on Packagist), then `php artisan yuzu:install`.
+Contributors working from a copy of this repository: see
+[the Laravel guide](install/laravel.md#developing-from-a-copy-of-the-repository).
 
 ## 2. Get a free AI key
 

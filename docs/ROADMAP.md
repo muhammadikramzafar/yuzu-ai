@@ -19,6 +19,7 @@ Versions stay 0.x until the public launch, which will be 1.0.
 
 ## After 1.0
 
+- **Packagist:** ✅ done: `yuzu-ai/core` and `yuzu-ai/laravel` are published from read-only split repositories.
 - **v1.2:** Node.js core (Express, Fastify, Next.js), one-click Cloudflare deploy, Docker image.
 - **v1.3:** self-hosted Arabic models (Falcon / Jais) for data that must stay in the country;
   clinic and services packs; WordPress.org directory listing.

@@ -26,7 +26,8 @@ scheduler, `LeadCreated` event, indexing Eloquent models with `IndexesInYuzu`, c
 
 ```bash
 cd packages/laravel
-composer update
+# composer.dev.json = composer.json + a path repository for ../php-core (monorepo only)
+COMPOSER=composer.dev.json composer update
 vendor/bin/phpunit
 ```
 

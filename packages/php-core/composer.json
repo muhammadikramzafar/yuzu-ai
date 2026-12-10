@@ -3,9 +3,23 @@
   "description": "Yuzu AI core engine: free-first AI providers with fallback, chat API, storage and limits. Framework-free PHP.",
   "type": "library",
   "license": "MIT",
-  "keywords": ["ai", "chatbot", "assistant", "arabic", "rag", "groq", "openrouter", "cloudflare"],
+  "keywords": [
+    "ai",
+    "chatbot",
+    "assistant",
+    "arabic",
+    "rag",
+    "groq",
+    "openrouter",
+    "cloudflare"
+  ],
   "homepage": "https://github.com/muhammadikramzafar/yuzu-ai",
-  "authors": [{ "name": "Muhammad Ikram Zafar", "homepage": "https://muhammadikram.dev" }],
+  "authors": [
+    {
+      "name": "Muhammad Ikram Zafar",
+      "homepage": "https://muhammadikram.dev"
+    }
+  ],
   "require": {
     "php": ">=8.1",
     "ext-curl": "*",
@@ -20,9 +34,16 @@
     "ext-intl": "Better Arabic and Unicode text normalisation"
   },
   "autoload": {
-    "psr-4": { "Yuzu\\": "src/" }
+    "psr-4": {
+      "Yuzu\\": "src/"
+    }
   },
   "scripts": {
     "test": "php tests/run.php"
+  },
+  "support": {
+    "issues": "https://github.com/muhammadikramzafar/yuzu-ai/issues",
+    "source": "https://github.com/muhammadikramzafar/yuzu-ai-core",
+    "docs": "https://github.com/muhammadikramzafar/yuzu-ai/tree/main/docs"
   }
 }

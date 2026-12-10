@@ -1,0 +1,64 @@
+# Publishes the two Composer packages as read-only split repositories, which Packagist reads.
+#   packages/php-core -> muhammadikramzafar/yuzu-ai-core    (package yuzu-ai/core)
+#   packages/laravel  -> muhammadikramzafar/yuzu-ai-laravel (package yuzu-ai/laravel)
+#
+# One-time setup:
+#   1. Create the two EMPTY public repositories above (no README, no license).
+#   2. Create a fine-grained personal access token whose resource owner is muhammadikramzafar,
+#      limited to those two repositories, with "Contents: Read and write" (Metadata: read is added automatically).
+#   3. Add it to THIS repository as the Actions secret SPLIT_TOKEN.
+# Pushes to main update the split repos' main; a tag v* is copied to both (the tag points at the split commit).
+name: Split packages
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: split-packages
+  cancel-in-progress: false
+
+jobs:
+  split:
+    if: github.repository == 'muhammadikramzafar/yuzu-ai'
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        include:
+          - prefix: packages/php-core
+            repo: muhammadikramzafar/yuzu-ai-core
+          - prefix: packages/laravel
+            repo: muhammadikramzafar/yuzu-ai-laravel
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Split ${{ matrix.prefix }} and push to ${{ matrix.repo }}
+        env:
+          SPLIT_TOKEN: ${{ secrets.SPLIT_TOKEN }}
+          PREFIX: ${{ matrix.prefix }}
+          REPO: ${{ matrix.repo }}
+          REF_TYPE: ${{ github.ref_type }}
+          REF_NAME: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          # Until the one-time setup above is done, skip instead of failing every push
+          if [ -z "$SPLIT_TOKEN" ]; then echo "::notice::SPLIT_TOKEN is not set yet: package split skipped"; exit 0; fi
+          git config user.name "github-actions"
+          git config user.email "actions@users.noreply.github.com"
+          sha="$(git subtree split --prefix="$PREFIX" HEAD)"
+          echo "Split $PREFIX at $(git rev-parse --short HEAD) -> $sha"
+          url="https://x-access-token:${SPLIT_TOKEN}@github.com/${REPO}.git"
+          if [ "$REF_TYPE" = "tag" ]; then
+            git push "$url" "$sha:refs/tags/$REF_NAME" 2>&1 | sed "s/${SPLIT_TOKEN}/***/g"
+          else
+            git push "$url" "$sha:refs/heads/main" 2>&1 | sed "s/${SPLIT_TOKEN}/***/g"
+          fi

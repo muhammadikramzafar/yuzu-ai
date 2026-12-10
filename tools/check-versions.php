@@ -13,7 +13,7 @@ declare(strict_types=1);
  *   - readme.txt "Stable tag:" and a "= x.y.z =" changelog entry  packages/wordpress/readme.txt
  *   - "Project-Id-Version" of the translation template            packages/wordpress/languages/yuzu-ai.pot
  *   - a "## x.y.z" section in CHANGELOG.md
- *   - composer.json files: no "version" field, or the same one; the Laravel package's
+ *   - composer.json files: no "version" field, or the same one; no "repositories" (those live in packages/laravel/composer.dev.json, which must match composer.json except for yuzu-ai/core and pin the path repository to x.y.x-dev); the Laravel package's
  *     yuzu-ai/core constraint and path-repository version accept the core's x.y
  *   - the crawler's user agent "YuzuBot/x.y"
  *   - packages/node-core/package.json and templates/cloudflare/package.json: version, private, core dependency
@@ -124,15 +124,33 @@ foreach (['packages/php-core/composer.json', 'packages/laravel/composer.json'] a
             $problems[] = "$rel requires yuzu-ai/core \"$constraint\", which does not accept $version (expected ^$minor)";
         }
     }
-    foreach ((array) ($data['repositories'] ?? []) as $repo) {
-        $pinned = $repo['options']['versions']['yuzu-ai/core'] ?? null;
-        if (is_string($pinned)) {
-            $rows[] = ["$rel path repository version", $pinned];
-            if ($pinned !== "$minor.x-dev") {
-                $problems[] = "$rel path repository pins yuzu-ai/core to \"$pinned\", expected \"$minor.x-dev\"";
-            }
+    // The published file must not ship a path repository (Packagist ignores it, and it would mislead).
+    if (!empty($data['repositories'])) {
+        $problems[] = "$rel has a \"repositories\" entry: keep local-only repositories in composer.dev.json";
+    }
+}
+
+// 5b. packages/laravel/composer.dev.json (monorepo development only): same dependencies as composer.json,
+//     except yuzu-ai/core comes from the ../php-core path repository pinned to "x.y.x-dev".
+$pub = json_decode((string) $read('packages/laravel/composer.json'), true);
+$devJson = $read('packages/laravel/composer.dev.json');
+$dev = $devJson === null ? null : json_decode($devJson, true);
+if (!is_array($dev) || !is_array($pub)) {
+    $problems[] = 'packages/laravel/composer.dev.json is missing or not valid JSON';
+} else {
+    foreach (['require', 'require-dev', 'autoload', 'autoload-dev'] as $key) {
+        $a = $pub[$key] ?? [];
+        $b = $dev[$key] ?? [];
+        unset($a['yuzu-ai/core'], $b['yuzu-ai/core']);
+        if ($a != $b) {
+            $problems[] = "composer.dev.json \"$key\" differs from packages/laravel/composer.json";
         }
     }
+    $pinned = null;
+    foreach ((array) ($dev['repositories'] ?? []) as $repo) {
+        $pinned = $repo['options']['versions']['yuzu-ai/core'] ?? $pinned;
+    }
+    $expect('composer.dev.json path repository version', is_string($pinned) ? $pinned : null, "$minor.x-dev");
 }
 
 // 6. Crawler user agent (major.minor)
