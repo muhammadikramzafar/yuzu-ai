@@ -9,7 +9,7 @@
 /** @typedef {import('./admin/auth.js').Auth} Auth */
 /** @typedef {(to: string, subject: string, body: string, headers: Record<string, string>) => Promise<boolean>|boolean} Mailer */
 /** Yuzu::VERSION; equals packages/node-core/package.json "version" (a test checks it). */
-export const VERSION: "0.3.0";
+export const VERSION: "0.3.1";
 /**
  * Everything a scope shares with the app (built once by createYuzu()).
  * @typedef {object} Shared
