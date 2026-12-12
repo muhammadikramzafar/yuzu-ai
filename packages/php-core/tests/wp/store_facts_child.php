@@ -222,7 +222,28 @@ function strip_shortcodes(string $s): string
 }
 function wp_strip_all_tags(string $s): string
 {
+    // As WordPress: script and style elements go with their contents
+    $s = (string) preg_replace('@<(script|style)[^>]*?>.*?</\\1>@si', '', $s);
     return trim(strip_tags($s));
+}
+function sanitize_text_field(string $s): string
+{
+    // Close enough to WordPress's for the tests: valid UTF-8, no tags, no line breaks or octets
+    $s = wp_strip_all_tags(wp_check_invalid_utf8($s));
+    $s = (string) preg_replace('/[\r\n\t ]+/', ' ', $s);
+    return trim((string) preg_replace('/%[a-f0-9]{2}/i', '', $s));
+}
+function sanitize_key(string $s): string
+{
+    return (string) preg_replace('/[^a-z0-9_\-]/', '', strtolower($s));
+}
+function wp_check_invalid_utf8(string $s): string
+{
+    return mb_check_encoding($s, 'UTF-8') ? $s : '';
+}
+function wp_json_encode($v, int $flags = 0)
+{
+    return json_encode($v, $flags);
 }
 function wp_unslash($v)
 {
@@ -757,6 +778,51 @@ T::test('wp http: a hooked country filter is the host source (geo.source host)',
     $answer = null;
     T::same(['country' => null, 'source' => 'host'], $yuzu->country(Yuzu_AI_Http::request('/chat')));
     T::same(['country' => null, 'source' => 'host'], $yuzu->country(new \Yuzu\Http\Request('POST', '/chat', ['cf-ipcountry' => 'AE'], '', '203.0.113.5', [], true)));
+});
+
+T::test('wp http: the JSON body and $_SERVER are sanitized before the core sees them', function () {
+    $body = Yuzu_AI_Http::sanitize_json_body((string) json_encode([
+        'message' => "Hi <b>there</b><script>x()</script>\nline two\x07",
+        'page' => '/%D8%A7%D9%84',
+        'n' => 3, 'f' => 1.5, 'ok' => true, 'none' => null,
+        'list' => ['<i>a</i>', ['deep' => '<p>b</p>']],
+    ]));
+    T::same([
+        'message' => "Hi there\nline two",
+        'page' => '/%D8%A7%D9%84',
+        'n' => 3, 'f' => 1.5, 'ok' => true, 'none' => null,
+        'list' => ['a', ['deep' => 'b']],
+    ], json_decode($body, true));
+    // A "<" that is only text is kept; markup goes, also when nested to rebuild a tag
+    foreach ([
+        'under <50 AED' => 'under <50 AED',
+        'I <3 it' => 'I <3 it',
+        'price < 50 AED > 20' => 'price < 50 AED > 20',
+        'Sara <sara@x.ae>' => 'Sara <sara@x.ae>',
+        '1<2 and 3>2' => '1<2 and 3>2',
+        'x <b y' => 'x <b y',
+        'Fish & chips' => 'Fish & chips',
+        "Family \u{1F468}\u{200D}\u{1F469}\u{200D}\u{1F467}" => "Family \u{1F468}\u{200D}\u{1F469}\u{200D}\u{1F467}",
+        "می\u{200C}خواهم \u{200F}ok" => "می\u{200C}خواهم \u{200F}ok",
+        "a\x07b\u{E000}c" => 'abc',
+        '<img src=x onerror=alert(1)>pic' => 'pic',
+        '<!-- c -->ok' => 'ok',
+    ] as $in => $out) {
+        T::same($out, Yuzu_AI_Http::sanitize_string($in), $in);
+    }
+    foreach (['<<b>script>alert(1)<</b>/script>', '<<<<b>b>b>b>b>x', '<<i>img src=x onerror=alert(1)>'] as $in) {
+        T::false(str_contains(Yuzu_AI_Http::sanitize_string($in), '<script') || preg_match('/<[a-z]/i', Yuzu_AI_Http::sanitize_string($in)) === 1, "no markup left: $in");
+    }
+    T::same('', Yuzu_AI_Http::sanitize_json_body('not json'));
+    T::same('', Yuzu_AI_Http::sanitize_json_body('"a string"'));
+    T::same('', Yuzu_AI_Http::sanitize_json_body(''));
+
+    $_SERVER = ['REQUEST_METHOD' => 'BREW', 'REMOTE_ADDR' => 'not-an-ip', 'HTTP_X_YUZU_CSRF' => "<b>abc</b>\n", 'HTTP_ORIGIN' => 'https://shop.ae'];
+    $r = Yuzu_AI_Http::request('/chat');
+    T::same('GET', $r->method, 'unknown method');
+    T::same('0.0.0.0', $r->ip);
+    T::same('abc', $r->header('x-yuzu-csrf'));
+    T::same('https://shop.ae', $r->header('origin'));
 });
 
 exit(T::report());

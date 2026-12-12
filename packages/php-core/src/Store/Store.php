@@ -171,23 +171,26 @@ final class Store
     /**
      * Counts one hit of $name in a fixed window (rate limits for endpoints without their own table).
      * Returns the count including this hit.
+     *
+     * Atomic: the counter is raised by one UPDATE in the database, so parallel requests can't all
+     * read the same old count and pass a limit together. The window starts at the first hit; an
+     * expired counter is removed first and starts again at 0. The count read back may include
+     * other requests' hits made in the meantime, which only makes a limit stricter.
      */
     public function hit(string $name, int $windowSeconds): int
     {
-        $expires = $this->stateExpiry($name);
-        $count = (int) ($this->state($name) ?? 0) + 1;
-        $this->setState($name, (string) $count, $expires !== null ? max(1, $expires - time()) : $windowSeconds);
-        return $count;
+        $name = mb_substr($name, 0, 190);
+        $now = time();
+        $this->db->run('DELETE FROM {state} WHERE name = ? AND expires_at <= ?', [$name, $now]);
+        $this->db->insertIgnore('state', ['name' => $name, 'value' => '0', 'expires_at' => $now + max(1, $windowSeconds)]);
+        $this->db->run('UPDATE {state} SET value = value + 1 WHERE name = ? AND expires_at > ?', [$name, $now]);
+        return (int) ($this->state($name) ?? 1);
     }
 
     /** Takes back one hit of $name (a request that was counted but not served), keeping its window. */
     public function unhit(string $name): void
     {
-        $expires = $this->stateExpiry($name);
-        $count = (int) ($this->state($name) ?? 0);
-        if ($expires !== null && $count > 0) {
-            $this->setState($name, (string) ($count - 1), max(1, $expires - time()));
-        }
+        $this->db->run('UPDATE {state} SET value = value - 1 WHERE name = ? AND expires_at > ? AND value + 0 > 0', [mb_substr($name, 0, 190), time()]);
     }
 
     /** Current count of $name in its window, without counting a hit. */

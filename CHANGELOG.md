@@ -1,5 +1,31 @@
 # Changelog
 
+## 0.3.1
+
+Released: 2026-12-12
+
+Changes asked for in the WordPress.org review, a rate-limit fix in the PHP core and a clearer chat window.
+No API or database changes.
+
+- **WordPress plugin (review changes):** every request value (headers, method, IP address, query
+  parameters and the JSON body) is unslashed and sanitized with WordPress functions before the core
+  sees it. The admin panel's stylesheet and script are enqueued only on its own screen and printed
+  through WordPress's registry; the panel's config is a `data-config` attribute, so the document has
+  no inline script. Tables are created with the site's own charset and collation
+  (`$wpdb->get_charset_collate()`). Database errors are read from `$wpdb`'s message instead of the
+  `mysqli` handle. Uninstall and the privacy tools were tidied up. The readme gains a FAQ on rate
+  limits behind Cloudflare or another proxy and lists every filter.
+- **PHP core:** `Request::fromGlobals()` checks every value before use (`cleanServer()`,
+  `cleanQuery()`, a fixed list of methods, `FILTER_VALIDATE_IP`, no body read for GET/HEAD/OPTIONS).
+- **Fixed (PHP core):** the rate-limit counter was read, then written, so requests arriving
+  together could all pass a limit. It is now raised in one database statement, as the Node core
+  already did.
+- **Chat widget:** the Yuzu logo replaces the spark icon on the header and the launcher; the page
+  dims behind the open chat (a click outside closes it), and the panel has a clearer edge. On
+  phones the chat opens as a full-screen sheet that slides up, clear of the notch and the home bar,
+  and the page behind it doesn't scroll.
+- **Docs:** results of a test of the Cloudflare template on a free Workers account.
+
 ## 0.3.0
 
 Released: 2026-12-10

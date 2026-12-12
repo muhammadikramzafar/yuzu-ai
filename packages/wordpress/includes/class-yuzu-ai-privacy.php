@@ -77,13 +77,21 @@ final class Yuzu_AI_Privacy {
 	 * the core's ready paragraph (English and Arabic), cached for a day.
 	 */
 	public static function policy_content(): void {
-		if ( ! function_exists( 'wp_add_privacy_policy_content' ) ) {
+		// Only for a person who can edit the privacy policy, on a normal admin page: admin_init
+		// also runs for admin-ajax.php and admin-post.php requests, logged out ones included.
+		if ( ! function_exists( 'wp_add_privacy_policy_content' ) || wp_doing_ajax() || wp_doing_cron() || ! current_user_can( 'manage_privacy_options' ) ) {
 			return;
 		}
 		$text = get_transient( self::POLICY_TRANSIENT );
 		if ( ! is_array( $text ) ) {
 			$data = self::call( 'GET', 'privacy/policy-text' );
-			$text = is_array( $data ) && isset( $data['en'], $data['ar'] ) ? array( 'en' => (string) $data['en'], 'ar' => (string) $data['ar'] ) : null;
+			$text = null;
+			if ( is_array( $data ) && isset( $data['en'], $data['ar'] ) ) {
+				$text = array(
+					'en' => (string) $data['en'],
+					'ar' => (string) $data['ar'],
+				);
+			}
 			if ( null === $text ) {
 				return;
 			}

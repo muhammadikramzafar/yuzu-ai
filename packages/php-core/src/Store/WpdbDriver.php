@@ -90,8 +90,7 @@ final class WpdbDriver implements Driver
             $returned = $w->query($sql); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- values are prepared in bind(); schema SQL has none
             $failed = $returned === false || (string) $w->last_error !== '';
             $message = (string) $w->last_error;
-            // wpdb gives no error number; the budget needs it to retry MySQL deadlocks (1213) and lock waits (1205)
-            $errno = $failed && $w->dbh instanceof \mysqli ? mysqli_errno($w->dbh) : 0; // phpcs:ignore WordPress.DB.RestrictedFunctions.mysql_mysqli_errno -- read-only error number of wpdb's own connection, see above
+            $errno = $failed ? self::errorNumber($message) : 0;
         } finally {
             $w->suppress_errors($suppress);
             $w->show_errors($show);
@@ -101,6 +100,38 @@ final class WpdbDriver implements Driver
             throw new DatabaseException($message !== '' ? $message : 'Yuzu: the database query failed', $errno);
         }
         return $returned;
+    }
+
+    /**
+     * The MySQL error number of a failed query. $wpdb gives only the message, so the number is
+     * read from it (MySQL and MariaDB use the same English texts) for the errors Yuzu acts on:
+     * deadlocks (1213) and lock wait timeouts (1205), which the budget retries, plus duplicate
+     * keys (1062) and missing tables (1146). Any other error is 0.
+     */
+    public static function errorNumber(string $message): int
+    {
+        $known = [
+            'Deadlock found' => 1213,
+            'Lock wait timeout exceeded' => 1205,
+            'Duplicate entry' => 1062,
+        ];
+        foreach ($known as $text => $number) {
+            if (stripos($message, $text) !== false) {
+                return $number;
+            }
+        }
+        return preg_match("/^Table '[^']+' doesn't exist/i", $message) === 1 ? 1146 : 0;
+    }
+
+    /**
+     * The table options for CREATE TABLE: InnoDB with the site's own character set and collation
+     * ($wpdb->get_charset_collate(), e.g. "DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci").
+     */
+    public function tableOptions(): string
+    {
+        $w = $this->wpdb;
+        $collate = method_exists($w, 'get_charset_collate') ? trim((string) $w->get_charset_collate()) : '';
+        return 'ENGINE=InnoDB' . ($collate !== '' ? ' ' . $collate : ' DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci');
     }
 
     /**

@@ -8,7 +8,7 @@ in English or Arabic (including Gulf dialect and Arabizi), hands interested visi
 WhatsApp or a short lead form, and doesn't make up prices or promises. Install it the normal way
 for your platform, paste a free API key in its admin panel, and it's live.
 
-> **Status: v0.3.0.** It works on WordPress (+ WooCommerce), Laravel, plain PHP, Node.js,
+> **Status: v0.3.1.** It works on WordPress (+ WooCommerce), Laravel, plain PHP, Node.js,
 > Cloudflare Workers and Docker, and is being piloted on [muhammadikram.dev](https://muhammadikram.dev). Versions stay 0.x until the public
 > launch (1.0). Expect rough edges; test it on your site before relying on it. See the
 > [roadmap](docs/ROADMAP.md) and the [changelog](CHANGELOG.md).
@@ -65,11 +65,11 @@ only*. Prices are estimates checked on 8 Dec 2026. Details for each provider:
 
 ## Platforms
 
-| Platform | Package | v0.3.0 |
+| Platform | Package | v0.3.1 |
 |---|---|---|
-| WordPress + WooCommerce | `yuzu-ai-wordpress-0.3.0.zip` | ✅ [install](docs/install/wordpress.md) |
+| WordPress + WooCommerce | `yuzu-ai-wordpress-0.3.1.zip` | ✅ [install](docs/install/wordpress.md) |
 | Laravel 10–12 | `yuzu-ai/laravel` (Composer) | ✅ [install](docs/install/laravel.md) |
-| Any PHP site, shared hosting | `yuzu-ai-standalone-0.3.0.zip` | ✅ [install](docs/install/php.md) |
+| Any PHP site, shared hosting | `yuzu-ai-standalone-0.3.1.zip` | ✅ [install](docs/install/php.md) |
 | Your own PHP app | `yuzu-ai/core` (`packages/php-core`) | ✅ [core options](docs/configuration.md#core-options-new-yuzuyuzu) |
 | Node.js (node:http, Express, Fastify, Next.js) | `@yuzu-ai/core` (`packages/node-core`, not on npm before 1.0) | ✅ [install](docs/install/node.md) |
 | Cloudflare Workers + D1 | `templates/cloudflare` (Workers Paid for a live site) | ✅ [install](docs/install/cloudflare.md) |

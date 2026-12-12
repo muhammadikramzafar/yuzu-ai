@@ -37,11 +37,15 @@ final class Yuzu_AI_Admin {
 	const AJAX_ACTION  = 'yuzu_ai_admin';
 	const NONCE        = 'yuzu_ai_admin';
 
+	/** @var string|null The panel page's hook suffix, set in menu(). */
+	private static $panel_hook = null;
+
 	/**
 	 * Hooks.
 	 */
 	public static function boot(): void {
 		add_action( 'admin_menu', array( __CLASS__, 'menu' ) );
+		add_action( 'admin_enqueue_scripts', array( __CLASS__, 'enqueue' ) );
 		add_action( 'wp_ajax_' . self::AJAX_ACTION, array( __CLASS__, 'ajax' ) );
 		add_action( 'wp_ajax_nopriv_' . self::AJAX_ACTION, array( __CLASS__, 'ajax' ) );
 		add_action( 'admin_init', array( __CLASS__, 'register_settings' ) );
@@ -87,8 +91,28 @@ final class Yuzu_AI_Admin {
 		add_submenu_page( self::SLUG, __( 'Yuzu AI', 'yuzu-ai' ), __( 'Assistant', 'yuzu-ai' ), self::capability(), self::SLUG, array( __CLASS__, 'render_panel_page' ) );
 		add_submenu_page( self::SLUG, __( 'Yuzu AI plugin settings', 'yuzu-ai' ), __( 'Plugin settings', 'yuzu-ai' ), self::capability(), self::OPTIONS_SLUG, array( __CLASS__, 'render_options_page' ) );
 		if ( $hook ) {
-			add_action( 'admin_head-' . $hook, array( __CLASS__, 'panel_page_css' ) );
+			self::$panel_hook = $hook;
 		}
+	}
+
+	/**
+	 * The panel page's own small stylesheet and script (assets/frame.css, assets/frame.js), only on
+	 * that screen: the iframe fills the area beside the admin menu and follows a #/route.
+	 *
+	 * @param string $hook_suffix The current admin screen.
+	 */
+	public static function enqueue( $hook_suffix ): void {
+		if ( null === self::$panel_hook || self::$panel_hook !== $hook_suffix ) {
+			return;
+		}
+		wp_enqueue_style( 'yuzu-ai-frame', plugins_url( 'assets/frame.css', YUZU_AI_FILE ), array(), YUZU_AI_VERSION );
+		wp_enqueue_script(
+			'yuzu-ai-frame',
+			plugins_url( 'assets/frame.js', YUZU_AI_FILE ),
+			array(),
+			YUZU_AI_VERSION,
+			array( 'in_footer' => true )
+		);
 	}
 
 	/** The panel's address (shell; the panel adds #/route itself). */
@@ -102,16 +126,6 @@ final class Yuzu_AI_Admin {
 		);
 	}
 
-	/** Styles for the menu page: the iframe fills the area beside the admin menu. */
-	public static function panel_page_css(): void {
-		echo '<style id="yuzu-ai-frame-css">'
-			. '#wpcontent{padding-left:0}#wpbody-content{padding-bottom:0}#wpfooter{display:none}'
-			. '.yuzu-ai-wrap{margin:0}.yuzu-ai-wrap .notice{margin:12px 20px}'
-			. '#yuzu-ai-frame{display:block;width:100%;height:calc(100vh - 32px);border:0;background:#0b0d10}'
-			. '@media (max-width:782px){#yuzu-ai-frame{height:calc(100vh - 46px)}}'
-			. '</style>';
-	}
-
 	/**
 	 * The menu page: the panel in an iframe.
 	 */
@@ -123,8 +137,6 @@ final class Yuzu_AI_Admin {
 		echo '<div class="wrap yuzu-ai-wrap"><h1 class="screen-reader-text">' . esc_html__( 'Yuzu AI', 'yuzu-ai' ) . '</h1>';
 		echo '<iframe id="yuzu-ai-frame" src="' . esc_url( $src ) . '" title="' . esc_attr__( 'Yuzu AI panel', 'yuzu-ai' ) . '"></iframe>';
 		echo '</div>';
-		// Pass a #/route of this page (e.g. #/leads from the dashboard widget) on to the panel.
-		echo '<script>(function(){var f=document.getElementById("yuzu-ai-frame");if(f&&/^#\/[\w\/-]*$/.test(location.hash)){f.src=f.src.split("#")[0]+location.hash;}})();</script>';
 	}
 
 	// ------------------------------------------------------------------ the panel (admin-ajax.php)
@@ -133,13 +145,15 @@ final class Yuzu_AI_Admin {
 	 * Serves the panel shell and its JSON API.
 	 */
 	public static function ajax(): void {
-		// phpcs:disable WordPress.Security.NonceVerification.Recommended -- the Yuzu admin API checks the X-Yuzu-CSRF nonce on every write; reads need only the login.
-		$path = isset( $_GET['yuzu_path'] ) && is_string( $_GET['yuzu_path'] ) ? wp_unslash( $_GET['yuzu_path'] ) : '/'; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- routed by the Yuzu core against a fixed list.
+		// phpcs:disable WordPress.Security.NonceVerification.Recommended -- reads only: the Yuzu admin API checks the login (manage_options) on every request and the X-Yuzu-CSRF nonce on every write.
+		$path  = isset( $_GET['yuzu_path'] ) && is_string( $_GET['yuzu_path'] ) ? sanitize_text_field( wp_unslash( $_GET['yuzu_path'] ) ) : '/';
 		$query = array();
-		foreach ( wp_unslash( $_GET ) as $key => $value ) { // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- validated by the Yuzu core per route.
-			if ( ! in_array( $key, array( 'action', 'yuzu_path' ), true ) && is_string( $key ) ) {
-				$query[ $key ] = $value;
+		foreach ( array_keys( $_GET ) as $key ) {
+			if ( ! is_string( $key ) || in_array( $key, array( 'action', 'yuzu_path' ), true ) || ! isset( $_GET[ $key ] ) || ! is_string( $_GET[ $key ] ) ) {
+				continue;
 			}
+			// "url" (the page lookup) is a URL and keeps its percent-encoded characters; the rest are plain text.
+			$query[ sanitize_key( $key ) ] = 'url' === $key ? esc_url_raw( wp_unslash( $_GET[ $key ] ) ) : sanitize_text_field( wp_unslash( $_GET[ $key ] ) );
 		}
 		// phpcs:enable
 		$path = '/' . ltrim( $path, '/' );
@@ -159,7 +173,7 @@ final class Yuzu_AI_Admin {
 				array(
 					'ok'      => false,
 					'error'   => 'server_error',
-					'message' => 'Something went wrong on the server. Try again.',
+					'message' => __( 'Something went wrong on the server. Try again.', 'yuzu-ai' ),
 				)
 			)->withHeader( 'Cache-Control', 'no-store' );
 		}
@@ -237,19 +251,24 @@ final class Yuzu_AI_Admin {
 		$json   = (string) wp_json_encode( $config, JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT );
 		$lang   = substr( (string) get_user_locale(), 0, 2 ) === 'ar' ? 'ar' : 'en';
 
-		$html = '<!DOCTYPE html>' . "\n"
+		// The panel's stylesheet and script go through WordPress's script and style registry and are
+		// printed with it; only these two handles, nothing else WordPress has queued. The config is
+		// a data attribute, so the document has no inline script (its CSP allows none).
+		wp_register_style( 'yuzu-ai-panel', $css, array(), null ); // phpcs:ignore WordPress.WP.EnqueuedResourceParameters.MissingVersion -- the URL carries its own ?v= (hash of the file).
+		wp_register_script( 'yuzu-ai-panel', $js, array(), null, array( 'strategy' => 'defer' ) ); // phpcs:ignore WordPress.WP.EnqueuedResourceParameters.MissingVersion -- the URL carries its own ?v= (hash of the file).
+
+		ob_start();
+		echo '<!DOCTYPE html>' . "\n"
 			. '<html lang="' . esc_attr( $lang ) . '"><head><meta charset="utf-8">'
 			. '<meta name="viewport" content="width=device-width, initial-scale=1">'
 			. '<meta name="robots" content="noindex, nofollow">'
-			. '<title>' . esc_html__( 'Yuzu AI', 'yuzu-ai' ) . '</title>'
-			// phpcs:ignore WordPress.WP.EnqueuedResources.NonEnqueuedStylesheet -- standalone admin shell document (not a WordPress page) with its own CSP, framed by wp-admin; it must load its own stylesheet.
-			. '<link rel="stylesheet" href="' . esc_url( $css ) . '">'
-			. '</head><body>'
-			. '<div id="yuzu-admin"></div>'
-			. '<script type="application/json" id="yuzu-admin-config">' . $json . '</script>'
-			// phpcs:ignore WordPress.WP.EnqueuedResources.NonEnqueuedScript -- standalone admin shell document (not a WordPress page) with its own CSP, framed by wp-admin; it must load its own script.
-			. '<script src="' . esc_url( $js ) . '" defer></script>'
-			. '</body></html>';
+			. '<title>' . esc_html__( 'Yuzu AI', 'yuzu-ai' ) . '</title>';
+		wp_styles()->do_items( array( 'yuzu-ai-panel' ) );
+		echo '</head><body>'
+			. '<div id="yuzu-admin" data-config="' . esc_attr( $json ) . '"></div>';
+		wp_scripts()->do_items( array( 'yuzu-ai-panel' ) );
+		echo '</body></html>';
+		$html = (string) ob_get_clean();
 
 		$origins = array();
 		foreach ( array( plugins_url( '/', YUZU_AI_FILE ), Yuzu_AI_Public::api_base() ) as $url ) {
@@ -454,8 +473,8 @@ final class Yuzu_AI_Admin {
 				. esc_html__( 'Yuzu AI is installed. Open the panel to paste a free AI key and switch the assistant on.', 'yuzu-ai' )
 				. ' <a class="button button-primary" href="' . esc_url( admin_url( 'admin.php?page=' . self::SLUG ) ) . '">' . esc_html__( 'Open Yuzu AI', 'yuzu-ai' ) . '</a></p></div>';
 		}
-		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- only selects a message.
-		if ( isset( $_GET['yuzu_ai_notice'] ) && 'sync' === $_GET['yuzu_ai_notice'] ) {
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- only selects a message, on the plugin's own settings page.
+		if ( $screen && 'yuzu-ai_page_' . self::OPTIONS_SLUG === $screen->id && isset( $_GET['yuzu_ai_notice'] ) && 'sync' === sanitize_key( wp_unslash( $_GET['yuzu_ai_notice'] ) ) ) {
 			echo '<div class="notice notice-success is-dismissible"><p>' . esc_html__( 'Product sync started. It runs in the background in small batches.', 'yuzu-ai' ) . '</p></div>';
 		}
 		if ( $screen && in_array( $screen->id, array( 'yuzu-ai_page_' . self::OPTIONS_SLUG, 'plugins' ), true ) && 'constant' === Yuzu_AI_Plugin::secret_source() ) {

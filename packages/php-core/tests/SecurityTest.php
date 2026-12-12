@@ -173,3 +173,20 @@ T::test('security: mention matching helpers', function () {
     T::false(Store::mentionsPhone('1501234567', '+971501234567'));
     T::false(Store::mentionsPhone('order 2024-05-01 1234567', '+971501234567'));
 });
+
+T::test('security: Request::cleanServer and cleanQuery keep text only', function () {
+    $s = \Yuzu\Http\Request::cleanServer(['HTTP_X' => "a\x00b\r\nc", 'REQUEST_METHOD' => 'POST', 'N' => 5, 'ARR' => ['x'], 7 => 'num', 'BAD' => "\xff\xfe"]);
+    T::same(['HTTP_X' => 'abc', 'REQUEST_METHOD' => 'POST', 'N' => '5', 'BAD' => ''], $s);
+    $q = \Yuzu\Http\Request::cleanQuery(['page' => '2', 'q' => " مرحبا\x07 ", 'url' => '/%D8%A7', 'arr' => ['x'], 'bad key' => 'x']);
+    T::same(['page' => '2', 'q' => 'مرحبا', 'url' => '/%D8%A7'], $q);
+});
+
+T::test('security: WpdbDriver reads the MySQL error number from $wpdb\'s message', function () {
+    $n = static fn (string $m) => \Yuzu\Store\WpdbDriver::errorNumber($m);
+    T::same(1213, $n('Deadlock found when trying to get lock; try restarting transaction'));
+    T::same(1205, $n('Lock wait timeout exceeded; try restarting transaction'));
+    T::same(1062, $n("Duplicate entry 'a' for key 'u'"));
+    T::same(1146, $n("Table 'wp.wp_yuzu_nope' doesn't exist"));
+    T::same(0, $n('You have an error in your SQL syntax'));
+    T::same(0, $n(''));
+});

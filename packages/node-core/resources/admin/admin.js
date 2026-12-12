@@ -646,8 +646,11 @@
 
   var CONFIG = (function () {
     try {
-      var n = document.getElementById('yuzu-admin-config');
-      var c = n ? JSON.parse(n.textContent || '{}') : {};
+      // The config is JSON, either in a data-config attribute on #yuzu-admin (the WordPress
+      // plugin, whose shell has no inline script) or in <script type="application/json">.
+      var attr = ROOT.getAttribute('data-config');
+      var n = attr ? null : document.getElementById('yuzu-admin-config');
+      var c = attr ? JSON.parse(attr) : n ? JSON.parse(n.textContent || '{}') : {};
       return isPlain(c) ? c : {};
     } catch (e) { return {}; }
   })();

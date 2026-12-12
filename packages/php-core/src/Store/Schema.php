@@ -91,7 +91,9 @@ final class Schema
         $time = $mysql ? 'DATETIME' : 'TEXT';
         $text = $mysql ? 'MEDIUMTEXT' : 'TEXT';
         $str = static fn (int $n) => $mysql ? "VARCHAR($n)" : 'TEXT';
-        $end = $mysql ? ' ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci' : '';
+        // On WordPress, the site's own charset and collation ($wpdb->get_charset_collate())
+        $conn = $mysql ? $this->db->connection() : null;
+        $end = !$mysql ? '' : ' ' . ($conn instanceof WpdbDriver ? $conn->tableOptions() : 'ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci');
 
         return match ($version) {
             1 => [

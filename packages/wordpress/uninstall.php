@@ -18,7 +18,7 @@ defined( 'WP_UNINSTALL_PLUGIN' ) || exit;
 function yuzu_ai_uninstall_site(): void {
 	global $wpdb;
 
-	foreach ( array( 'yuzu_ai_daily_cleanup', 'yuzu_ai_weekly_crawl', 'yuzu_ai_crawl_step', 'yuzu_ai_wc_sync_start', 'yuzu_ai_wc_sync_batch', 'yuzu_ai_wc_reindex' ) as $hook ) {
+	foreach ( array( 'yuzu_ai_daily_cleanup', 'yuzu_ai_weekly_crawl', 'yuzu_ai_crawl_step', 'yuzu_ai_wc_sync_start', 'yuzu_ai_wc_sync_batch', 'yuzu_ai_wc_reindex', 'yuzu_ai_store_facts_rebuild' ) as $hook ) {
 		wp_unschedule_hook( $hook );
 	}
 	if ( function_exists( 'as_unschedule_all_actions' ) ) {
@@ -30,7 +30,7 @@ function yuzu_ai_uninstall_site(): void {
 	}
 
 	// Children first (foreign keys).
-	$tables = array( 'feedback', 'terms', 'chunks', 'documents', 'crawl_queue', 'leads', 'messages', 'conversations', 'ai_usage', 'state', 'facts', 'settings', 'meta' );
+	$tables = array( 'feedback', 'terms', 'chunks', 'documents', 'crawl_queue', 'leads', 'messages', 'conversations', 'ai_holds', 'ai_costs', 'ai_budget', 'ai_usage', 'state', 'facts', 'settings', 'meta' );
 	foreach ( $tables as $table ) {
 		$name = $wpdb->prefix . 'yuzu_' . $table;
 		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching,WordPress.DB.DirectDatabaseQuery.SchemaChange,WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- fixed table names.
@@ -40,7 +40,7 @@ function yuzu_ai_uninstall_site(): void {
 	foreach ( array( 'yuzu_ai_db_version', 'yuzu_ai_secret', 'yuzu_ai_seeded', 'yuzu_ai_delete_data', 'yuzu_ai_weekly_crawl', 'yuzu_ai_wc_sync', 'yuzu_ai_cron_crawl' ) as $option ) {
 		delete_option( $option );
 	}
-	foreach ( array( 'yuzu_ai_policy_text', 'yuzu_ai_activated', 'yuzu_ai_upgrading' ) as $transient ) {
+	foreach ( array( 'yuzu_ai_policy_text', 'yuzu_ai_activated', 'yuzu_ai_upgrading', 'yuzu_ai_order_tracking_page' ) as $transient ) {
 		delete_transient( $transient );
 	}
 	delete_post_meta_by_key( '_yuzu_ai_indexed_url' );

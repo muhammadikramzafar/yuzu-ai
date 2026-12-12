@@ -4,7 +4,7 @@ Tags: ai chatbot, chat, arabic, woocommerce, whatsapp
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 0.3.0
+Stable tag: 0.3.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -57,13 +57,17 @@ Yes. The chat API sends no-store headers and tells WP Super Cache, W3 Total Cach
 
 Published products that your shop shows: not hidden from the catalog, not private, not password-protected, and not out of stock if your shop hides out-of-stock items. Use **Yuzu AI → Plugin settings → Sync products now** after bulk changes.
 
+= My site is behind Cloudflare or another proxy. Does the rate limit still work? =
+
+The chat limits (questions per visitor per hour and per day) count by IP address, and WordPress sees the proxy's address unless the proxy passes the visitor's own. Behind Cloudflare, either restore the visitor IP on the server (for example with Cloudflare's mod_remoteip setup) or return it through the `yuzu_ai_client_ip` filter, e.g. from `$_SERVER['HTTP_CF_CONNECTING_IP']`. Do this only if your server can't be reached around the proxy, as the header could otherwise be forged.
+
 = What happens when I delete the plugin? =
 
 Your data stays, so you can reinstall without losing anything — unless you tick "Also delete all Yuzu data" in Yuzu AI → Plugin settings first.
 
 = Can developers change things? =
 
-Filters: `yuzu_ai_http_reject_unsafe_urls`, `yuzu_ai_config` (settings fixed in code; shown read-only in the panel), `yuzu_ai_keys`, `yuzu_ai_show_widget`, `yuzu_ai_index_product`, `yuzu_ai_product_document`, `yuzu_ai_crawler_options`, `yuzu_ai_client_ip`, `yuzu_ai_capability`, `yuzu_ai_store_fact_pages`. Action: `yuzu_ai_new_lead`. WP-CLI: `wp yuzu status|install|sync-products|crawl|cleanup`.
+Filters: `yuzu_ai_http_reject_unsafe_urls`, `yuzu_ai_config` (settings fixed in code; shown read-only in the panel), `yuzu_ai_keys`, `yuzu_ai_show_widget`, `yuzu_ai_index_product`, `yuzu_ai_product_document`, `yuzu_ai_crawler_options`, `yuzu_ai_client_ip`, `yuzu_ai_capability`, `yuzu_ai_store_fact_pages`, `yuzu_ai_store_facts`, `yuzu_ai_visitor_country`, `yuzu_ai_initial_settings`, `yuzu_ai_lock_site_url`. Action: `yuzu_ai_new_lead`. WP-CLI: `wp yuzu status|install|sync-products|crawl|cleanup`.
 
 == External services ==
 
@@ -71,7 +75,7 @@ Yuzu AI contacts the services below, and only these. **The plugin itself never "
 
 = AI providers (the chat answers) =
 
-What is sent, and when: when a visitor sends a chat message, the plugin sends that message, the most recent turns of that conversation, and facts about your site (your business name and description, matching excerpts of your own pages, WooCommerce product data such as name, price and stock, your opening hours and the rules set in the panel) to the AI provider that writes the reply. The same kind of request, with a short test text, is sent when you press **Test** on a key, and a model list is requested from the provider (no visitor data) when you refresh models. Nothing is sent to a provider until the owner adds that provider's API key in the panel (Yuzu AI > AI keys); the free tiers are used first, and paid models only when the owner turns them on. Visitor IP addresses and cookies are not sent. Each provider's own terms and privacy policy apply to the data it receives; its data note below comes from Yuzu's provider list (spec/providers.json, checked 7 Dec 2026).
+What is sent, and when: when a visitor sends a chat message, the plugin sends that message, the most recent turns of that conversation, and facts about your site (your business name and description, matching excerpts of your own pages, WooCommerce product data such as name, price and stock, your opening hours and the rules set in the panel) to the AI provider that writes the reply. The same kind of request, with a short test text, is sent when you press **Test** on a key, and a model list is requested from the provider (no visitor data) when you refresh models. Nothing is sent to a provider until the owner adds that provider's API key in the panel (Yuzu AI > AI keys); the free tiers are used first, and paid models only when the owner turns them on. Visitor IP addresses and cookies are not sent. Each provider's own terms and privacy policy apply to the data it receives; its data note below comes from Yuzu's provider list (core/resources/providers.json in the plugin, checked 7 Dec 2026).
 
 Free-tier providers (a free key is enough):
 
@@ -87,17 +91,19 @@ Paid providers (only when the owner adds a key and allows paid models):
 * Anthropic Claude (api.anthropic.com): [terms](https://www.anthropic.com/legal/commercial-terms), [privacy](https://www.anthropic.com/legal/privacy). Not used for training by default.
 * Mistral (api.mistral.ai): [terms and privacy](https://mistral.ai/terms). Pay-as-you-go data may be used to train models unless you opt out in Mistral's console.
 * DeepSeek (api.deepseek.com): [terms](https://cdn.deepseek.com/policies/en-US/deepseek-terms-of-use.html), [privacy](https://cdn.deepseek.com/policies/en-US/deepseek-privacy-policy.html). Data is processed and stored in China.
-* xAI Grok (api.x.ai): [terms](https://x.ai/legal/terms-of-service-enterprise), [privacy](https://x.ai/legal/privacy-policy) (both links unverified: the site refused an automated check).
+* xAI Grok (api.x.ai): [terms](https://x.ai/legal/terms-of-service-enterprise), [privacy](https://x.ai/legal/privacy-policy).
 * Cerebras (api.cerebras.ai): [terms](https://www.cerebras.ai/terms-of-service), [privacy](https://www.cerebras.ai/privacy-policy).
 * Together AI (api.together.xyz): [terms](https://www.together.ai/terms-of-service), [privacy](https://www.together.ai/privacy).
 * Fireworks AI (api.fireworks.ai): [terms](https://fireworks.ai/terms-of-service), [privacy](https://fireworks.ai/privacy-policy).
-* Perplexity (api.perplexity.ai): [terms](https://www.perplexity.ai/hub/legal/perplexity-api-terms-of-service), privacy: [https://www.perplexity.ai/hub/legal/privacy-policy](https://www.perplexity.ai/hub/legal/privacy-policy) (both links unverified: the site did not answer an automated check).
+* Perplexity (api.perplexity.ai): [terms](https://www.perplexity.ai/hub/legal/perplexity-api-terms-of-service), [privacy](https://www.perplexity.ai/hub/legal/privacy-policy).
 * Cohere (api.cohere.ai): [terms and data usage](https://cohere.com/data-usage-policy), [privacy](https://cohere.com/privacy).
-* Alibaba Cloud Qwen (dashscope-intl.aliyuncs.com): [data retention policy](https://www.alibabacloud.com/help/en/model-studio/data-retention-policy), privacy: [https://www.alibabacloud.com/help/en/legal/latest/alibaba-cloud-international-website-privacy-policy](https://www.alibabacloud.com/help/en/legal/latest/alibaba-cloud-international-website-privacy-policy) (privacy link unverified). Data is stored in Singapore; a Global deployment may process it in mainland China.
+* Alibaba Cloud Qwen (dashscope-intl.aliyuncs.com): [data retention policy](https://www.alibabacloud.com/help/en/model-studio/data-retention-policy), [privacy](https://www.alibabacloud.com/help/en/legal/latest/alibaba-cloud-international-website-privacy-policy). Data is stored in Singapore; a Global deployment may process it in mainland China.
 * Moonshot AI Kimi (api.moonshot.ai): [terms](https://platform.kimi.ai/docs/agreement/modeluse.md), [privacy](https://platform.kimi.ai/docs/agreement/userprivacy). Content may be used to improve Moonshot's services under the default terms.
-* Hugging Face Inference Providers (router.huggingface.co): [terms](https://huggingface.co/terms-of-service), privacy: [https://huggingface.co/privacy](https://huggingface.co/privacy) (both links unverified: the site did not answer an automated check). Requests are routed to third-party inference providers whose own policies apply.
-* Azure OpenAI (the endpoint you enter, *.openai.azure.com): [data and privacy](https://learn.microsoft.com/legal/cognitive-services/openai/data-privacy), [Microsoft privacy statement](https://privacy.microsoft.com/privacystatement) (statement link unverified). Runs in the Azure region you chose.
+* Hugging Face Inference Providers (router.huggingface.co): [terms](https://huggingface.co/terms-of-service), [privacy](https://huggingface.co/privacy). Requests are routed to third-party inference providers whose own policies apply.
+* Azure OpenAI (the endpoint you enter, *.openai.azure.com): [data and privacy](https://learn.microsoft.com/legal/cognitive-services/openai/data-privacy), [Microsoft privacy statement](https://privacy.microsoft.com/privacystatement). Runs in the Azure region you chose.
 * Custom endpoint: any OpenAI-compatible address the owner types in (for example a model on their own server). The data goes wherever the owner points it, so that service's own terms apply. Private and local addresses are refused unless the owner allows them in code.
+
+The panel shows `https://llm.example.com/v1/` (custom endpoint) and `https://my-resource.openai.azure.com` (Azure OpenAI) only as grey placeholder examples in empty fields. They are not services: the plugin never contacts them.
 
 Gemini note: Google's terms do not allow the Gemini free tier for apps used by people in the EEA, the UK or Switzerland. On the free plan Yuzu therefore asks Gemini only for visitors whose country is known and outside those regions. The country is read for that one request (from a source the site owner provides through the `yuzu_ai_visitor_country` filter, such as Cloudflare's country header), is used only to choose the provider, is not stored and is not sent to any AI provider. Without a known country, Gemini's free tier is skipped.
 
@@ -127,6 +133,13 @@ If the owner enters a webhook address (in the Yuzu panel, under the lead setting
 6. The AI mode screen, where you choose free or paid AI.
 
 == Changelog ==
+
+= 0.3.1 =
+* Changes from the WordPress.org review: every request value (headers, method, IP address, query and JSON body) is unslashed and sanitized with WordPress functions before use; the admin panel's script and style are enqueued only on its own screen, with no inline script; tables use the site's own character set and collation; database errors are read without touching the database handle.
+* Uninstall removes everything it should when "Also delete all Yuzu data" is ticked.
+* The chat rate limit now counts in one database step, so requests arriving together can't pass it together.
+* Chat window: Yuzu logo on the header and the chat button, the page dims behind the open chat, and on phones the chat opens as a full sheet.
+* Readme: a FAQ on rate limits behind Cloudflare or another proxy, and the full list of filters.
 
 = 0.3.0 =
 * Fixed: an admin search for a chat by its short code (for example YZZF for YZ-YZZF) now finds codes that start with YZ.

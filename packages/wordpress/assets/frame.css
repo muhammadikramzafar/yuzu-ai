@@ -1,0 +1,11 @@
+/* Yuzu AI: the panel page (wp-admin/admin.php?page=yuzu-ai). Loaded only on that screen;
+   every rule is scoped to it through the screen's body class. */
+.toplevel_page_yuzu-ai #wpcontent { padding-left: 0; }
+.toplevel_page_yuzu-ai #wpbody-content { padding-bottom: 0; }
+.toplevel_page_yuzu-ai #wpfooter { display: none; }
+.toplevel_page_yuzu-ai .yuzu-ai-wrap { margin: 0; }
+.toplevel_page_yuzu-ai .yuzu-ai-wrap .notice { margin: 12px 20px; }
+#yuzu-ai-frame { display: block; width: 100%; height: calc(100vh - 32px); border: 0; background: #0b0d10; }
+@media (max-width: 782px) {
+	#yuzu-ai-frame { height: calc(100vh - 46px); }
+}

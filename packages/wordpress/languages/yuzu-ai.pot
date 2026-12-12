@@ -1,21 +1,21 @@
 # Copyright (C) Muhammad Ikram Zafar
-# This file is distributed under the MIT license.
+# This file is distributed under the same license as the Yuzu AI plugin (GPLv2 or later).
 msgid ""
 msgstr ""
-"Project-Id-Version: Yuzu AI 0.3.0\n"
+"Project-Id-Version: Yuzu AI 0.3.1\n"
 "Report-Msgid-Bugs-To: https://muhammadikram.dev\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-10 07:46+0000\n"
+"POT-Creation-Date: 2026-12-12 11:49+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: tools/make-pot.php\n"
 "X-Domain: yuzu-ai\n"
 
 #. Name of the plugin
-#: includes/class-yuzu-ai-admin.php:79 includes/class-yuzu-ai-admin.php:80 includes/class-yuzu-ai-admin.php:87 includes/class-yuzu-ai-admin.php:123 includes/class-yuzu-ai-admin.php:244 includes/class-yuzu-ai-admin.php:476 includes/class-yuzu-ai-plugin.php:248
+#: includes/class-yuzu-ai-admin.php:83 includes/class-yuzu-ai-admin.php:84 includes/class-yuzu-ai-admin.php:91 includes/class-yuzu-ai-admin.php:137 includes/class-yuzu-ai-admin.php:265 includes/class-yuzu-ai-admin.php:495 includes/class-yuzu-ai-plugin.php:248
 msgid "Yuzu AI"
 msgstr ""
 
@@ -35,158 +35,162 @@ msgstr ""
 msgid "https://muhammadikram.dev"
 msgstr ""
 
-#: includes/class-yuzu-ai-admin.php:87 includes/class-yuzu-ai-privacy.php:199
+#: includes/class-yuzu-ai-admin.php:91 includes/class-yuzu-ai-privacy.php:207
 msgid "Assistant"
 msgstr ""
 
-#: includes/class-yuzu-ai-admin.php:88 includes/class-yuzu-ai-admin.php:343
+#: includes/class-yuzu-ai-admin.php:92 includes/class-yuzu-ai-admin.php:362
 msgid "Yuzu AI plugin settings"
 msgstr ""
 
-#: includes/class-yuzu-ai-admin.php:88
+#: includes/class-yuzu-ai-admin.php:92
 msgid "Plugin settings"
 msgstr ""
 
-#: includes/class-yuzu-ai-admin.php:120 includes/class-yuzu-ai-admin.php:211 includes/class-yuzu-ai-admin.php:329
+#: includes/class-yuzu-ai-admin.php:134 includes/class-yuzu-ai-admin.php:225 includes/class-yuzu-ai-admin.php:348
 msgid "Sorry, you are not allowed to access this page."
 msgstr ""
 
-#: includes/class-yuzu-ai-admin.php:124
+#: includes/class-yuzu-ai-admin.php:138
 msgid "Yuzu AI panel"
 msgstr ""
 
-#: includes/class-yuzu-ai-admin.php:345
-msgid "The assistant itself (AI keys, texts, knowledge, leads) is set up in the panel."
-msgstr ""
-
-#: includes/class-yuzu-ai-admin.php:346
-msgid "Open the Yuzu panel"
-msgstr ""
-
-#: includes/class-yuzu-ai-admin.php:353 includes/class-yuzu-ai-cron.php:73
-msgid "Site crawl"
-msgstr ""
-
-#: includes/class-yuzu-ai-admin.php:356
-msgid "Read the site again every week, so answers follow new and changed pages"
-msgstr ""
-
-#: includes/class-yuzu-ai-admin.php:357
-msgid "Runs with WP-Cron in short steps. You can also start a crawl any time in the panel (Knowledge → Pages)."
-msgstr ""
-
-#: includes/class-yuzu-ai-admin.php:361
-msgid "When the plugin is deleted"
+#: includes/class-yuzu-ai-admin.php:176
+msgid "Something went wrong on the server. Try again."
 msgstr ""
 
 #: includes/class-yuzu-ai-admin.php:364
-msgid "Also delete all Yuzu data: settings, saved AI keys, chats, leads and the search index"
+msgid "The assistant itself (AI keys, texts, knowledge, leads) is set up in the panel."
 msgstr ""
 
 #: includes/class-yuzu-ai-admin.php:365
+msgid "Open the Yuzu panel"
+msgstr ""
+
+#: includes/class-yuzu-ai-admin.php:372 includes/class-yuzu-ai-cron.php:73
+msgid "Site crawl"
+msgstr ""
+
+#: includes/class-yuzu-ai-admin.php:375
+msgid "Read the site again every week, so answers follow new and changed pages"
+msgstr ""
+
+#: includes/class-yuzu-ai-admin.php:376
+msgid "Runs with WP-Cron in short steps. You can also start a crawl any time in the panel (Knowledge → Pages)."
+msgstr ""
+
+#: includes/class-yuzu-ai-admin.php:380
+msgid "When the plugin is deleted"
+msgstr ""
+
+#: includes/class-yuzu-ai-admin.php:383
+msgid "Also delete all Yuzu data: settings, saved AI keys, chats, leads and the search index"
+msgstr ""
+
+#: includes/class-yuzu-ai-admin.php:384
 msgid "Off: deleting the plugin keeps the data, so you can install it again without losing anything."
 msgstr ""
 
-#: includes/class-yuzu-ai-admin.php:373
+#: includes/class-yuzu-ai-admin.php:392
 msgid "WooCommerce products"
 msgstr ""
 
 #. translators: %d: number of products indexed so far.
-#: includes/class-yuzu-ai-admin.php:378
+#: includes/class-yuzu-ai-admin.php:397
 #, php-format
 msgid "Updating the product index… %d products so far."
 msgstr ""
 
 #. translators: 1: number of products, 2: date and time.
-#: includes/class-yuzu-ai-admin.php:381
+#: includes/class-yuzu-ai-admin.php:400
 #, php-format
 msgid "%1$d products indexed, last full update %2$s."
 msgstr ""
 
-#: includes/class-yuzu-ai-admin.php:383
+#: includes/class-yuzu-ai-admin.php:402
 msgid "Products have not been indexed yet."
 msgstr ""
 
-#: includes/class-yuzu-ai-admin.php:387
+#: includes/class-yuzu-ai-admin.php:406
 msgid "Published products the shop shows (not hidden, private or password-protected) are kept in the assistant’s search index: price, sale price, stock, categories, attributes and descriptions. Changes are picked up when a product is saved."
 msgstr ""
 
-#: includes/class-yuzu-ai-admin.php:391
+#: includes/class-yuzu-ai-admin.php:410
 msgid "Sync products now"
 msgstr ""
 
-#: includes/class-yuzu-ai-admin.php:395
+#: includes/class-yuzu-ai-admin.php:414
 msgid "Where Yuzu keeps its data"
 msgstr ""
 
-#: includes/class-yuzu-ai-admin.php:398
+#: includes/class-yuzu-ai-admin.php:417
 msgid "Database tables"
 msgstr ""
 
-#: includes/class-yuzu-ai-admin.php:398
+#: includes/class-yuzu-ai-admin.php:417
 msgid "in this site’s WordPress database"
 msgstr ""
 
-#: includes/class-yuzu-ai-admin.php:399
+#: includes/class-yuzu-ai-admin.php:418
 msgid "Encryption secret"
 msgstr ""
 
-#: includes/class-yuzu-ai-admin.php:402
+#: includes/class-yuzu-ai-admin.php:421
 msgid "YUZU_SECRET in wp-config.php"
 msgstr ""
 
-#: includes/class-yuzu-ai-admin.php:404
+#: includes/class-yuzu-ai-admin.php:423
 msgid "Stored in the WordPress options table (yuzu_ai_secret). For extra safety, copy it into wp-config.php as YUZU_SECRET — see the installation guide."
 msgstr ""
 
-#: includes/class-yuzu-ai-admin.php:408
+#: includes/class-yuzu-ai-admin.php:427
 msgid "Chat API"
 msgstr ""
 
-#: includes/class-yuzu-ai-admin.php:410
+#: includes/class-yuzu-ai-admin.php:429
 msgid "Search index"
 msgstr ""
 
 #. translators: 1: number of pages, 2: number of passages.
-#: includes/class-yuzu-ai-admin.php:413
+#: includes/class-yuzu-ai-admin.php:432
 #, php-format
 msgid "%1$d pages and products, %2$d passages"
 msgstr ""
 
-#: includes/class-yuzu-ai-admin.php:417
+#: includes/class-yuzu-ai-admin.php:436
 msgid "Scheduled jobs"
 msgstr ""
 
-#: includes/class-yuzu-ai-admin.php:420
+#: includes/class-yuzu-ai-admin.php:439
 msgid "not scheduled"
 msgstr ""
 
-#: includes/class-yuzu-ai-admin.php:435
+#: includes/class-yuzu-ai-admin.php:454
 msgid "Sorry, you are not allowed to do that."
 msgstr ""
 
-#: includes/class-yuzu-ai-admin.php:454
+#: includes/class-yuzu-ai-admin.php:473
 msgid "Yuzu AI is installed. Open the panel to paste a free AI key and switch the assistant on."
 msgstr ""
 
-#: includes/class-yuzu-ai-admin.php:455
+#: includes/class-yuzu-ai-admin.php:474
 msgid "Open Yuzu AI"
 msgstr ""
 
-#: includes/class-yuzu-ai-admin.php:459
+#: includes/class-yuzu-ai-admin.php:478
 msgid "Product sync started. It runs in the background in small batches."
 msgstr ""
 
-#: includes/class-yuzu-ai-admin.php:464
+#: includes/class-yuzu-ai-admin.php:483
 msgid "Yuzu AI: YUZU_SECRET in wp-config.php differs from the secret the plugin created before. Saved AI keys and leads encrypted with the old secret can no longer be read. Use the old value (option yuzu_ai_secret) as YUZU_SECRET, or paste the keys again."
 msgstr ""
 
-#: includes/class-yuzu-ai-admin.php:496
+#: includes/class-yuzu-ai-admin.php:515
 msgid "Yuzu AI could not read its data. Check the PHP error log."
 msgstr ""
 
 #. translators: %d: number of new leads.
-#: includes/class-yuzu-ai-admin.php:501
+#: includes/class-yuzu-ai-admin.php:520
 #, php-format
 msgid "%d new lead"
 msgid_plural "%d new leads"
@@ -194,30 +198,30 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: number of chats.
-#: includes/class-yuzu-ai-admin.php:504
+#: includes/class-yuzu-ai-admin.php:523
 #, php-format
 msgid "%d chat in the last 7 days"
 msgid_plural "%d chats in the last 7 days"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/class-yuzu-ai-admin.php:505
+#: includes/class-yuzu-ai-admin.php:524
 msgid "Open leads"
 msgstr ""
 
-#: includes/class-yuzu-ai-admin.php:516
+#: includes/class-yuzu-ai-admin.php:535
 msgid "Open panel"
 msgstr ""
 
-#: includes/class-yuzu-ai-admin.php:517
+#: includes/class-yuzu-ai-admin.php:536
 msgid "Settings"
 msgstr ""
 
-#: includes/class-yuzu-ai-admin.php:532
+#: includes/class-yuzu-ai-admin.php:551
 msgid "Documentation"
 msgstr ""
 
-#: includes/class-yuzu-ai-admin.php:533
+#: includes/class-yuzu-ai-admin.php:552
 msgid "Support"
 msgstr ""
 
@@ -229,93 +233,97 @@ msgstr ""
 msgid "Yuzu AI could not create its database tables. Check that the database user may CREATE and ALTER tables, then try again."
 msgstr ""
 
-#: includes/class-yuzu-ai-privacy.php:92
+#: includes/class-yuzu-ai-privacy.php:100
 msgid "Yuzu AI adds a chat assistant to this site. This text is generated from your Yuzu settings (retention days, AI services in use); the Yuzu panel’s Privacy page always has the current version."
 msgstr ""
 
-#: includes/class-yuzu-ai-privacy.php:93
+#: includes/class-yuzu-ai-privacy.php:101
 msgid "Suggested text:"
 msgstr ""
 
-#: includes/class-yuzu-ai-privacy.php:96
+#: includes/class-yuzu-ai-privacy.php:104
 msgid "Yuzu AI chat assistant"
 msgstr ""
 
-#: includes/class-yuzu-ai-privacy.php:108 includes/class-yuzu-ai-privacy.php:121
+#: includes/class-yuzu-ai-privacy.php:116 includes/class-yuzu-ai-privacy.php:129
 msgid "Yuzu AI chats and leads"
 msgstr ""
 
-#: includes/class-yuzu-ai-privacy.php:150 includes/class-yuzu-ai-privacy.php:209
+#: includes/class-yuzu-ai-privacy.php:158 includes/class-yuzu-ai-privacy.php:217
 msgid "Reference"
 msgstr ""
 
-#: includes/class-yuzu-ai-privacy.php:154
+#: includes/class-yuzu-ai-privacy.php:162
 msgid "Date"
 msgstr ""
 
-#: includes/class-yuzu-ai-privacy.php:158
+#: includes/class-yuzu-ai-privacy.php:166
 msgid "Name"
 msgstr ""
 
-#: includes/class-yuzu-ai-privacy.php:162
+#: includes/class-yuzu-ai-privacy.php:170
 msgid "Phone"
 msgstr ""
 
-#: includes/class-yuzu-ai-privacy.php:166
+#: includes/class-yuzu-ai-privacy.php:174
 msgid "Email"
 msgstr ""
 
-#: includes/class-yuzu-ai-privacy.php:170
+#: includes/class-yuzu-ai-privacy.php:178
 msgid "Message"
 msgstr ""
 
-#: includes/class-yuzu-ai-privacy.php:174
+#: includes/class-yuzu-ai-privacy.php:182
 msgid "Page"
 msgstr ""
 
-#: includes/class-yuzu-ai-privacy.php:178
+#: includes/class-yuzu-ai-privacy.php:186
 msgid "Consent given"
 msgstr ""
 
-#: includes/class-yuzu-ai-privacy.php:190
+#: includes/class-yuzu-ai-privacy.php:198
 msgid "Yuzu AI leads"
 msgstr ""
 
-#: includes/class-yuzu-ai-privacy.php:191
+#: includes/class-yuzu-ai-privacy.php:199
 msgid "Contact requests left in the chat assistant."
 msgstr ""
 
-#: includes/class-yuzu-ai-privacy.php:199
+#: includes/class-yuzu-ai-privacy.php:207
 msgid "Visitor"
 msgstr ""
 
-#: includes/class-yuzu-ai-privacy.php:204
+#: includes/class-yuzu-ai-privacy.php:212
 msgid "Yuzu AI chats"
 msgstr ""
 
-#: includes/class-yuzu-ai-privacy.php:205
+#: includes/class-yuzu-ai-privacy.php:213
 msgid "Conversations with the chat assistant."
 msgstr ""
 
-#: includes/class-yuzu-ai-privacy.php:213
+#: includes/class-yuzu-ai-privacy.php:221
 msgid "Started"
 msgstr ""
 
-#: includes/class-yuzu-ai-privacy.php:217
+#: includes/class-yuzu-ai-privacy.php:225
 msgid "Messages"
 msgstr ""
 
-#: includes/class-yuzu-ai-privacy.php:253
+#: includes/class-yuzu-ai-privacy.php:261
 msgid "Yuzu AI data could not be erased (database error). Try again, or use the Privacy page in the Yuzu panel."
 msgstr ""
 
 #. translators: %d: number of chats
-#: includes/class-yuzu-ai-privacy.php:263
+#: includes/class-yuzu-ai-privacy.php:271
 #, php-format
 msgid "%d other Yuzu AI chat mentions this e-mail address but is not linked to this person, so it was kept. Review it on the Privacy page in the Yuzu panel and delete it there if it is theirs."
 msgid_plural "%d other Yuzu AI chats mention this e-mail address but are not linked to this person, so they were kept. Review them on the Privacy page in the Yuzu panel and delete them there if they are theirs."
 msgstr[0] ""
 msgstr[1] ""
+
+#: includes/class-yuzu-ai-public.php:85
+msgid "Something went wrong. Please try again later."
+msgstr ""
 
 #. translators: %s: the PHP version the server runs.
 #: yuzu-ai.php:40

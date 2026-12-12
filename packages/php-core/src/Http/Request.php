@@ -30,38 +30,95 @@ final class Request
     /**
      * From PHP globals. $basePath is the URL prefix Yuzu is mounted under, e.g. "/yuzu".
      * The IP is REMOTE_ADDR: behind a proxy/CDN the host must pass the real client IP itself.
+     *
+     * Every value is checked here before use: the method against a fixed list, header values
+     * and query strings stripped of control characters (and of anything but text), the IP with
+     * FILTER_VALIDATE_IP. The body is JSON; the API decodes it and validates each field it reads.
+     * (The WordPress plugin does not use this method: it builds the request from WordPress's own
+     * sanitized input, see Yuzu_AI_Http::request().)
      */
     public static function fromGlobals(string $basePath = ''): self
     {
-        // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized, WordPress.Security.ValidatedSanitizedInput.MissingUnslash, WordPress.WP.AlternativeFunctions.parse_url_parse_url -- framework-free core, also runs outside WordPress (no wp_unslash, sanitize_text_field or wp_parse_url); only the URL path is taken and it is normalised below
-        $uri = (string) parse_url((string) ($_SERVER['REQUEST_URI'] ?? '/'), PHP_URL_PATH);
+        $server = self::cleanServer($_SERVER); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- sanitized by cleanServer() (framework-free core: no WordPress functions)
+        // phpcs:ignore WordPress.WP.AlternativeFunctions.parse_url_parse_url -- framework-free core
+        $uri = (string) parse_url($server['REQUEST_URI'] ?? '/', PHP_URL_PATH);
         $base = rtrim($basePath, '/');
         if ($base !== '' && str_starts_with($uri, $base)) {
             $uri = substr($uri, strlen($base));
         }
         $headers = [];
-        foreach ($_SERVER as $k => $v) {
+        foreach ($server as $k => $v) {
             if (str_starts_with($k, 'HTTP_')) {
-                $headers[strtolower(str_replace('_', '-', substr($k, 5)))] = (string) $v;
+                $headers[strtolower(str_replace('_', '-', substr($k, 5)))] = $v;
             }
         }
-        if (isset($_SERVER['CONTENT_TYPE'])) {
-            // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized, WordPress.Security.ValidatedSanitizedInput.MissingUnslash -- framework-free core, also runs outside WordPress (no wp_unslash/sanitize_text_field); the value is cast and validated by the router
-            $headers['content-type'] = (string) $_SERVER['CONTENT_TYPE'];
+        if (isset($server['CONTENT_TYPE'])) {
+            $headers['content-type'] = $server['CONTENT_TYPE'];
         }
+        $method = strtoupper($server['REQUEST_METHOD'] ?? 'GET');
+        if (!in_array($method, ['GET', 'HEAD', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'], true)) {
+            $method = 'GET';
+        }
+        $ip = $server['REMOTE_ADDR'] ?? '';
+        if (filter_var($ip, FILTER_VALIDATE_IP) === false) {
+            $ip = '0.0.0.0';
+        }
+        $https = isset($server['HTTPS']) && $server['HTTPS'] !== '' && strtolower($server['HTTPS']) !== 'off';
+
         return new self(
-            // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized, WordPress.Security.ValidatedSanitizedInput.MissingUnslash -- framework-free core, also runs outside WordPress (no wp_unslash/sanitize_text_field); the value is cast and validated by the router
-            strtoupper((string) ($_SERVER['REQUEST_METHOD'] ?? 'GET')),
+            $method,
             '/' . ltrim($uri, '/'),
             $headers,
-            (string) file_get_contents('php://input', false, null, 0, 65536),
-            // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized, WordPress.Security.ValidatedSanitizedInput.MissingUnslash -- framework-free core, also runs outside WordPress (no wp_unslash/sanitize_text_field); the value is cast and validated by the router
-            (string) ($_SERVER['REMOTE_ADDR'] ?? '0.0.0.0'),
-            // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- public read-only/stateless chat API without a WordPress session; the query string is only parsed, state changes are protected elsewhere
-            $_GET,
-            // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized, WordPress.Security.ValidatedSanitizedInput.MissingUnslash -- framework-free core, also runs outside WordPress (no wp_unslash/sanitize_text_field); the value is cast and validated by the router
-            !empty($_SERVER['HTTPS']) && strtolower((string) $_SERVER['HTTPS']) !== 'off',
+            in_array($method, ['GET', 'HEAD', 'OPTIONS'], true) ? '' : (string) file_get_contents('php://input', false, null, 0, 65536),
+            $ip,
+            self::cleanQuery($_GET), // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only parameters, sanitized by cleanQuery(); writes are checked by the API (CSRF token)
+            $https,
         );
+    }
+
+    /**
+     * $_SERVER with string keys and scalar values only, each value as valid UTF-8 text without
+     * control characters, at most 8 KB.
+     *
+     * @param array<mixed> $server
+     * @return array<string, string>
+     */
+    public static function cleanServer(array $server): array
+    {
+        $clean = [];
+        foreach ($server as $k => $v) {
+            if (is_string($k) && is_scalar($v)) {
+                $clean[$k] = self::cleanText((string) $v, 8192);
+            }
+        }
+        return $clean;
+    }
+
+    /**
+     * Query parameters: names of letters, digits, "_" and "-", string values only, each as
+     * valid UTF-8 text without control characters, at most 2 KB.
+     *
+     * @param array<mixed> $query
+     * @return array<string, string>
+     */
+    public static function cleanQuery(array $query): array
+    {
+        $clean = [];
+        foreach ($query as $k => $v) {
+            if (is_string($k) && preg_match('/^[A-Za-z0-9_-]{1,64}$/', $k) && is_string($v)) {
+                $clean[$k] = self::cleanText($v, 2048);
+            }
+        }
+        return $clean;
+    }
+
+    private static function cleanText(string $s, int $max): string
+    {
+        if (!mb_check_encoding($s, 'UTF-8')) {
+            return '';
+        }
+        $s = (string) preg_replace('/\p{C}+/u', '', $s);
+        return mb_substr(trim($s), 0, $max);
     }
 
     public function header(string $name): ?string

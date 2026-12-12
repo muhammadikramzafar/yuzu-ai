@@ -285,7 +285,7 @@ function po(string $s): string
 function render(array $entries, string $name, string $version, string $date): string
 {
     $o = "# Copyright (C) Muhammad Ikram Zafar\n"
-        . "# This file is distributed under the MIT license.\n"
+        . "# This file is distributed under the same license as the Yuzu AI plugin (GPLv2 or later).\n"
         . "msgid \"\"\n"
         . "msgstr \"\"\n"
         . po("Project-Id-Version: $name $version\n") . "\n"

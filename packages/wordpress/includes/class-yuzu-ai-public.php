@@ -79,7 +79,13 @@ final class Yuzu_AI_Public {
 
 		$yuzu = Yuzu_AI_Plugin::try_yuzu();
 		if ( null === $yuzu ) {
-			Yuzu_AI_Http::send( \Yuzu\Http\Response::json( 500, array( 'ok' => false, 'error' => 'server_error', 'message' => 'Something went wrong. Please try again later.', 'links' => array() ) )->withHeader( 'Cache-Control', 'no-store' ) );
+			$body = array(
+				'ok'      => false,
+				'error'   => 'server_error',
+				'message' => __( 'Something went wrong. Please try again later.', 'yuzu-ai' ),
+				'links'   => array(),
+			);
+			Yuzu_AI_Http::send( \Yuzu\Http\Response::json( 500, $body )->withHeader( 'Cache-Control', 'no-store' ) );
 		}
 		Yuzu_AI_Http::send( $yuzu->api()->handle( Yuzu_AI_Http::request( $path, array() ) ) );
 	}

@@ -35,7 +35,7 @@ final class Yuzu_AI_Plugin {
 	const WEEKLY_CRAWL_OPTION = 'yuzu_ai_weekly_crawl';
 
 	/** The Yuzu tables (Schema), children first: used by uninstall. */
-	const TABLES = array( 'feedback', 'terms', 'chunks', 'documents', 'crawl_queue', 'leads', 'messages', 'conversations', 'ai_usage', 'state', 'facts', 'settings', 'meta' );
+	const TABLES = array( 'feedback', 'terms', 'chunks', 'documents', 'crawl_queue', 'leads', 'messages', 'conversations', 'ai_holds', 'ai_costs', 'ai_budget', 'ai_usage', 'state', 'facts', 'settings', 'meta' );
 
 	/** @var Yuzu|null */
 	private static $yuzu = null;
@@ -271,6 +271,7 @@ final class Yuzu_AI_Plugin {
 		$yuzu = self::yuzu();
 		$yuzu->install();
 		self::seed_defaults();
+		self::branding_opt_in();
 		update_option( self::DB_VERSION_OPTION, self::db_version(), true );
 		if ( false === get_option( self::WEEKLY_CRAWL_OPTION ) ) {
 			add_option( self::WEEKLY_CRAWL_OPTION, '1', '', true );
@@ -416,6 +417,20 @@ final class Yuzu_AI_Plugin {
 			}
 		}
 		update_option( self::SEEDED_OPTION, gmdate( 'c' ), false );
+	}
+
+	/**
+	 * WordPress.org guideline 10: the "Powered by Yuzu AI" line shows only when the owner turns it
+	 * on. The core's own default is on (other hosts), so on WordPress an explicit "off" is saved
+	 * whenever the owner has not chosen yet. Runs on every install and upgrade, so sites set up
+	 * by an earlier version, before this setting was seeded, get it too. A value the owner saved
+	 * in the panel, or one set in code through yuzu_ai_config, is left alone.
+	 */
+	public static function branding_opt_in(): void {
+		$yuzu = self::yuzu();
+		if ( null === $yuzu->store()->setting( 'assistant.branding' ) && ! $yuzu->settings()->hostSets( 'assistant.branding' ) ) {
+			$yuzu->settings()->save( 'assistant.branding', false );
+		}
 	}
 
 	/**

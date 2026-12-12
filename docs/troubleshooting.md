@@ -10,7 +10,7 @@ a working AI setup:
 | Plain-PHP folder | `https://your-site.com/yuzu/health` (no URL rewriting: `/yuzu/index.php/health`) |
 
 ```json
-{ "ok": true, "version": "0.3.0", "ready": true, "providers": 3 }
+{ "ok": true, "version": "0.3.1", "ready": true, "providers": 3 }
 ```
 
 `ready: false` means no AI provider is set up. `providers` is how many models can be used in the

@@ -504,7 +504,6 @@
     mail: 'M3.5 6h17v12h-17zM4 7l8 6 8-6',
     link: 'M7 17L17 7M8.5 7H17v8.5',
     retry: 'M20 12a8 8 0 1 1-2.3-5.7M20 4v5h-5',
-    spark: 'M12 2.5l2.1 6.4 6.4 2.1-6.4 2.1-2.1 6.4-2.1-6.4L3.5 11l6.4-2.1z',
     dots: 'M12 5h.01M12 12h.01M12 19h.01',
     clock: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7.5V12l3 2',
     phone: 'M5 3.5h3.5l2 5-2.5 1.5a11 11 0 0 0 6 6l1.5-2.5 5 2V19a2 2 0 0 1-2 2A17 17 0 0 1 3 5.5a2 2 0 0 1 2-2z',
@@ -571,6 +570,30 @@
     var path = document.createElementNS(NS, 'path');
     path.setAttribute('d', ICONS[name]);
     svg.appendChild(path);
+    return svg;
+  }
+
+  // The Yuzu mark: a yuzu fruit shaped like a chat bubble, with a leaf. Fixed brand colours.
+  function logo() {
+    var NS = 'http://www.w3.org/2000/svg';
+    var svg = document.createElementNS(NS, 'svg');
+    svg.setAttribute('viewBox', '0 0 32 32');
+    svg.setAttribute('aria-hidden', 'true');
+    svg.setAttribute('focusable', 'false');
+    svg.setAttribute('class', 'yz-logo');
+    [
+      ['M16.5 7.5a10.5 10.5 0 1 1-7.9 17.4L4 27l1.6-5A10.5 10.5 0 0 1 16.5 7.5z', '#FACC15'],
+      ['M12.2 12.6a5.6 5.6 0 0 1 3.6-2', 'none', '#FEF08A'],
+      ['M17.6 8.1c.3-2.9 2.6-5 5.8-5.1-.2 3.1-2.6 5.3-5.8 5.1z', '#84CC16'],
+      ['M17.6 8.1c1.1-1.6 2.6-2.8 4.4-3.6', 'none', '#3F6212']
+    ].forEach(function (d) {
+      var path = document.createElementNS(NS, 'path');
+      path.setAttribute('d', d[0]);
+      path.setAttribute('fill', d[1]);
+      path.setAttribute('stroke', d[2] || 'none');
+      if (d[2]) { path.setAttribute('stroke-width', '1.4'); path.setAttribute('stroke-linecap', 'round'); }
+      svg.appendChild(path);
+    });
     return svg;
   }
 
@@ -740,10 +763,21 @@
     '.yz-inline{height:100%}',
     '.yz-inline .yz-panel{position:relative;inset:auto;width:100%;height:100%;min-height:520px;max-height:none;opacity:1;transform:none;box-shadow:none;z-index:auto}',
     '@media (max-width:639px){.yz-float .yz-panel{inset:0;width:100%;height:100%;max-height:none;border-radius:0;border:0}.yz-float.yz-is-open .yz-launcher{display:none}}',
+    // The open chat reads as its own window: the page dims behind it, the panel gets a clear edge and depth
+    '.yz-backdrop{position:fixed;inset:0;z-index:2147483645;background:rgba(9,9,11,.45);opacity:0;pointer-events:none;transition:opacity var(--fast) var(--ease)}',
+    '.yz-is-open .yz-backdrop{opacity:1;pointer-events:auto}',
+    '.yz-float .yz-panel{box-shadow:0 24px 60px rgba(0,0,0,.28),0 0 0 1px var(--line)}',
+    '.yz-float.yz-dark .yz-panel{box-shadow:0 30px 80px rgba(0,0,0,.75),0 0 0 1px #3F3F46}',
+    '@media (prefers-color-scheme:dark){.yz-float:not(.yz-light) .yz-panel{box-shadow:0 30px 80px rgba(0,0,0,.75),0 0 0 1px #3F3F46}}',
+    // Phones: a full-screen sheet that slides up, clear of the notch and the home bar
+    '@media (max-width:639px){.yz-float .yz-panel{transform:translateY(32px);box-shadow:none;padding-bottom:env(safe-area-inset-bottom)}.yz-float .yz-panel.yz-shown{transform:none}.yz-float .yz-head{padding-top:calc(12px + env(safe-area-inset-top));min-height:64px}.yz-float .yz-backdrop{background:rgba(9,9,11,.7)}}',
     '.yz-head{display:flex;align-items:center;gap:10px;padding:12px 10px 12px 14px;background:var(--brand);color:var(--on-brand)}',
     '[dir="rtl"] .yz-head{padding:12px 14px 12px 10px}',
-    '.yz-avatar{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.22);flex:none}',
+    '.yz-avatar{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:#0B0D10;flex:none}',
     '.yz-avatar svg{width:20px;height:20px}',
+    '.yz .yz-logo{fill:none;stroke:none}',
+    '.yz-avatar .yz-logo{width:26px;height:26px}',
+    '.yz-launcher .yz-logo{width:42px;height:42px;padding:5px;border-radius:50%;background:#0B0D10}',
     '.yz-title{flex:1;min-width:0;line-height:1.25}',
     '.yz-title b{display:block;font-size:16px;font-weight:600;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
     '.yz-title span{font-size:12.5px;opacity:.85}',
@@ -897,9 +931,10 @@
 
     var launcher = null;
     if (!inline) {
-      launcher = el('button', { type: 'button', cls: 'yz-launcher', 'aria-label': T.open, title: T.open, 'aria-expanded': 'false', 'aria-controls': 'yz-panel' }, icon('chat'));
+      launcher = el('button', { type: 'button', cls: 'yz-launcher', 'aria-label': T.open, title: T.open, 'aria-expanded': 'false', 'aria-controls': 'yz-panel' }, logo());
       launcher.addEventListener('click', function () { toggle(); });
       rootEl.appendChild(launcher);
+      rootEl.appendChild(el('div', { cls: 'yz-backdrop', 'aria-hidden': 'true', onclick: function () { close(); } }));
     }
 
     var name = String(a.name || 'Yuzu');
@@ -909,7 +944,7 @@
     menuBtn.setAttribute('aria-expanded', 'false');
     menuBtn.setAttribute('aria-controls', 'yz-menu');
     var head = el('div', { cls: 'yz-head' },
-      el('div', { cls: 'yz-avatar' }, icon('spark')),
+      el('div', { cls: 'yz-avatar' }, logo()),
       el('div', { cls: 'yz-title' }, el('b', { text: name, dir: 'auto' }), el('span', { text: T.subtitle })),
       menuBtn,
       inline ? null : iconButton('close', T.close, function () { close(); })
@@ -1545,6 +1580,7 @@
 
     /* ---- open / close ---- */
 
+    var pageOverflow = null;
     function open() {
       if (inline) return input.focus();
       if (isOpen) return;
@@ -1552,6 +1588,11 @@
       isOpen = true;
       panel.hidden = false;
       rootEl.classList.add('yz-is-open');
+      // Phones: the page behind the full-screen chat doesn't scroll
+      if (window.matchMedia('(max-width:639px)').matches) {
+        pageOverflow = document.documentElement.style.overflow;
+        document.documentElement.style.overflow = 'hidden';
+      }
       setLauncher(true);
       updateInput();
       requestAnimationFrame(function () {
@@ -1567,6 +1608,7 @@
       isOpen = false;
       panel.classList.remove('yz-shown');
       rootEl.classList.remove('yz-is-open');
+      if (pageOverflow !== null) { document.documentElement.style.overflow = pageOverflow; pageOverflow = null; }
       setLauncher(false);
       var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       closeTimer = setTimeout(function () { panel.hidden = true; }, reduce ? 0 : 180);
@@ -1579,7 +1621,7 @@
       launcher.setAttribute('aria-expanded', String(on));
       launcher.setAttribute('aria-label', on ? T.close : T.open);
       launcher.title = on ? T.close : T.open;
-      launcher.replaceChild(icon(on ? 'close' : 'chat'), launcher.firstChild);
+      launcher.replaceChild(on ? icon('close') : logo(), launcher.firstChild);
     }
 
     function toggle() {

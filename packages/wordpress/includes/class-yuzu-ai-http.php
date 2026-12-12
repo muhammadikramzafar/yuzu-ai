@@ -19,34 +19,35 @@ final class Yuzu_AI_Http {
 	private static $takes_country = null;
 
 	/**
-	 * Builds a Yuzu request for $path from the current PHP request. WordPress adds slashes to
-	 * $_SERVER and $_GET (wp_magic_quotes), so they are unslashed here; the raw body is not slashed.
+	 * Builds a Yuzu request for $path from the current PHP request. Every input is unslashed and
+	 * sanitized here, before the core sees it: header values with sanitize_text_field(), the
+	 * method against a fixed list, the IP address with FILTER_VALIDATE_IP, and the JSON body
+	 * field by field (see sanitize_json_body()).
 	 *
 	 * @param string             $path  Path inside the Yuzu API, e.g. "/chat" or "/api/settings?page=2".
-	 * @param array<string,mixed> $query Query parameters to pass on.
+	 * @param array<string,mixed> $query Query parameters to pass on (already sanitized by the caller).
 	 */
 	public static function request( string $path, array $query = array() ): Request {
-		$server  = wp_unslash( $_SERVER ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- headers are passed to the Yuzu core, which validates every value it uses.
+		$server  = self::server();
 		$headers = array();
 		foreach ( $server as $key => $value ) {
-			if ( is_string( $key ) && 0 === strncmp( $key, 'HTTP_', 5 ) && is_scalar( $value ) ) {
-				$headers[ strtolower( str_replace( '_', '-', substr( $key, 5 ) ) ) ] = (string) $value;
+			if ( 0 === strncmp( $key, 'HTTP_', 5 ) ) {
+				$headers[ strtolower( str_replace( '_', '-', substr( $key, 5 ) ) ) ] = $value;
 			}
 		}
-		if ( isset( $server['CONTENT_TYPE'] ) && is_scalar( $server['CONTENT_TYPE'] ) ) {
-			$headers['content-type'] = (string) $server['CONTENT_TYPE'];
+		if ( isset( $server['CONTENT_TYPE'] ) ) {
+			$headers['content-type'] = $server['CONTENT_TYPE'];
 		}
-		$method = isset( $server['REQUEST_METHOD'] ) && is_string( $server['REQUEST_METHOD'] ) ? strtoupper( $server['REQUEST_METHOD'] ) : 'GET';
-		$body   = in_array( $method, array( 'GET', 'HEAD', 'OPTIONS' ), true ) ? '' : (string) file_get_contents( 'php://input', false, null, 0, 65536 );
+		$method = isset( $server['REQUEST_METHOD'] ) ? strtoupper( $server['REQUEST_METHOD'] ) : 'GET';
+		if ( ! in_array( $method, array( 'GET', 'HEAD', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS' ), true ) ) {
+			$method = 'GET';
+		}
+		$body = in_array( $method, array( 'GET', 'HEAD', 'OPTIONS' ), true ) ? '' : self::sanitize_json_body( (string) file_get_contents( 'php://input', false, null, 0, 65536 ) );
 
-		$ip = isset( $server['REMOTE_ADDR'] ) && is_string( $server['REMOTE_ADDR'] ) ? $server['REMOTE_ADDR'] : '0.0.0.0';
-		/**
-		 * The visitor's IP address, used (as a keyed hash only) for rate limits. Behind a proxy or
-		 * CDN, return the real client address here (e.g. from CF-Connecting-IP) — only if your
-		 * server can't be reached around that proxy, as the header could otherwise be forged.
-		 *
-		 * @param string $ip REMOTE_ADDR
-		 */
+		$ip = isset( $server['REMOTE_ADDR'] ) ? $server['REMOTE_ADDR'] : '0.0.0.0';
+		if ( false === filter_var( $ip, FILTER_VALIDATE_IP ) ) {
+			$ip = '0.0.0.0';
+		}
 		$ip = (string) apply_filters( 'yuzu_ai_client_ip', $ip );
 		if ( false === filter_var( $ip, FILTER_VALIDATE_IP ) ) {
 			$ip = '0.0.0.0';
@@ -60,12 +61,101 @@ final class Yuzu_AI_Http {
 	}
 
 	/**
+	 * $_SERVER, unslashed and sanitized: string keys with scalar values only, each value passed
+	 * through sanitize_text_field(). This is what request() and the country filter get.
+	 *
+	 * @return array<string, string>
+	 */
+	public static function server(): array {
+		$server = array();
+		foreach ( array_keys( $_SERVER ) as $key ) {
+			if ( is_string( $key ) && isset( $_SERVER[ $key ] ) && is_scalar( $_SERVER[ $key ] ) ) {
+				$server[ $key ] = sanitize_text_field( wp_unslash( (string) $_SERVER[ $key ] ) );
+			}
+		}
+		return $server;
+	}
+
+	/**
+	 * The request body is JSON (the widget and the panel send nothing else). It is decoded, every
+	 * string in it is sanitized, and it is encoded again; anything that is not a JSON object or
+	 * array becomes an empty body. Strings keep their line breaks (chat messages, the owner's
+	 * texts) but lose HTML tags and invalid UTF-8; the core then validates each field for its use
+	 * (lengths, URLs, numbers, fixed lists).
+	 *
+	 * @param string $raw The raw body (at most 64 KB).
+	 */
+	public static function sanitize_json_body( string $raw ): string {
+		if ( '' === trim( $raw ) ) {
+			return '';
+		}
+		$data = json_decode( $raw, true );
+		if ( ! is_array( $data ) ) {
+			return '';
+		}
+		return (string) wp_json_encode( self::sanitize_value( $data ) );
+	}
+
+	/**
+	 * Sanitizes a decoded JSON value: strings with sanitize_string(), arrays recursively (keys
+	 * too), numbers, booleans and null as they are.
+	 *
+	 * @param mixed $value Decoded JSON.
+	 * @return mixed
+	 */
+	private static function sanitize_value( $value ) {
+		if ( is_string( $value ) ) {
+			return self::sanitize_string( $value );
+		}
+		if ( is_array( $value ) ) {
+			$clean = array();
+			foreach ( $value as $key => $item ) {
+				$clean[ is_string( $key ) ? sanitize_text_field( $key ) : $key ] = self::sanitize_value( $item );
+			}
+			return $clean;
+		}
+		return is_int( $value ) || is_float( $value ) || is_bool( $value ) ? $value : null;
+	}
+
+	/**
+	 * One text value: valid UTF-8, no HTML tags, no control characters other than line breaks and
+	 * tabs (format characters such as the zero-width joiner are kept). Unlike sanitize_textarea_field() it keeps percent-encoded characters, which appear in
+	 * URLs of pages with Arabic addresses.
+	 *
+	 * A "<" that does not start HTML markup is kept as text, so "under <50 AED", "I <3 it" and
+	 * "Sara <sara@example.com>" survive (as with sanitize_text_field(), which escapes such a "<"
+	 * before it strips tags). Markup is "<" followed by a tag name and then a space, "/" or ">",
+	 * or by "/", "!" or "?" and a name, with a ">" somewhere after it; that is removed by
+	 * wp_strip_all_tags(), which also drops the contents of script and style elements.
+	 *
+	 * @param string $value Text from the body.
+	 */
+	public static function sanitize_string( string $value ): string {
+		$value = wp_check_invalid_utf8( $value );
+		// Repeated until nothing changes, so stripping can't leave new markup behind ("<<b>i>").
+		for ( $i = 0; $i < 5; $i++ ) {
+			$before = $value;
+			// Control, surrogate and private-use characters go first (U+E000 then marks a "<" that is
+			// only text). Format characters stay: Arabic and Persian text and emoji sequences use
+			// them (zero-width joiner and non-joiner, direction marks).
+			$value = (string) preg_replace( '/[^\P{Cc}\n\t]+|[\p{Cs}\p{Co}]+/u', '', $value );
+			$value = (string) preg_replace( '~<(?!(?:/?[A-Za-z][A-Za-z0-9-]*[\s/>]|[!?/][A-Za-z-])[^>]*>)~', "\u{E000}", $value );
+			$value = str_replace( "\u{E000}", '<', wp_strip_all_tags( $value ) );
+			if ( $value === $before ) {
+				return $value;
+			}
+		}
+		// Still changing after five rounds: deliberately nested markup. Keep the text without any "<".
+		return str_replace( '<', '', wp_strip_all_tags( $value ) );
+	}
+
+	/**
 	 * The visitor's country for this one request (ISO 3166-1 alpha-2, e.g. "AE"), or null when
 	 * unknown. The plugin ships no resolver: a site that knows the country says so through the
 	 * filter. Used only to decide whether Gemini's free tier may answer; never stored, never
 	 * sent to an AI provider.
 	 *
-	 * @param array<string, mixed> $server The unslashed $_SERVER.
+	 * @param array<string, string> $server $_SERVER, unslashed and sanitized (see server()).
 	 */
 	public static function country( array $server ): ?string {
 		/**
@@ -75,7 +165,7 @@ final class Yuzu_AI_Http {
 		 * (local database only, no API fallback). Return null when unknown.
 		 *
 		 * @param string|null $country null
-		 * @param array       $server  $_SERVER (unslashed)
+		 * @param array       $server  $_SERVER (unslashed, values sanitized with sanitize_text_field())
 		 */
 		$country = apply_filters( 'yuzu_ai_visitor_country', null, $server );
 		return self::normalise_country( $country );
@@ -93,7 +183,7 @@ final class Yuzu_AI_Http {
 			return null;
 		}
 		return static function ( $request = null ): ?string {
-			return self::country( wp_unslash( $_SERVER ) ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- passed to the filter as in request(); the result is normalised.
+			return self::country( self::server() );
 		};
 	}
 

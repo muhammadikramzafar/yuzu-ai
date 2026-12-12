@@ -3,7 +3,7 @@
  * Plugin Name:       Yuzu AI
  * Plugin URI:        https://muhammadikram.dev/ai
  * Description:       Free, open-source AI chat assistant for your site, in English and Arabic. Answers from your own pages and WooCommerce products, captures leads and hands them over to WhatsApp. Runs on free AI tiers.
- * Version:           0.3.0
+ * Version:           0.3.1
  * Requires at least: 6.5
  * Requires PHP:      8.1
  * Author:            Muhammad Ikram Zafar
@@ -20,7 +20,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'YUZU_AI_VERSION', '0.3.0' );
+define( 'YUZU_AI_VERSION', '0.3.1' );
 define( 'YUZU_AI_FILE', __FILE__ );
 define( 'YUZU_AI_DIR', plugin_dir_path( __FILE__ ) );
 
